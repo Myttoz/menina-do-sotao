@@ -561,12 +561,26 @@ const game8Crate = $('#game8Crate');
 const game8CrateCount = $('#game8CrateCount');
 const game8CrateSockets = $('#game8CrateSockets');
 const game8CrateCustoms = $('#game8CrateCustoms');
-const game8BreathCircle = $('#game8BreathCircle');
-const game8BreathLabel = $('#game8BreathLabel');
 const game8BreathRound = $('#game8BreathRound');
 const game8Breathe = $('#game8Breathe');
 const game8BreathSkip = $('#game8BreathSkip');
 const game8ConfettiStage = $('#game8ConfettiStage');
+const game8BreathStage = $('#game8BreathStage');
+const game8BreathCue = $('#game8BreathCue');
+const game8Count = $('#game8Count');
+const game8ArmySlots = $('#game8ArmySlots');
+const game8ArmyNumber = $('#game8ArmyNumber');
+const game8ArmyDrum = $('#game8ArmyDrum');
+const game8CountBack = $('#game8CountBack');
+const game8Music = $('#game8Music');
+const game8MusicNote = $('#game8MusicNote');
+const game8Write = $('#game8Write');
+const game8WriteBack = $('#game8WriteBack');
+const game8Notebook = $('#game8Notebook');
+const game8NotebookDate = $('#game8NotebookDate');
+const game8NotebookSave = $('#game8NotebookSave');
+const game8NotebookError = $('#game8NotebookError');
+const game8NotebookList = $('#game8NotebookList');
 
 const TOOL8_TOOLS = [
   { id: 'breath', icon: 'i-breath', title: 'Respire devagar', hint: 'Inspire pelo nariz e solte pela boca bem devagar.' },
@@ -756,6 +770,11 @@ function renderGame8Box() {
     ...customTools.filter((tool) => selectedTools.has(tool.id))
   ];
   game8Breathe.hidden = !selectedTools.has('breath');
+  game8Count.hidden = !selectedTools.has('count');
+  const musicSelected = selectedTools.has('music');
+  game8Music.hidden = !musicSelected;
+  game8MusicNote.hidden = !musicSelected;
+  game8Write.hidden = !selectedTools.has('write');
 
   chosen.forEach((tool) => {
     const item = document.createElement('li');
@@ -833,54 +852,52 @@ $('#game8Save').addEventListener('click', () => {
   setGame8Step('box');
 });
 
-const GAME8_BREATH_PHASES = [
-  { label: 'Inspire pelo nariz…', mode: 'in', duration: 3000 },
-  { label: 'Segure…', mode: 'hold', duration: 2000 },
-  { label: 'Solte pela boca bem devagar…', mode: 'out', duration: 4000 }
+const GAME8_DRAGON_PHASES = [
+  { cue: 'Inspire pelo nariz…', act: 'in', duration: 3000 },
+  { cue: 'Segure a barriga…', act: 'hold', duration: 2000 },
+  { cue: 'Solte o fogo devagar…', act: 'out', duration: 4000 }
 ];
 let game8BreathTimers = [];
 
 function clearGame8BreathTimers() {
   game8BreathTimers.forEach(clearTimeout);
   game8BreathTimers = [];
+  game8BreathStage.classList.remove('phase-in', 'phase-out');
 }
 
-function setGame8BreathPhase(phase) {
-  game8BreathLabel.textContent = phase.label;
-  if (phase.mode === 'in') {
-    game8BreathCircle.classList.remove('out');
-    game8BreathCircle.classList.add('in');
-  } else if (phase.mode === 'out') {
-    game8BreathCircle.classList.remove('in');
-    game8BreathCircle.classList.add('out');
-  }
-}
-
-function startGame8BreathExercise() {
+function startGame8DragonBreath() {
   clearGame8BreathTimers();
   const rounds = 2;
   let at = 0;
   for (let round = 1; round <= rounds; round += 1) {
-    GAME8_BREATH_PHASES.forEach((phase) => {
+    GAME8_DRAGON_PHASES.forEach((phase) => {
       const currentRound = round;
       game8BreathTimers.push(setTimeout(() => {
+        if (phase.act === 'in') {
+          game8BreathStage.classList.remove('phase-out');
+          game8BreathStage.classList.add('phase-in');
+        } else if (phase.act === 'out') {
+          game8BreathStage.classList.remove('phase-in');
+          game8BreathStage.classList.add('phase-out');
+          sfx('growl');
+        }
         game8BreathRound.textContent = `Rodada ${currentRound} de ${rounds}`;
-        setGame8BreathPhase(phase);
+        game8BreathCue.textContent = phase.cue;
       }, at));
       at += phase.duration;
     });
   }
   game8BreathTimers.push(setTimeout(() => {
-    game8BreathLabel.textContent = 'Você respirou direitinho.';
-    game8BreathCircle.classList.remove('in', 'out');
+    game8BreathStage.classList.remove('phase-in', 'phase-out');
+    game8BreathCue.textContent = 'Você fez o dragão respirar direitinho!';
     game8BreathRound.textContent = 'Pronto!';
   }, at));
-  game8BreathTimers.push(setTimeout(() => setGame8Step('box'), at + 2000));
+  game8BreathTimers.push(setTimeout(() => setGame8Step('box'), at + 2200));
 }
 
 game8Breathe.addEventListener('click', () => {
   setGame8Step('breathing');
-  startGame8BreathExercise();
+  startGame8DragonBreath();
 });
 
 game8BreathSkip.addEventListener('click', () => {
@@ -889,6 +906,137 @@ game8BreathSkip.addEventListener('click', () => {
 });
 
 game8.addEventListener('close', clearGame8BreathTimers);
+
+/* Montar o exército: contar até 10 tocando no tambor */
+const GAME8_ARMY_ORDER = ['lele', 'blue', 'brown', 'dragon'];
+let armyCount = 0;
+
+function game8ArmyOrder() {
+  const first = (savedProfile && savedProfile.avatar && avatars[savedProfile.avatar]) ? savedProfile.avatar : null;
+  return first ? [first, ...GAME8_ARMY_ORDER.filter((id) => id !== first)] : [...GAME8_ARMY_ORDER];
+}
+
+function renderGame8Army() {
+  const order = game8ArmyOrder();
+  game8ArmySlots.innerHTML = '';
+  for (let i = 1; i <= 10; i += 1) {
+    const slot = document.createElement('div');
+    slot.className = 'army-slot';
+    slot.setAttribute('role', 'listitem');
+    if (i <= armyCount) {
+      slot.classList.add('filled');
+      const img = document.createElement('img');
+      img.src = avatars[order[(i - 1) % order.length]] || avatars.lele;
+      img.alt = '';
+      slot.appendChild(img);
+    } else {
+      slot.textContent = String(i);
+    }
+    game8ArmySlots.appendChild(slot);
+  }
+  if (armyCount === 0) game8ArmyNumber.textContent = 'Toque no tambor!';
+  else if (armyCount < 10) game8ArmyNumber.textContent = `Guerreiro ${armyCount} de 10`;
+  else game8ArmyNumber.textContent = 'EXÉRCITO COMPLETO!';
+  game8ArmyDrum.firstElementChild.textContent = armyCount >= 10 ? '✓' : String(armyCount + 1);
+  game8ArmyDrum.disabled = armyCount >= 10;
+}
+
+game8ArmyDrum.addEventListener('click', () => {
+  if (armyCount >= 10) return;
+  armyCount += 1;
+  sfx('step');
+  renderGame8Army();
+  if (armyCount === 10) sfx('win');
+});
+
+game8Count.addEventListener('click', () => {
+  armyCount = 0;
+  renderGame8Army();
+  setGame8Step('counting');
+});
+
+game8CountBack.addEventListener('click', () => setGame8Step('box'));
+
+/* Meu bloquinho: páginas guardadas no aparelho */
+const game8NotebookDateFmt = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long' });
+const game8NotebookEntryFmt = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+game8NotebookDate.textContent = game8NotebookDateFmt.format(new Date());
+
+let notebook = store.get('bloco', []);
+if (!Array.isArray(notebook)) notebook = [];
+let notebookConfirmTimer;
+
+function renderNotebook() {
+  game8NotebookList.innerHTML = '';
+  if (!notebook.length) {
+    const empty = document.createElement('li');
+    empty.className = 'notebook-empty';
+    empty.textContent = 'Nenhuma página ainda — escreva a primeira!';
+    game8NotebookList.appendChild(empty);
+    return;
+  }
+  notebook.forEach((entry) => {
+    const item = document.createElement('li');
+    item.className = 'notebook-item';
+    const time = document.createElement('time');
+    const when = new Date(entry.createdAt);
+    time.textContent = Number.isNaN(when) ? '' : game8NotebookEntryFmt.format(when);
+    const text = document.createElement('p');
+    text.textContent = entry.text;
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'notebook-remove';
+    remove.textContent = '×';
+    remove.setAttribute('aria-label', 'Remover esta página');
+    remove.addEventListener('click', () => handleNotebookRemove(entry.id, remove));
+    item.append(time, text, remove);
+    game8NotebookList.appendChild(item);
+  });
+}
+
+function handleNotebookRemove(id, button) {
+  if (!button.classList.contains('confirm')) {
+    button.classList.add('confirm');
+    button.textContent = '!';
+    clearTimeout(notebookConfirmTimer);
+    notebookConfirmTimer = setTimeout(() => {
+      button.classList.remove('confirm');
+      button.textContent = '×';
+    }, 4000);
+    return;
+  }
+  notebook = notebook.filter((entry) => entry.id !== id);
+  store.set('bloco', notebook);
+  renderNotebook();
+  game8Status.textContent = 'Página removida.';
+}
+
+game8NotebookSave.addEventListener('click', () => {
+  const text = game8Notebook.value.trim();
+  if (!text) {
+    game8NotebookError.hidden = false;
+    game8Notebook.focus();
+    return;
+  }
+  game8NotebookError.hidden = true;
+  notebook.unshift({
+    id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+    text: text.slice(0, 500),
+    createdAt: new Date().toISOString()
+  });
+  store.set('bloco', notebook);
+  game8Notebook.value = '';
+  sfx('choose');
+  renderNotebook();
+  game8Status.textContent = 'Página guardada no seu bloquinho.';
+});
+
+game8Write.addEventListener('click', () => {
+  renderNotebook();
+  setGame8Step('bloquinho');
+});
+
+game8WriteBack.addEventListener('click', () => setGame8Step('box'));
 
 $('#game8Finish').addEventListener('click', () => {
   setGame8Step('finish');
