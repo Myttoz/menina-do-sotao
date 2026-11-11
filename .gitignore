@@ -1,0 +1,19 @@
+# Sistema e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Logs e temporários
+*.log
+__diag.html
+
+# Dependências (não usadas nesta fase)
+node_modules/
+
+# Backups locais (ficam fora do repositório)
+*.zip

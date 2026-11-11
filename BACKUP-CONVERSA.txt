@@ -1,0 +1,176 @@
+================================================================================
+ BACKUP DA CONVERSA — Projeto "A Menina do Sótão · Jogos Terapêuticos"
+================================================================================
+Atualizado em: 11/11/2026
+Pasta atual (notebook do trabalho, Linux):
+  /home/infra/Documentos/Pessoal/APPWEB-Menina-do--sotao
+Pasta equivalente no Windows (casa): D:\_App_Menina-do-sotao
+Conta GitHub: myttoz
+Repositório sugerido: menina-do-sotao (privado)
+
+Este arquivo serve para continuar o trabalho em outro computador ou em outro
+chat, sem depender do histórico local do OpenCode. Os chats do OpenCode NÃO
+sincronizam entre máquinas; o que sincroniza é o projeto (via Git).
+
+--------------------------------------------------------------------------------
+ 1. OBJETIVO DO PROJETO
+--------------------------------------------------------------------------------
+Criar um site de jogos terapêuticos inspirado no livro "A Menina do Sótão —
+Guia de Atividades Terapêuticas para Crianças e Adolescentes", de Helenice
+Aredes e Lívia Ferreira, com ilustrações de Ilvan Filho.
+
+Público: crianças e adolescentes, muitos com TDAH, autismo ou dificuldades
+intelectuais. O site precisa ser simples, acolhedor, previsível, sem login e
+sem backend.
+
+Fase atual: layout da página inicial pronto. Próximo passo: jogos 6 e 2.
+A publicação pública foi ADIADA até os dois jogos estarem prontos.
+
+--------------------------------------------------------------------------------
+ 2. DECISÕES IMPORTANTES
+--------------------------------------------------------------------------------
+- Tudo local por enquanto. Não publicar antes dos jogos 6 e 2.
+- Apresentação será no celular do usuário e no notebook da psicóloga.
+- O link precisa ser HTTPS e funcionar em Android, iOS e qualquer PC.
+- Hospedagem futura: GitHub Pages (igual ao app de finanças) ou Netlify.
+- Apenas web. Sem instaladores Linux/Windows nesta fase.
+- Projeto separado da pasta APP (controle financeiro). Não misturar.
+- Preservar as ilustrações originais do livro. Sem arte gerada por IA.
+- Helenice Aredes deve aparecer em destaque como psicóloga criadora da obra.
+- Jogos escolhidos para a primeira entrega: 6 "Quais são meus dragões?" e
+  2 "O que eu preciso agora?".
+- Sem login, sem banco de dados, sem analytics, sem envio de dados.
+
+--------------------------------------------------------------------------------
+ 3. O QUE JÁ ESTÁ PRONTO
+--------------------------------------------------------------------------------
+Página inicial completa e responsiva:
+  - cabeçalho fixo com logo, navegação, modo calmo, tamanho do texto, som e
+    chip "Cantinho";
+  - hero com a Lelê, arco-íris, balão de fala e adesivos;
+  - grade com os 8 jogos do livro; ao clicar, aparece o toast
+    "Este jogo chega na próxima fase...";
+  - seção "Meu cantinho" com nome + companheiro salvos em localStorage e
+    prévia grande do avatar;
+  - faixa do livro com capa, sinopse, créditos e links da Hotmart;
+  - bloco "Para adultos" recolhível, com itens marcados "em breve";
+  - rodapé com créditos e Instagram;
+  - navegação inferior fixa no celular, com destaque da seção visível.
+
+Correções feitas nesta rodada:
+  - Lelê do hero trocada por recorte limpo extraído da página 5 do PDF:
+    assets/lele-doll-v2.webp (357 x 522, ~44 KB);
+  - "Entrar" trocado por "Cantinho";
+  - "Conhecer a Lelê" trocado por "Conhecer a história";
+  - Helenice Aredes em destaque na seção do livro e no rodapé;
+  - Lívia Ferreira incluída nos créditos da seção do livro;
+  - links mortos de "Para adultos" substituídos por texto + selo "em breve";
+  - toast dos jogos implementado;
+  - navegação inferior reescrita para funcionar por rolagem (mais confiável);
+  - cabeçalho mobile ajustado para 360 px e para texto em 125%.
+
+Arquivos principais:
+  index.html                      página única
+  styles.css                      design system e responsivo
+  script.js                       preferências, perfil, toast e navegação
+  assets/                         ilustrações, fontes e texturas
+  README.md                       visão geral, paleta, estrutura e créditos
+  PROMPT-LAYOUT.md                briefing original da fase 1 + status
+  GITHUB-PASSO-A-PASSO.md         instruções de GitHub e publicação
+  menina-do-sotao-referencia.zip  backup portátil (fora do Git)
+
+--------------------------------------------------------------------------------
+ 4. TESTES FEITOS (11/11/2026)
+--------------------------------------------------------------------------------
+- Larguras 360, 390, 768, 1024 e 1440 px: sem rolagem horizontal.
+- Texto em 125%: sem estouro de layout; nome longo no chip é encurtado.
+- Bottom-nav aparece até 980 px; nav superior aparece acima disso.
+- Toasts, modo calmo, perfil, prévia de avatar e persistência: OK.
+- "Para adultos" aberto: 3 selos "em breve", nenhum link morto.
+- Nenhuma imagem quebrada; nenhuma âncora interna inválida.
+- Nenhum erro de JavaScript observado nas interações testadas.
+- Único 404: favicon.ico da página de diagnóstico (não do site).
+
+Prévia local:
+  cd "/home/infra/Documentos/Pessoal/APPWEB-Menina-do--sotao"
+  python3 -m http.server 8123
+  abrir http://localhost:8123
+
+--------------------------------------------------------------------------------
+ 5. GIT E GITHUB
+--------------------------------------------------------------------------------
+Estado: Git inicializado, primeiro commit criado, remote origin configurado.
+Falta: o usuário rodar o primeiro push (precisa de autenticação/token).
+
+No notebook do trabalho:
+  cd "/home/infra/Documentos/Pessoal/APPWEB-Menina-do--sotao"
+  git push -u origin main
+  Usuário: myttoz
+  Senha: Personal Access Token (escopo repo), NÃO a senha da conta.
+
+No Windows (casa):
+  git clone https://github.com/myttoz/menina-do-sotao.git .
+  cd D:\_App_Menina-do-sotao
+  opencode
+
+Rotina:
+  antes:  git pull
+  depois: git add -A && git commit -m "..." && git push
+
+Publicação futura:
+  - GitHub Pages: gratuito só em repositório público (ou conta Pro).
+  - Netlify: gratuito, mantém o repositório privado e dá HTTPS.
+  - Passo a passo completo em GITHUB-PASSO-A-PASSO.md.
+
+--------------------------------------------------------------------------------
+ 6. PENDÊNCIAS
+--------------------------------------------------------------------------------
+1. Usuário criar o repositório privado e rodar o primeiro push.
+2. Implementar o jogo 6 "Quais são meus dragões?".
+3. Implementar o jogo 2 "O que eu preciso agora?".
+4. Testar os dois jogos no celular e no notebook.
+5. Publicar o link HTTPS e mostrar para a psicóloga.
+6. Só depois: preços, guia do profissional, privacidade, domínio próprio.
+7. Antes de publicar, confirmar autorização de uso das ilustrações com os
+   detentores dos direitos (Helenice, Lívia e Ilvan).
+
+Antes de programar os jogos, reler no PDF as páginas das atividades 6 e 2 para
+respeitar as instruções originais do livro. O PDF está em:
+  /home/infra/Downloads/A menina do sotão - ebook terapêutico.pdf
+
+--------------------------------------------------------------------------------
+ 7. COMO CONTINUAR EM OUTRO CHAT
+--------------------------------------------------------------------------------
+Cole no novo chat:
+
+  "Estou continuando o projeto A Menina do Sótão. Leia os arquivos
+   BACKUP-CONVERSA.txt, PROMPT-LAYOUT.md e README.md na pasta do projeto.
+   O layout está pronto e testado. O próximo passo é implementar o jogo 6
+   'Quais são meus dragões?' e depois o jogo 2 'O que eu preciso agora?'.
+   Não publique nada ainda. Preserve as ilustrações originais e o tom do livro."
+
+Se estiver no Windows, confirme que a pasta clonada é D:\_App_Menina-do-sotao e
+rode `git pull` antes de abrir o OpenCode.
+
+--------------------------------------------------------------------------------
+ 8. CONTATOS E LINKS
+--------------------------------------------------------------------------------
+Instagram:
+  @psicologa_helenicearedes   (criadora do livro)
+  @psicologaliviaferreiras    (coautora)
+  @ilvan_filho                (ilustrador)
+
+Hotmart:
+  E-book:       https://go.hotmart.com/S103121350R
+  Livro físico: https://go.hotmart.com/T102451786K
+
+Observação sobre o OpenCode:
+  - A Opção B instala o CLI; ele abre no terminal, mas também serve a interface
+    web local com `opencode pair`.
+  - No Windows, a porta padrão é 28894.
+  - `opencode pair` gera link de uso único que expira em 5 minutos.
+  - `opencode pair --remote` expõe o servidor para acesso pelo celular.
+  - Chats ficam no computador onde o OpenCode roda; não sincronizam pela conta.
+  - A conta Google/OpenCode serve para autenticar modelos, não para sincronizar
+    conversas.
+================================================================================
