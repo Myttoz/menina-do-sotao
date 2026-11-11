@@ -2,15 +2,19 @@
 
 Este arquivo explica, em ordem, o que fazer para:
 
-1. guardar o projeto num repositório **privado** no GitHub (sincronizar trabalho e casa);
-2. publicar o site num **link HTTPS** para a apresentação (quando os jogos 6 e 2 estiverem prontos).
+1. guardar o projeto no GitHub (sincronizar trabalho e casa);
+2. tornar o repositório público e ativar o **GitHub Pages** para gerar o link HTTPS.
 
 Conta usada como referência: **myttoz**
-Nome sugerido do repositório: **menina-do-sotao**
+Nome do repositório: **menina-do-sotao**
+Link do site (depois de ativar o Pages): **https://myttoz.github.io/menina-do-sotao/**
 
 ---
 
-## Parte 1 — Criar o repositório privado no GitHub (pelo navegador)
+## Parte 1 — Criar o repositório no GitHub (pelo navegador)
+
+> O repositório já foi criado como **privado**. Para usar o GitHub Pages no
+> plano gratuito, ele será tornado **público** na Parte 5.
 
 1. Abra <https://github.com> e entre na conta **myttoz**.
 2. Clique no **+** no canto superior direito e escolha **New repository**.
@@ -138,31 +142,62 @@ Sempre `git pull` antes e `git push` depois.
 
 ---
 
-## Parte 5 — Publicar o link para a apresentação
+## Parte 5 — Tornar o repositório público e ativar o GitHub Pages
 
-> Só faça esta parte quando os jogos 6 e 2 estiverem prontos.
+> Esta parte foi antecipada: o link precisa estar no ar antes dos jogos 6 e 2.
 
 O site é estático (HTML + CSS + JS), então não precisa de servidor nem banco.
+No plano gratuito, o GitHub Pages só publica repositórios **públicos**.
 
-### Opção A — GitHub Pages (mais parecida com o app de finanças)
+### 5.1 — Mudar a visibilidade para público
 
-**Atenção:** no plano gratuito do GitHub, o GitHub Pages só publica repositórios
-**públicos**. Se o repositório estiver privado, ou você tem um plano pago
-(GitHub Pro), ou precisa tornar o repositório público na hora da apresentação.
+1. Abra o repositório: <https://github.com/myttoz/menina-do-sotao>
+2. Clique em **Settings** (engrenagem no topo do repositório).
+3. Role a página até o fim, até a caixa vermelha **Danger Zone**.
+4. Clique em **Change repository visibility** → **Change to public**.
+5. O GitHub pede para digitar o nome do repositório para confirmar:
+   `myttoz/menina-do-sotao`
+6. Clique em **I understand, change repository visibility**.
 
-1. No repositório, clique em **Settings**.
-2. No menu lateral, clique em **Pages**.
-3. Em **Source**, escolha **Deploy from a branch**.
-4. Em **Branch**, escolha `main` e a pasta `/ (root)`.
-5. Clique em **Save**.
-6. Aguarde de 1 a 3 minutos. O link aparece no topo da página, no formato:
-   `https://myttoz.github.io/menina-do-sotao/`
-7. Abra o link no celular (Android/iPhone) e no notebook. Teste o modo paisagem
-   e o botão “Meu cantinho”.
+Pronto: o repositório fica público e o código pode ser visto por qualquer
+pessoa. Não há senhas, tokens ou dados pessoais no projeto.
 
-Se o repositório estiver privado e o GitHub não oferecer Pages, use a Opção B.
+### 5.2 — Ativar o GitHub Pages
 
-### Opção B — Netlify (funciona com repositório privado, HTTPS grátis)
+1. Ainda em **Settings**, clique em **Pages** no menu lateral esquerdo.
+2. Em **Source**, escolha **Deploy from a branch**.
+3. Em **Branch**, escolha `main` e a pasta `/ (root)`.
+4. Clique em **Save**.
+5. Aguarde de 1 a 3 minutos. Atualize a página de tempos em tempos.
+6. Quando ficar pronto, aparece uma faixa verde com o texto
+   **“Your site is live at ...”** e o link:
+
+   **https://myttoz.github.io/menina-do-sotao/**
+
+7. Clique em **Visit site** ou copie o link e abra no celular.
+
+### 5.3 — Onde achar o link depois
+
+- Repositório → **Settings** → **Pages** → faixa “Your site is live at...”.
+- Ou no menu **Actions** → aba **Pages** → último deploy.
+- O link também está no topo do `README.md` do projeto.
+
+### 5.4 — Atualizar o site depois de mudar o código
+
+Basta enviar as alterações para o GitHub:
+
+```bash
+cd "/home/infra/Documentos/Pessoal/APPWEB-Menina-do--sotao"
+git add -A
+git commit -m "Descreva o que mudou"
+git push
+```
+
+O GitHub Pages republica sozinho em 1 a 3 minutos. Se o navegador teimar em
+mostrar a versão antiga, recarregue com **Ctrl+Shift+R** (ou limpe o cache no
+celular).
+
+### Opção B — Netlify (se quiser manter o repositório privado no futuro)
 
 1. Crie uma conta em <https://www.netlify.com> (pode entrar com o GitHub).
 2. Clique em **Add new site** → **Import an existing project**.

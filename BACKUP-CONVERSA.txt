@@ -6,7 +6,8 @@ Pasta atual (notebook do trabalho, Linux):
   /home/infra/Documentos/Pessoal/APPWEB-Menina-do--sotao
 Pasta equivalente no Windows (casa): D:\_App_Menina-do-sotao
 Conta GitHub: myttoz
-Repositório sugerido: menina-do-sotao (privado)
+Repositório: menina-do-sotao (público, para usar o GitHub Pages)
+Link do site: https://myttoz.github.io/menina-do-sotao/
 
 Este arquivo serve para continuar o trabalho em outro computador ou em outro
 chat, sem depender do histórico local do OpenCode. Os chats do OpenCode NÃO
@@ -23,13 +24,16 @@ Público: crianças e adolescentes, muitos com TDAH, autismo ou dificuldades
 intelectuais. O site precisa ser simples, acolhedor, previsível, sem login e
 sem backend.
 
-Fase atual: layout da página inicial pronto. Próximo passo: jogos 6 e 2.
-A publicação pública foi ADIADA até os dois jogos estarem prontos.
+Fase atual: layout da página inicial pronto. Próximo passo: publicar o link
+e depois implementar os jogos 6 e 2. O repositório será público e o GitHub
+Pages gerará o link HTTPS antes dos jogos.
 
 --------------------------------------------------------------------------------
  2. DECISÕES IMPORTANTES
 --------------------------------------------------------------------------------
-- Tudo local por enquanto. Não publicar antes dos jogos 6 e 2.
+- O link público será ativado ANTES dos jogos 6 e 2, para validar a
+  apresentação no celular e no notebook. O código continua simples e estático.
+- Repositório público no GitHub, com GitHub Pages (decisão de 11/11/2026).
 - Apresentação será no celular do usuário e no notebook da psicóloga.
 - O link precisa ser HTTPS e funcionar em Android, iOS e qualquer PC.
 - Hospedagem futura: GitHub Pages (igual ao app de finanças) ou Netlify.
@@ -119,19 +123,21 @@ Rotina:
 
 Publicação futura:
   - GitHub Pages: gratuito só em repositório público (ou conta Pro).
-  - Netlify: gratuito, mantém o repositório privado e dá HTTPS.
+  - Netlify: alternativa gratuita caso o repositório volte a ser privado.
   - Passo a passo completo em GITHUB-PASSO-A-PASSO.md.
 
 --------------------------------------------------------------------------------
  6. PENDÊNCIAS
 --------------------------------------------------------------------------------
-1. Usuário criar o repositório privado e rodar o primeiro push.
-2. Implementar o jogo 6 "Quais são meus dragões?".
-3. Implementar o jogo 2 "O que eu preciso agora?".
-4. Testar os dois jogos no celular e no notebook.
-5. Publicar o link HTTPS e mostrar para a psicóloga.
-6. Só depois: preços, guia do profissional, privacidade, domínio próprio.
-7. Antes de publicar, confirmar autorização de uso das ilustrações com os
+1. Tornar o repositório público, ativar o GitHub Pages e abrir o link no
+   celular e no notebook.
+2. Publicar o README de apresentação (commit local já feito; falta o push).
+3. Implementar o jogo 6 "Quais são meus dragões?".
+4. Implementar o jogo 2 "O que eu preciso agora?".
+5. Testar os dois jogos no celular e no notebook.
+6. Mostrar o link final para a psicóloga.
+7. Só depois: preços, guia do profissional, privacidade, domínio próprio.
+8. Antes de divulgar, confirmar autorização de uso das ilustrações com os
    detentores dos direitos (Helenice, Lívia e Ilvan).
 
 Antes de programar os jogos, reler no PDF as páginas das atividades 6 e 2 para
