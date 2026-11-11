@@ -24,9 +24,10 @@ Público: crianças e adolescentes, muitos com TDAH, autismo ou dificuldades
 intelectuais. O site precisa ser simples, acolhedor, previsível, sem login e
 sem backend.
 
-Fase atual: layout pronto, jogos 6 e 8 implementados e testados. Push feito
-pelo usuário no terminal dele; o repositório é público e o GitHub Pages
-publica o link HTTPS: https://myttoz.github.io/menina-do-sotao/
+Fase atual: layout pronto, jogos 6 e 8 no ar; jogo 1 pronto na branch
+carta-na-manga (ainda NÃO é o site público). O usuário envia pushes pelo
+terminal dele; o repositório é público e o GitHub Pages publica o link
+HTTPS a partir da branch main: https://myttoz.github.io/menina-do-sotao/
 
 --------------------------------------------------------------------------------
  2. DECISÕES IMPORTANTES
@@ -82,6 +83,17 @@ Jogo 8 "Caixa de ferramentas" implementado:
   - ferramentas personalizadas criadas pela criança, com remoção;
   - guardada em localStorage (lele:v1:toolbox), botão "Ver minha caixa";
   - ilustração knight-dragon.webp na abertura; ícones SVG no sprite.
+
+Jogo 1 "Quem sou eu?" implementado (branch carta-na-manga):
+  - fluxo: introdução -> gostos -> emoções -> qualidades -> medos e sonhos
+    -> autorretrato -> conclusão;
+  - autorretrato monta figura do companheiro escolhido no cantinho com as
+    tags escolhidas (chips + tags próprias), personalizado com o nome;
+  - rodapé persistente com "Continuar" em todas as etapas (não exige rolar)
+    e "Guardar meu autorretrato" na etapa final;
+  - guardado em localStorage (lele:v1:autorretrato), seção do retrato só
+    mostra o que foi escolhido, link direto #jogo-1;
+  - ilustrações originais do livro (lele-doll-v2.webp), limpeza realizada.
 
 Jogo 6 "Quais são meus dragões?" implementado:
   - abre em um <dialog> nativo em tela cheia, sem sair da página;
@@ -164,7 +176,8 @@ Publicação futura:
 1. Confirmar que o repositório está público e o Pages ativo; abrir o link no
    celular e no notebook.
 2. Publicar o jogo 6 (commit e push desta rodada).
-3. Implementar o jogo 2 "O que eu preciso agora?" (pendente de aprovação do usuário).
+3. Decidir se junta os jogos 1 e 7 à main (merge carta-na-manga) ou deixa
+   como carta na manga.
 5. Testar os dois jogos no celular e no notebook.
 6. Mostrar o link final para a psicóloga.
 7. Só depois: preços, guia do profissional, privacidade, domínio próprio.

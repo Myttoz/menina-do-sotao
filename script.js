@@ -185,7 +185,7 @@ $$('input[name="avatar"]').forEach((input) => {
    Quando um jogo for implementado, basta adicionar o número em playableGames.
    -------------------------------------------------------------------------- */
 
-const playableGames = new Set(['6', '8']);
+const playableGames = new Set(['1', '6', '8']);
 
 $$('.game-card').forEach((card) => {
   card.addEventListener('click', (event) => {
@@ -382,6 +382,7 @@ game6.addEventListener('click', (event) => {
 
 $$('[data-close-game]').forEach((button) => {
   button.addEventListener('click', () => {
+    closeGame1();
     closeGame6();
     closeGame8();
   });
@@ -725,6 +726,287 @@ $('#game8SeeBox').addEventListener('click', () => {
   setGame8Step('box');
 });
 
+/* --------------------------------------------------------------------------
+   Jogo 1 · Quem sou eu?
+   Autorretrato interativo (Atividade 1 do livro). Guardado só no aparelho.
+   -------------------------------------------------------------------------- */
+
+const game1 = $('#game1');
+const game1Body = $('#game1Body');
+const game1Footer = $('#game1Footer');
+const game1Steps = $$('.game-step', game1);
+const game1Progress = $('#game1Progress');
+const game1Status = $('#game1Status');
+const game1SavedBtn = $('#game1SavedBtn');
+const game1SavedCount = $('#game1SavedCount');
+const game1Figure = $('#game1Figure');
+const game1PortraitName = $('#game1PortraitName');
+const game1PortraitSections = $('#game1PortraitSections');
+const game1Error = $('#game1Error');
+
+const GAME1_GROUPS = [
+  { id: 'gostos', title: 'O que eu gosto', tags: [
+    ['livros', 'Livros'], ['musica', 'Música'], ['brincar', 'Brincar'], ['desenhar', 'Desenhar'], ['dancar', 'Dançar'],
+    ['esportes', 'Esportes'], ['animais', 'Animais'], ['jogos', 'Jogos'], ['natureza', 'Natureza'], ['historias', 'Histórias']
+  ]},
+  { id: 'emocoes', title: 'O que eu sinto', tags: [
+    ['alegria', 'Alegria'], ['raiva', 'Raiva'], ['medo', 'Medo'], ['tristeza', 'Tristeza'],
+    ['amor', 'Amor'], ['calma', 'Calma'], ['coragem', 'Coragem'], ['saudade', 'Saudade']
+  ]},
+  { id: 'qualidades', title: 'O que eu sou', tags: [
+    ['criativo', 'Criativo(a)'], ['gentil', 'Gentil'], ['curioso', 'Curioso(a)'], ['forte', 'Forte'],
+    ['inteligente', 'Inteligente'], ['engracado', 'Engraçado(a)'], ['paciente', 'Paciente'], ['amigo', 'Amigo(a)']
+  ]},
+  { id: 'medos', title: 'Meus medos', tags: [
+    ['escuro', 'Escuro'], ['barulho', 'Barulho forte'], ['errar', 'Errar'], ['nao-aceito', 'Não ser aceito(a)'],
+    ['solidao', 'Solidão'], ['monstros', 'Monstros'], ['sozinho', 'Ficar sozinho(a)'], ['tempestade', 'Tempestade']
+  ]},
+  { id: 'sonhos', title: 'Meus sonhos', tags: [
+    ['viajar', 'Viajar'], ['amigos', 'Ter amigos'], ['ser-feliz', 'Ser feliz'], ['ajudar', 'Ajudar os outros'],
+    ['talento', 'Ter um talento'], ['sorrir', 'Fazer alguém sorrir'], ['bichinho', 'Ter um bichinho'], ['vencer', 'Vencer desafios']
+  ]}
+];
+
+const game1GroupById = (id) => GAME1_GROUPS.find((group) => group.id === id);
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const game1ProgressSteps = { gostos: 1, emocoes: 2, qualidades: 3, medos: 4, rico: 5 };
+
+let portrait = store.get('autorretrato', null);
+if (!portrait || typeof portrait !== 'object') portrait = { figure: 'lele', groups: {} };
+if (!portrait.groups || typeof portrait.groups !== 'object') portrait.groups = {};
+const selectedTags = {};
+GAME1_GROUPS.forEach((group) => {
+  const saved = Array.isArray(portrait.groups[group.id]) ? portrait.groups[group.id].filter((item) => typeof item === 'string') : [];
+  selectedTags[group.id] = new Set(saved);
+});
+let game1ReturnFocus = null;
+let game1CurrentStep = 'intro';
+const GAME1_NEXT = { gostos: 'emocoes', emocoes: 'qualidades', qualidades: 'medos', medos: 'rico' };
+const game1SaveBtn = $('#game1Save');
+
+function game1TagLabel(group, id) {
+  const found = group.tags.find(([tagId]) => tagId === id);
+  return found ? found[1] : id;
+}
+
+function renderGame1Group(group) {
+  const container = $(`#game1${cap(group.id)}`);
+  container.innerHTML = '';
+  const tagIds = new Set(group.tags.map(([id]) => id));
+
+  group.tags.forEach(([id, label]) => {
+    const pressed = selectedTags[group.id].has(id);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'chip';
+    button.dataset.tag = id;
+    button.setAttribute('aria-pressed', String(pressed));
+    button.textContent = label;
+    button.addEventListener('click', () => {
+      if (selectedTags[group.id].has(id)) selectedTags[group.id].delete(id);
+      else selectedTags[group.id].add(id);
+      button.setAttribute('aria-pressed', String(!pressed));
+      game1Error.hidden = true;
+      updateGame1SavedButton();
+    });
+    container.appendChild(button);
+  });
+
+  selectedTags[group.id].forEach((id) => {
+    if (tagIds.has(id)) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'chip chip-custom';
+    button.dataset.custom = id;
+    button.setAttribute('aria-pressed', 'true');
+    button.setAttribute('aria-label', `Remover ${id}`);
+    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    icon.setAttribute('class', 'icon');
+    icon.setAttribute('aria-hidden', 'true');
+    const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    use.setAttribute('href', '#i-sparkle');
+    icon.appendChild(use);
+    button.append(icon, document.createTextNode(id));
+    button.addEventListener('click', () => {
+      selectedTags[group.id].delete(id);
+      renderGame1Group(group);
+      updateGame1SavedButton();
+    });
+    container.appendChild(button);
+  });
+}
+
+function renderGame1All() {
+  GAME1_GROUPS.forEach(renderGame1Group);
+}
+
+function game1SelectedCount() {
+  return GAME1_GROUPS.reduce((total, group) => total + selectedTags[group.id].size, 0);
+}
+
+function updateGame1SavedButton() {
+  const total = game1SelectedCount();
+  game1SavedBtn.hidden = total === 0;
+  game1SavedCount.textContent = total ? `(${total})` : '';
+}
+
+function renderGame1Portrait() {
+  const figureAvatar = savedProfile && savedProfile.avatar && avatars[savedProfile.avatar] ? savedProfile.avatar : 'lele';
+  game1Figure.src = avatars[figureAvatar] || avatars.lele;
+  game1Figure.alt = savedProfile && savedProfile.name ? `A figura de ${savedProfile.name}` : 'Personagem do retrato';
+  game1PortraitName.textContent = (savedProfile && savedProfile.name) || 'Você';
+
+  game1PortraitSections.innerHTML = '';
+  GAME1_GROUPS.forEach((group) => {
+    const chosen = [...selectedTags[group.id]].map((id) => game1TagLabel(group, id));
+    if (!chosen.length) return;
+    const section = document.createElement('div');
+    section.className = 'portrait-section';
+    const heading = document.createElement('h3');
+    heading.textContent = group.title;
+    const list = document.createElement('ul');
+    list.className = 'portrait-chips';
+    chosen.forEach((text) => {
+      const item = document.createElement('li');
+      item.className = 'portrait-chip';
+      item.textContent = text;
+      list.appendChild(item);
+    });
+    section.append(heading, list);
+    game1PortraitSections.appendChild(section);
+  });
+
+  if (!game1PortraitSections.children.length) {
+    const hint = document.createElement('p');
+    hint.className = 'game-hint';
+    hint.textContent = 'Nada marcado ainda — volte e escolha o que te descreve.';
+    game1PortraitSections.appendChild(hint);
+  }
+}
+
+function setGame1Step(step) {
+  game1Steps.forEach((section) => {
+    section.hidden = section.dataset.step !== step;
+  });
+
+  const progressStep = game1ProgressSteps[step];
+  game1Progress.hidden = !progressStep;
+  if (progressStep) {
+    $$('span', game1Progress).forEach((bar, index) => {
+      bar.classList.toggle('on', index < progressStep);
+    });
+  }
+
+  const showFooter = step === 'rico' || Boolean(GAME1_NEXT[step]);
+  game1Footer.hidden = !showFooter;
+  game1SaveBtn.textContent = step === 'rico' ? 'Guardar meu autorretrato' : 'Continuar';
+  if (step === 'rico') renderGame1Portrait();
+  game1CurrentStep = step;
+  game1Body.scrollTop = 0;
+  const heading = $('.game-step:not([hidden]) h2', game1);
+  if (heading) heading.focus({ preventScroll: true });
+}
+
+function openGame1() {
+  if (!game1 || game1.open) return;
+  game1ReturnFocus = document.activeElement;
+  updateGame1SavedButton();
+  renderGame1All();
+  game1.showModal();
+  document.body.classList.add('game-open');
+  setGame1Step('intro');
+}
+
+function closeGame1() {
+  if (game1 && game1.open) game1.close();
+}
+
+game1.addEventListener('close', () => {
+  document.body.classList.remove('game-open');
+  if (location.hash === '#jogo-1') {
+    history.replaceState(null, '', `${location.pathname}${location.search}#jogos`);
+  }
+  if (game1ReturnFocus && typeof game1ReturnFocus.focus === 'function') {
+    game1ReturnFocus.focus({ preventScroll: true });
+  }
+});
+
+game1.addEventListener('click', (event) => {
+  if (event.target === game1) closeGame1();
+});
+
+$$('[data-game1-back]', game1).forEach((button) => {
+  button.addEventListener('click', () => setGame1Step(button.dataset.game1Back));
+});
+
+$('[data-game1-start]', game1).addEventListener('click', () => {
+  game1Error.hidden = true;
+  renderGame1All();
+  setGame1Step('gostos');
+});
+
+game1SavedBtn.addEventListener('click', () => {
+  setGame1Step('rico');
+});
+
+$$('[data-game1-custom]', game1).forEach((button) => {
+  button.addEventListener('click', () => addGame1Custom(button.dataset.game1Custom));
+});
+
+$$('.custom-tag-row input', game1).forEach((input) => {
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      const groupId = input.id.replace('game1Custom', '').toLowerCase();
+      addGame1Custom(groupId);
+    }
+  });
+});
+
+function addGame1Custom(groupId) {
+  const group = game1GroupById(groupId);
+  if (!group) return;
+  const input = $(`#game1Custom${cap(groupId)}`);
+  const text = input.value.trim().slice(0, 40);
+  if (!text) {
+    input.focus();
+    return;
+  }
+  selectedTags[groupId].add(text);
+  input.value = '';
+  game1Error.hidden = true;
+  renderGame1Group(group);
+  updateGame1SavedButton();
+  game1Status.textContent = 'Ideia sua adicionada.';
+}
+
+game1SaveBtn.addEventListener('click', () => {
+  if (game1CurrentStep !== 'rico') {
+    const next = GAME1_NEXT[game1CurrentStep];
+    if (next) setGame1Step(next);
+    return;
+  }
+  if (game1SelectedCount() === 0) {
+    game1Error.hidden = false;
+    return;
+  }
+  const groups = {};
+  GAME1_GROUPS.forEach((group) => {
+    groups[group.id] = [...selectedTags[group.id]];
+  });
+  portrait = {
+    figure: (savedProfile && savedProfile.avatar) || 'lele',
+    groups,
+    updatedAt: new Date().toISOString()
+  };
+  store.set('autorretrato', portrait);
+  updateGame1SavedButton();
+  game1Status.textContent = 'Autorretrato guardado.';
+  setGame1Step('finish');
+});
+
+$('#game1SeePortrait').addEventListener('click', () => setGame1Step('rico'));
+
 function syncGame8FromHash() {
   if (location.hash === '#jogo-8') openGame8();
   else if (game8.open) closeGame8();
@@ -735,13 +1017,21 @@ function syncGame6FromHash() {
   else if (game6.open) closeGame6();
 }
 
+function syncGame1FromHash() {
+  if (location.hash === '#jogo-1') openGame1();
+  else if (game1.open) closeGame1();
+}
+
 function syncGamesFromHash() {
+  syncGame1FromHash();
   syncGame6FromHash();
   syncGame8FromHash();
 }
 
 window.addEventListener('hashchange', syncGamesFromHash);
+updateGame1SavedButton();
 updateGame8SavedButton();
+if (location.hash === '#jogo-1') openGame1();
 if (location.hash === '#jogo-8') openGame8();
 
 /* --------------------------------------------------------------------------

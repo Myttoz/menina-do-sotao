@@ -1777,3 +1777,112 @@ body.calm .size-card:hover { transform: none; }
   background: rgba(248, 225, 165, .55);
   box-shadow: 0 0 0 1px var(--gold-deep), 0 8px 16px rgba(102, 43, 117, .12);
 }
+
+/* ==========================================================================
+   Jogo 1 · Quem sou eu?
+   ========================================================================== */
+
+.group-label {
+  display: block;
+  margin: 0 0 8px;
+  font-size: .8rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+.custom-tag-row { margin-top: 12px; }
+.game-field + .game-field { margin-top: 18px; }
+
+.portrait-panel {
+  position: relative;
+  margin: 20px 0 4px;
+  padding: 22px 18px 18px;
+  border: 2px solid rgba(102, 43, 117, .18);
+  border-radius: 26px;
+  background: radial-gradient(120% 90% at 50% 0%, #FDF3D8 0%, #F6E7EA 58%, #EBDCE9 100%);
+  text-align: center;
+  overflow: hidden;
+}
+.portrait-figure {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 152px;
+  margin-bottom: 4px;
+}
+.portrait-figure::before {
+  content: "";
+  position: absolute;
+  width: 148px;
+  height: 148px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, #F8E1A5 0%, #EAD6E4 64%, rgba(234, 214, 228, 0) 74%);
+}
+.portrait-figure img {
+  position: relative;
+  z-index: 1;
+  height: 148px;
+  width: auto;
+  filter: drop-shadow(0 10px 12px rgba(102, 43, 117, .2));
+}
+.portrait-name {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 12px;
+  font-family: 'Baloo 2', sans-serif;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  color: var(--plum);
+}
+.portrait-spark { position: absolute; color: var(--gold-deep); opacity: .85; }
+.portrait-spark-1 { top: 14px; left: 16px; font-size: 1rem; }
+.portrait-spark-2 { top: 40px; right: 18px; font-size: .8rem; }
+.portrait-spark-3 { bottom: 96px; left: 24px; font-size: .75rem; color: var(--plum-soft); }
+.portrait-sections {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 8px;
+  text-align: left;
+}
+.portrait-section {
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: rgba(255, 252, 244, .78);
+}
+.portrait-section h3 {
+  margin: 0 0 5px;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+.portrait-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.portrait-chip {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--cream-2);
+  border: 1px solid rgba(102, 43, 117, .15);
+  color: var(--plum-deep);
+  font-size: .76rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 680px) {
+  .portrait-figure { height: 128px; }
+  .portrait-figure img { height: 126px; }
+  .portrait-name { font-size: 1.3rem; }
+}
+
+.chip { display: inline-flex; align-items: center; gap: 6px; }
+.chip-custom .icon { width: .85em; height: .85em; }

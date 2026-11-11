@@ -117,7 +117,7 @@
       </div>
 
       <div class="game-grid">
-        <a class="game-card tint-rose" data-game="1" href="#jogos">
+        <a class="game-card tint-rose" data-game="1" href="#jogo-1">
           <div class="card-inner">
             <div class="card-art">
               <span class="card-num">1</span>
@@ -603,6 +603,138 @@
 
       <div class="game-footer" id="game8Footer" hidden>
         <button class="btn btn-primary" type="button" id="game8Save">Guardar minha caixa</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="game-dialog" id="game1" aria-labelledby="game1Title">
+    <div class="game-shell">
+      <div class="game-top">
+        <div class="game-top-row">
+          <span class="game-kicker">Jogo 1 · Atividade do livro</span>
+          <button class="game-close" type="button" data-close-game aria-label="Fechar o jogo">
+            <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+          </button>
+        </div>
+        <div class="game-progress" id="game1Progress" aria-hidden="true" hidden>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div class="game-body" id="game1Body">
+        <section class="game-step" data-step="intro">
+          <div class="game-hero-dragon" aria-hidden="true">
+            <span class="dragon-halo"></span>
+            <img src="assets/lele-doll-v2.webp" alt="">
+            <span class="game-spark game-spark-1">✦</span>
+            <span class="game-spark game-spark-2">✦</span>
+          </div>
+          <p class="game-eyebrow">O brilho que tem dentro de você</p>
+          <h2 id="game1Title" tabindex="-1">Quem sou eu?</h2>
+          <p class="game-lead">Descobrindo a própria essência. Assim como a Lelê, você também tem suas cores, seus gostos e suas emoções.</p>
+          <p class="game-lead">Cada emoção faz parte de quem você é — e tudo bem sentir tudo isso.</p>
+          <div class="game-actions">
+            <button class="btn btn-primary" type="button" data-game1-start>Montar meu autorretrato</button>
+            <button class="btn btn-secondary" type="button" id="game1SavedBtn" data-game1-saved hidden>Ver meu autorretrato <span id="game1SavedCount"></span></button>
+            <button class="btn btn-ghost" type="button" data-close-game>Agora não</button>
+          </div>
+          <p class="game-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg> Seu autorretrato fica guardado só neste aparelho.</p>
+        </section>
+
+        <section class="game-step" data-step="gostos" hidden>
+          <button class="game-back" type="button" data-game1-back="intro">← Voltar</button>
+          <p class="game-eyebrow">Passo 1 de 5</p>
+          <h2 tabindex="-1">O que eu gosto?</h2>
+          <p class="game-lead">Pode marcar quantos quiser — ou criar os seus.</p>
+          <div class="chips" id="game1Gostos"></div>
+          <div class="custom-tool-row custom-tag-row">
+            <input id="game1CustomGostos" type="text" maxlength="40" placeholder="Algo que você gosta…" autocomplete="off" aria-label="Escrever algo que você gosta">
+            <button class="btn btn-secondary custom-add" type="button" data-game1-custom="gostos"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg> Adicionar</button>
+          </div>
+        </section>
+
+        <section class="game-step" data-step="emocoes" hidden>
+          <button class="game-back" type="button" data-game1-back="gostos">← Voltar</button>
+          <p class="game-eyebrow">Passo 2 de 5</p>
+          <h2 tabindex="-1">O que eu sinto?</h2>
+          <p class="game-lead">Toda emoção é bem-vinda aqui. Quais moram em você?</p>
+          <div class="chips" id="game1Emocoes"></div>
+          <div class="custom-tool-row custom-tag-row">
+            <input id="game1CustomEmocoes" type="text" maxlength="40" placeholder="Uma emoção sua…" autocomplete="off" aria-label="Escrever uma emoção">
+            <button class="btn btn-secondary custom-add" type="button" data-game1-custom="emocoes"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg> Adicionar</button>
+          </div>
+        </section>
+
+        <section class="game-step" data-step="qualidades" hidden>
+          <button class="game-back" type="button" data-game1-back="emocoes">← Voltar</button>
+          <p class="game-eyebrow">Passo 3 de 5</p>
+          <h2 tabindex="-1">O que eu sou?</h2>
+          <p class="game-lead">Suas qualidades, do seu jeito.</p>
+          <div class="chips" id="game1Qualidades"></div>
+          <div class="custom-tool-row custom-tag-row">
+            <input id="game1CustomQualidades" type="text" maxlength="40" placeholder="Uma qualidade sua…" autocomplete="off" aria-label="Escrever uma qualidade">
+            <button class="btn btn-secondary custom-add" type="button" data-game1-custom="qualidades"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg> Adicionar</button>
+          </div>
+        </section>
+
+        <section class="game-step" data-step="medos" hidden>
+          <button class="game-back" type="button" data-game1-back="qualidades">← Voltar</button>
+          <p class="game-eyebrow">Passo 4 de 5</p>
+          <h2 tabindex="-1">Meus medos e sonhos</h2>
+          <p class="game-lead">O que te assusta? E o que te faz sonhar?</p>
+          <div class="game-field">
+            <span class="group-label">Meus medos</span>
+            <div class="chips" id="game1Medos"></div>
+            <div class="custom-tool-row custom-tag-row">
+              <input id="game1CustomMedos" type="text" maxlength="40" placeholder="Um medo seu…" autocomplete="off" aria-label="Escrever um medo">
+              <button class="btn btn-secondary custom-add" type="button" data-game1-custom="medos"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg> Adicionar</button>
+            </div>
+          </div>
+          <div class="game-field">
+            <span class="group-label">Meus sonhos</span>
+            <div class="chips" id="game1Sonhos"></div>
+            <div class="custom-tool-row custom-tag-row">
+              <input id="game1CustomSonhos" type="text" maxlength="40" placeholder="Um sonho seu…" autocomplete="off" aria-label="Escrever um sonho">
+              <button class="btn btn-secondary custom-add" type="button" data-game1-custom="sonhos"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg> Adicionar</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="game-step" data-step="rico" hidden>
+          <button class="game-back" type="button" data-game1-back="medos">← Voltar</button>
+          <p class="game-eyebrow">Passo 5 de 5</p>
+          <h2 tabindex="-1">Meu autorretrato</h2>
+          <p class="game-lead">Veja como você é — por dentro e por fora.</p>
+          <div class="portrait-panel">
+            <span class="portrait-spark portrait-spark-1" aria-hidden="true">✦</span>
+            <span class="portrait-spark portrait-spark-2" aria-hidden="true">✦</span>
+            <span class="portrait-spark portrait-spark-3" aria-hidden="true">✦</span>
+            <div class="portrait-figure">
+              <img id="game1Figure" src="assets/pawn-lele.webp" alt="">
+            </div>
+            <p class="portrait-name" id="game1PortraitName">Você</p>
+            <div class="portrait-sections" id="game1PortraitSections"></div>
+          </div>
+          <p class="game-error" id="game1Error" role="alert" hidden>Escolha pelo menos uma coisa que te descreva. Pode ser um sentimento, um gosto, uma qualidade…</p>
+        </section>
+
+        <section class="game-step" data-step="finish" hidden>
+          <div class="game-finish">
+            <span class="finish-badge" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+            <h2 tabindex="-1">Você é única e especial.</h2>
+            <p class="game-lead">Cada pedacinho de você é importante: seus gostos, seus medos, seus sonhos. Guardar esse retrato é um jeito de lembrar disso.</p>
+            <div class="game-actions">
+              <button class="btn btn-primary" type="button" data-close-game>Voltar aos jogos</button>
+              <button class="btn btn-secondary" type="button" id="game1SeePortrait">Ver meu autorretrato</button>
+            </div>
+          </div>
+        </section>
+
+        <p class="sr-only" id="game1Status" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="game-footer" id="game1Footer" hidden>
+        <button class="btn btn-primary" type="button" id="game1Save">Continuar</button>
       </div>
     </div>
   </dialog>
