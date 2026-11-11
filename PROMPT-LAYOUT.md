@@ -184,15 +184,12 @@ Mapeamento recomendado:
 |---|---|
 | `logo.webp` | logotipo no cabeçalho e rodapé |
 | `lele-doll.webp` | Lelê de corpo inteiro no hero |
-| `lele-full.webp` | Lelê de braços abertos (reserva) |
-| `lele-happy.webp` | cartão 8 — Caixa de ferramentas |
-| `lele-pillow.webp` | cartão 2 — O que eu preciso agora? |
+| `lele-doll-v2.webp` | cartão 8 — Caixa de ferramentas (recorte limpo da página 5) |
 | `pawn-lele.webp` | cartão 1 e avatar |
 | `pawn-dragon.webp` | avatar “Dragão” |
 | `pawn-blue.webp` | avatar “Azul” |
 | `pawn-brown.webp` | avatar “Marrom” |
 | `dragon-green.webp` | cartão 6 — Quais são meus dragões? |
-| `lele-yellowdragon.webp` | cartão 7 — Como derrotar meus dragões? |
 | `lock-key.webp` | cartão 3 — A chave do sótão |
 | `dollhouse.webp` | cartão 4 — O que tem no meu sótão? |
 | `book-cover.webp` | capa do livro na seção de divulgação |
@@ -201,11 +198,11 @@ Mapeamento recomendado:
 | `house-attic.webp` | reserva para o jogo 3 |
 | `attic-window.webp` | reserva para o jogo 4 |
 | `knight-scene.webp` | reserva para o jogo 7 |
-| `knight-dragon.webp` | reserva para o jogo 7 |
 | `board-game.webp` | tabuleiro do livro (fase futura) |
 | `cover-art.webp` | arte da capa (fase futura) |
 | `cover-scene.webp` | arte da capa (fase futura) |
-| `lele-bed.webp` | reserva |
+| `knight-dragon.webp` | cartão 7 — Como derrotar meus dragões? (menino cavaleiro x dragão) |
+| `lele-bed.webp` | cartão 2 — O que eu preciso agora? (Lelê triste na cama) |
 | `lele-face.webp` | favicon/avatar |
 | `favicon.png` | favicon |
 
@@ -290,13 +287,13 @@ Conteúdo dos 8 cartões (usar exatamente):
 | # | Título | Descrição | Imagem | Tom |
 |---|---|---|---|---|
 | 1 | Quem sou eu? | Monte seu autorretrato e celebre o que te faz único. | `pawn-lele.webp` | rosa |
-| 2 | O que eu preciso agora? | Um quiz gentil para descobrir o que seu coração pede hoje. | `lele-pillow.webp` | azul-pervinca |
+| 2 | O que eu preciso agora? | Um quiz gentil para descobrir o que seu coração pede hoje. | `lele-bed.webp` | azul-pervinca |
 | 3 | A chave do sótão | Quem pode entrar em cada cômodo da sua confiança? | `lock-key.webp` | dourado |
 | 4 | O que tem no meu sótão? | Encha sua caixinha com o que te faz bem. | `dollhouse.webp` | verde-sálvia |
 | 5 | Recadinho do coração | Escreva um carinho para alguém especial. | corações em SVG | rosa-claro |
 | 6 | Quais são meus dragões? | Dê nome e tamanho para o que te incomoda. | `dragon-green.webp` | oliva |
-| 7 | Como derrotar meus dragões? | Jogue o tabuleiro e encontre suas estratégias. | `lele-yellowdragon.webp` | mauve |
-| 8 | Caixa de ferramentas | Guarde o que te acalma e te dá coragem. | `lele-happy.webp` | azul-petróleo |
+| 7 | Como derrotar meus dragões? | Jogue o tabuleiro e encontre suas estratégias. | `knight-dragon.webp` | mauve |
+| 8 | Caixa de ferramentas | Guarde o que te acalma e te dá coragem. | `lele-doll-v2.webp` | azul-petróleo |
 
 Cores dos cartões (pares moldura/fundo):
 
