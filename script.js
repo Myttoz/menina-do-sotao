@@ -570,7 +570,6 @@ const game8BreathCue = $('#game8BreathCue');
 const game8Count = $('#game8Count');
 const game8ArmySlots = $('#game8ArmySlots');
 const game8ArmyNumber = $('#game8ArmyNumber');
-const game8ArmyDrum = $('#game8ArmyDrum');
 const game8CountBack = $('#game8CountBack');
 const game8Music = $('#game8Music');
 const game8MusicNote = $('#game8MusicNote');
@@ -805,6 +804,7 @@ function closeGame8() {
 
 game8.addEventListener('close', () => {
   document.body.classList.remove('game-open');
+  clearGame8ArmyTimer();
   if (location.hash === '#jogo-8') {
     history.replaceState(null, '', `${location.pathname}${location.search}#jogos`);
   }
@@ -907,9 +907,16 @@ game8BreathSkip.addEventListener('click', () => {
 
 game8.addEventListener('close', clearGame8BreathTimers);
 
-/* Montar o exército: contar até 10 tocando no tambor */
+/* Exército: contagem progressiva automática de 1 a 10 — um guerreiro por segundo */
+const GAME8_ARMY_SECONDS = 10;
 const GAME8_ARMY_ORDER = ['lele', 'blue', 'brown', 'dragon'];
 let armyCount = 0;
+let game8ArmyTimer = null;
+let game8ArmySecond = 0;
+
+function clearGame8ArmyTimer() {
+  if (game8ArmyTimer) { clearInterval(game8ArmyTimer); game8ArmyTimer = null; }
+}
 
 function game8ArmyOrder() {
   const first = (savedProfile && savedProfile.avatar && avatars[savedProfile.avatar]) ? savedProfile.avatar : null;
@@ -934,28 +941,41 @@ function renderGame8Army() {
     }
     game8ArmySlots.appendChild(slot);
   }
-  if (armyCount === 0) game8ArmyNumber.textContent = 'Toque no tambor!';
-  else if (armyCount < 10) game8ArmyNumber.textContent = `Guerreiro ${armyCount} de 10`;
-  else game8ArmyNumber.textContent = 'EXÉRCITO COMPLETO!';
-  game8ArmyDrum.firstElementChild.textContent = armyCount >= 10 ? '✓' : String(armyCount + 1);
-  game8ArmyDrum.disabled = armyCount >= 10;
+  if (armyCount === 0) game8ArmyNumber.textContent = 'A conta vai começar…';
+  else if (armyCount < GAME8_ARMY_SECONDS) game8ArmyNumber.textContent = `Guerreiro ${armyCount} do meu exército`;
+  else game8ArmyNumber.textContent = 'EXÉRCIO COMPLETO!';
 }
 
-game8ArmyDrum.addEventListener('click', () => {
-  if (armyCount >= 10) return;
-  armyCount += 1;
-  sfx('step');
+function startGame8ArmyCount() {
+  clearGame8ArmyTimer();
+  armyCount = 0;
+  game8ArmySecond = 0;
   renderGame8Army();
-  if (armyCount === 10) sfx('win');
-});
+  game8ArmyTimer = setInterval(() => {
+    game8ArmySecond += 1;
+    if (game8ArmySecond > GAME8_ARMY_SECONDS) { clearGame8ArmyTimer(); return; }
+    armyCount = game8ArmySecond;
+    sfx('step');
+    renderGame8Army();
+    if (armyCount >= GAME8_ARMY_SECONDS) {
+      clearGame8ArmyTimer();
+      sfx('win');
+      game8ArmyNumber.textContent = 'EXÉRCIO COMPLETO!';
+      game8ArmyTimer = setTimeout(() => setGame8Step('box'), 3500);
+    }
+  }, 1000);
+}
 
 game8Count.addEventListener('click', () => {
-  armyCount = 0;
-  renderGame8Army();
+  startGame8ArmyCount();
   setGame8Step('counting');
 });
 
-game8CountBack.addEventListener('click', () => setGame8Step('box'));
+game8CountBack.addEventListener('click', () => {
+  clearGame8ArmyTimer();
+  setGame8Step('box');
+});
+
 
 /* Meu bloquinho: páginas guardadas no aparelho */
 const game8NotebookDateFmt = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long' });
