@@ -84,6 +84,18 @@ Jogo 8 "Caixa de ferramentas" implementado:
   - guardada em localStorage (lele:v1:toolbox), botão "Ver minha caixa";
   - ilustração knight-dragon.webp na abertura; ícones SVG no sprite.
 
+Jogo 7 "Como derrotar meus dragões?" implementado (branch carta-na-manga):
+  - tabuleiro serpentina de 60 casas (6x10), casas terminadas em 0 douradas
+    (desafio); INICIO e CHEGADA nas pontas;
+  - dado virtual animado (faces 1-6 com pips), avatar do cantinho como
+    peão; retomar de onde parou ("Continuar a jornada (casa N)");
+  - regras do livro: PAR -> Identificando, ÍMPAR -> Derrotando,
+    casa x0 -> Desafio antes de avançar;
+  - 6 cartas de cada tipo com textos fiéis ao livro; cartas não se repetem
+    em seguida; campo de anotação no Identificando; contador de desafios;
+  - vitórias acumuladas e desafios contados no localStorage (lele:v1:batalha);
+  - recomeçar/apagar progresso com confirmação de dois toques.
+
 Jogo 1 "Quem sou eu?" implementado (branch carta-na-manga):
   - fluxo: introdução -> gostos -> emoções -> qualidades -> medos e sonhos
     -> autorretrato -> conclusão;
@@ -177,7 +189,7 @@ Publicação futura:
    celular e no notebook.
 2. Publicar o jogo 6 (commit e push desta rodada).
 3. Decidir se junta os jogos 1 e 7 à main (merge carta-na-manga) ou deixa
-   como carta na manga.
+   como carta na manga. Push da main ainda pendente (imagens corrigidas).
 5. Testar os dois jogos no celular e no notebook.
 6. Mostrar o link final para a psicóloga.
 7. Só depois: preços, guia do profissional, privacidade, domínio próprio.

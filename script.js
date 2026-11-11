@@ -185,7 +185,7 @@ $$('input[name="avatar"]').forEach((input) => {
    Quando um jogo for implementado, basta adicionar o número em playableGames.
    -------------------------------------------------------------------------- */
 
-const playableGames = new Set(['1', '6', '8']);
+const playableGames = new Set(['1', '6', '7', '8']);
 
 $$('.game-card').forEach((card) => {
   card.addEventListener('click', (event) => {
@@ -384,6 +384,7 @@ $$('[data-close-game]').forEach((button) => {
   button.addEventListener('click', () => {
     closeGame1();
     closeGame6();
+    closeGame7();
     closeGame8();
   });
 });
@@ -1007,6 +1008,329 @@ game1SaveBtn.addEventListener('click', () => {
 
 $('#game1SeePortrait').addEventListener('click', () => setGame1Step('rico'));
 
+/* --------------------------------------------------------------------------
+   Jogo 7 · Como derrotar meus dragões?
+   Tabuleiro de 60 casas, dado e cartas (Atividade 7 do livro).
+   Regra do livro: PAR -> carta Identificando; ÍMPAR -> Derrotando;
+   casa terminada em 0 -> carta Desafio antes de avançar.
+   Progresso guardado só no aparelho.
+   -------------------------------------------------------------------------- */
+
+const game7 = $('#game7');
+const game7Body = $('#game7Body');
+const game7Footer = $('#game7Footer');
+const game7Steps = $$('.game-step', game7);
+const game7Position = $('#game7Position');
+const game7Board = $('#game7Board');
+const game7Die = $('#game7Die');
+const game7DieFace = $('#game7DieFace');
+const game7Live = $('#game7StatusLive');
+const game7Start = $('#game7Start');
+const game7Resume = $('#game7Resume');
+const game7ResumeAt = $('#game7ResumeAt');
+const game7Victories = $('#game7Victories');
+const game7Stats = $('#game7Stats');
+const game7CardPanel = $('#game7CardPanel');
+const game7CardKicker = $('#game7CardKicker');
+const game7CardTitle = $('#game7CardTitle');
+const game7CardBody = $('#game7CardBody');
+const game7CardIconUse = $('#game7CardIconUse');
+const game7CardField = $('#game7CardField');
+const game7CardNote = $('#game7CardNote');
+const game7CardDone = $('#game7CardDone');
+const game7Reset = $('#game7Reset');
+const game7PlayAgain = $('#game7PlayAgain');
+
+const GAME7_CARDS = {
+  identificando: [
+    { title: 'Quais são seus dragões?', body: 'Quando ele aparece? Em qual local ou perto de quem ele aparece?', icon: 'i-talk' },
+    { title: 'Como me sinto?', body: 'O que eu faço quando ele aparece?', icon: 'i-talk' },
+    { title: 'O que passa pela minha cabeça?', body: 'Quando ele aparece? E o que eu faria se não me sentisse dessa forma?', icon: 'i-talk' },
+    { title: 'O que precisa mudar?', body: 'O que precisa mudar na sua vida para esse dragão diminuir de tamanho?', icon: 'i-talk' },
+    { title: 'Quem me ajuda?', body: 'Quem me ajuda a lidar com esse dragão?', icon: 'i-talk' },
+    { title: 'Fogo pelas ventas?', body: 'Quem faz com que o seu dragão solte fogo pelas ventas? O que pode acalmar o seu dragão?', icon: 'i-talk' }
+  ],
+  derrotando: [
+    { title: 'Respire devagar', body: 'Inspire pelo nariz, bem devagar, e solte o ar pela boca bem lentamente.', icon: 'i-breath' },
+    { title: 'Conte até 10', body: 'Devagar, um número de cada vez.', icon: 'i-count' },
+    { title: 'Fale com alguém', body: 'Conte para alguém sobre como você se sente.', icon: 'i-talk' },
+    { title: 'Escreva o que sente', body: 'Escreva sobre os seus sentimentos — coloque no papel o que você sente.', icon: 'i-pencil' },
+    { title: 'Ouça uma música', body: 'Uma música que acalme você.', icon: 'i-music' },
+    { title: 'Faça uma pausa segura', body: 'Pare, respire e se afaste por 1 minuto.', icon: 'i-pause' }
+  ],
+  desafio: [
+    { title: 'Cante uma música', body: 'Cante uma música que você gosta.', icon: 'i-music' },
+    { title: 'Dance sua música', body: 'Dance sua música preferida.', icon: 'i-sparkle' },
+    { title: 'Imite um personagem', body: 'Imite um personagem que você goste.', icon: 'i-sparkle' },
+    { title: '1 minuto sem falar', body: 'Fique 1 minuto sem falar.', icon: 'i-pause' },
+    { title: 'Bolinha de papel', body: 'Sopre uma bolinha de papel até o outro lado da mesa, usando um sopro bem suave.', icon: 'i-breath' },
+    { title: 'Equilíbrio de dragão', body: 'Fique em uma perna só por 5 segundos, como um dragão tentando manter o equilíbrio.', icon: 'i-sparkle' }
+  ]
+};
+
+const GAME7_CARD_KIND = {
+  identificando: { label: 'Identificando o Dragão', done: 'Entendi — seguir a jornada' },
+  derrotando: { label: 'Derrotando o Dragão', done: 'Vou praticar!' },
+  desafio: { label: 'Desafio', done: 'Já cumpri!' }
+};
+
+let battle = store.get('batalha', null);
+if (!battle || typeof battle !== 'object') battle = { position: 0, victories: 0, challenges: 0 };
+battle.position = Math.min(60, Math.max(0, parseInt(battle.position, 10) || 0));
+battle.victories = Math.max(0, parseInt(battle.victories, 10) || 0);
+battle.challenges = Math.max(0, parseInt(battle.challenges, 10) || 0);
+
+const lastGame7Card = { identificando: -1, derrotando: -1, desafio: -1 };
+let game7CurrentCardKind = null;
+let game7Rolling = false;
+let game7ReturnFocus = null;
+let game7StartArmed = false;
+let game7StartTimer;
+let game7ResetArmed = false;
+let game7ResetTimer;
+
+const game7Token = () => avatars[(savedProfile && savedProfile.avatar) || 'lele'] || avatars.lele;
+
+function game7CellNumber(row, col) {
+  return row % 2 === 0 ? row * 10 + col + 1 : row * 10 + (9 - col) + 1;
+}
+
+function renderGame7Board() {
+  game7Board.innerHTML = '';
+  for (let row = 0; row < 6; row++) {
+    for (let col = 0; col < 10; col++) {
+      const n = game7CellNumber(row, col);
+      const cell = document.createElement('div');
+      cell.className = 'cell';
+      cell.dataset.square = String(n);
+      if (n % 10 === 0) cell.classList.add('cell--desafio');
+      if (n === 60) cell.classList.add('cell--finish');
+      if (n === battle.position) {
+        cell.classList.add('cell--current');
+        const token = document.createElement('img');
+        token.className = 'token';
+        token.src = game7Token();
+        token.alt = '';
+        cell.appendChild(token);
+      }
+      const number = document.createElement('span');
+      number.textContent = String(n);
+      cell.appendChild(number);
+      game7Board.appendChild(cell);
+    }
+  }
+  game7Position.textContent = String(battle.position);
+}
+
+function setGame7DieFace(value) {
+  game7DieFace.dataset.value = String(value);
+}
+
+function setGame7Step(step) {
+  game7Steps.forEach((section) => {
+    section.hidden = section.dataset.step !== step;
+  });
+  game7Footer.hidden = step !== 'board';
+  if (step === 'board') renderGame7Board();
+  game7Body.scrollTop = 0;
+  const heading = $('.game-step:not([hidden]) h2', game7);
+  if (heading) heading.focus({ preventScroll: true });
+}
+
+function updateGame7Intro() {
+  const inProgress = battle.position > 0 && battle.position < 60;
+  game7Resume.hidden = !inProgress;
+  game7ResumeAt.textContent = inProgress ? `(casa ${battle.position})` : '';
+  game7Victories.textContent = battle.victories > 0 ? `Vitórias até agora: ${battle.victories}` : '';
+  game7Start.textContent = inProgress ? 'Começar de novo' : 'Começar a jornada';
+}
+
+function saveBattle() {
+  battle.inProgress = battle.position > 0 && battle.position < 60;
+  battle.updatedAt = new Date().toISOString();
+  store.set('batalha', battle);
+}
+
+function openGame7() {
+  if (!game7 || game7.open) return;
+  game7ReturnFocus = document.activeElement;
+  updateGame7Intro();
+  game7.showModal();
+  document.body.classList.add('game-open');
+  setGame7Step('intro');
+}
+
+function closeGame7() {
+  if (game7 && game7.open) game7.close();
+}
+
+game7.addEventListener('close', () => {
+  document.body.classList.remove('game-open');
+  if (location.hash === '#jogo-7') {
+    history.replaceState(null, '', `${location.pathname}${location.search}#jogos`);
+  }
+  if (game7ReturnFocus && typeof game7ReturnFocus.focus === 'function') {
+    game7ReturnFocus.focus({ preventScroll: true });
+  }
+});
+
+game7.addEventListener('click', (event) => {
+  if (event.target === game7) closeGame7();
+});
+
+game7Start.addEventListener('click', () => {
+  const inProgress = battle.position > 0 && battle.position < 60;
+  if (inProgress && !game7StartArmed) {
+    game7StartArmed = true;
+    game7Start.textContent = 'Apagar e começar de novo?';
+    clearTimeout(game7StartTimer);
+    game7StartTimer = setTimeout(() => {
+      game7StartArmed = false;
+      updateGame7Intro();
+    }, 4000);
+    return;
+  }
+  clearTimeout(game7StartTimer);
+  game7StartArmed = false;
+  battle.position = 0;
+  battle.challenges = 0;
+  saveBattle();
+  renderGame7Board();
+  setGame7Step('board');
+  game7Live.textContent = 'Toque no dado para jogar.';
+});
+
+game7Resume.addEventListener('click', () => {
+  setGame7Step('board');
+  game7Live.textContent = `De volta à casa ${battle.position}. Toque no dado para jogar.`;
+});
+
+game7Reset.addEventListener('click', () => {
+  if (!game7ResetArmed) {
+    game7ResetArmed = true;
+    game7Reset.textContent = 'Recomeçar?';
+    clearTimeout(game7ResetTimer);
+    game7ResetTimer = setTimeout(() => {
+      game7ResetArmed = false;
+      game7Reset.textContent = 'Recomeçar';
+    }, 4000);
+    return;
+  }
+  clearTimeout(game7ResetTimer);
+  game7ResetArmed = false;
+  game7Reset.textContent = 'Recomeçar';
+  battle.position = 0;
+  battle.challenges = 0;
+  saveBattle();
+  renderGame7Board();
+  game7Live.textContent = 'Toque no dado para jogar.';
+});
+
+game7Die.addEventListener('click', rollGame7Die);
+
+function rollGame7Die() {
+  if (game7Rolling) return;
+  game7Rolling = true;
+  game7Die.disabled = true;
+  game7Die.classList.add('rolling');
+  let ticks = 0;
+  const spinner = setInterval(() => {
+    setGame7DieFace(1 + Math.floor(Math.random() * 6));
+    ticks += 1;
+    if (ticks >= 9) {
+      clearInterval(spinner);
+      const value = 1 + Math.floor(Math.random() * 6);
+      setGame7DieFace(value);
+      game7Die.classList.remove('rolling');
+      game7Die.disabled = false;
+      game7Rolling = false;
+      advanceGame7(value);
+    }
+  }, 70);
+}
+
+function advanceGame7(value) {
+  battle.position = Math.min(60, battle.position + value);
+  saveBattle();
+  renderGame7Board();
+  const landed = battle.position;
+
+  if (landed >= 60) {
+    finishGame7();
+    return;
+  }
+
+  const kind = landed % 10 === 0 ? 'desafio' : value % 2 === 0 ? 'identificando' : 'derrotando';
+  game7Live.textContent = `Dado: ${value}. Você caiu na casa ${landed}.`;
+  showGame7Card(kind);
+}
+
+function pickGame7Card(kind) {
+  const cards = GAME7_CARDS[kind];
+  let index = Math.floor(Math.random() * cards.length);
+  if (cards.length > 1) {
+    while (index === lastGame7Card[kind]) {
+      index = Math.floor(Math.random() * cards.length);
+    }
+  }
+  lastGame7Card[kind] = index;
+  return cards[index];
+}
+
+function showGame7Card(kind) {
+  const card = pickGame7Card(kind);
+  game7CurrentCardKind = kind;
+  const meta = GAME7_CARD_KIND[kind];
+  game7CardPanel.className = `card-panel card-panel--${kind}`;
+  game7CardKicker.textContent = meta.label;
+  game7CardIconUse.setAttribute('href', `#${card.icon}`);
+  game7CardTitle.textContent = card.title;
+  game7CardBody.textContent = card.body;
+  game7CardNote.value = '';
+  game7CardField.hidden = kind !== 'identificando';
+  game7CardDone.textContent = meta.done;
+  setGame7Step('card');
+}
+
+game7CardDone.addEventListener('click', () => {
+  if (game7CurrentCardKind === 'desafio') {
+    battle.challenges += 1;
+    saveBattle();
+  }
+  if (game7CurrentCardKind === 'identificando' && game7CardNote.value.trim()) {
+    game7Live.textContent = 'Registrado. Seguindo a jornada…';
+  }
+  setGame7Step('board');
+});
+
+function finishGame7() {
+  battle.victories += 1;
+  const completedChallenges = battle.challenges;
+  battle.position = 60;
+  battle.challenges = 0;
+  battle.inProgress = false;
+  battle.updatedAt = new Date().toISOString();
+  store.set('batalha', battle);
+  game7Stats.textContent = `Desafios cumpridos nesta jornada: ${completedChallenges}. Vitórias acumuladas: ${battle.victories}.`;
+  game7Live.textContent = 'Você chegou ao fim da jornada!';
+  setGame7Step('finish');
+}
+
+game7PlayAgain.addEventListener('click', () => {
+  battle.position = 0;
+  battle.challenges = 0;
+  battle.inProgress = false;
+  saveBattle();
+  renderGame7Board();
+  setGame7Step('board');
+  game7Live.textContent = 'Toque no dado para jogar.';
+});
+
+function syncGame7FromHash() {
+  if (location.hash === '#jogo-7') openGame7();
+  else if (game7.open) closeGame7();
+}
+
 function syncGame8FromHash() {
   if (location.hash === '#jogo-8') openGame8();
   else if (game8.open) closeGame8();
@@ -1025,6 +1349,7 @@ function syncGame1FromHash() {
 function syncGamesFromHash() {
   syncGame1FromHash();
   syncGame6FromHash();
+  syncGame7FromHash();
   syncGame8FromHash();
 }
 
@@ -1032,6 +1357,7 @@ window.addEventListener('hashchange', syncGamesFromHash);
 updateGame1SavedButton();
 updateGame8SavedButton();
 if (location.hash === '#jogo-1') openGame1();
+if (location.hash === '#jogo-7') openGame7();
 if (location.hash === '#jogo-8') openGame8();
 
 /* --------------------------------------------------------------------------

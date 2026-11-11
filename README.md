@@ -46,6 +46,8 @@ conhecer a história e brincar com as atividades que nasceram dela.
 - **Oito jogos terapêuticos**, inspirados nas atividades do livro.
 - **Jogo 1 · Quem sou eu?** já disponível: a criança monta o próprio
   autorretrato — o que gosta, o que sente, o que é, seus medos e sonhos.
+- **Jogo 7 · Como derrotar meus dragões?** já disponível: jogo de jornada
+  pelo tabuleiro — role o dado, enfrente as cartas e chegue à chegada.
 - **Jogo 6 · Quais são meus dragões?** já disponível: a criança dá nome ao que
   sente, escolhe o tamanho do dragão e guarda os desafios que reconheceu.
 - **Jogo 8 · Caixa de ferramentas** já disponível: a criança monta a própria

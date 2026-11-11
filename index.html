@@ -211,7 +211,7 @@
           </div>
         </a>
 
-        <a class="game-card tint-mauve" data-game="7" href="#jogos">
+        <a class="game-card tint-mauve" data-game="7" href="#jogo-7">
           <div class="card-inner">
             <div class="card-art">
               <span class="card-num">7</span>
@@ -735,6 +735,97 @@
 
       <div class="game-footer" id="game1Footer" hidden>
         <button class="btn btn-primary" type="button" id="game1Save">Continuar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="game-dialog" id="game7" aria-labelledby="game7Title">
+    <div class="game-shell">
+      <div class="game-top">
+        <div class="game-top-row">
+          <span class="game-kicker">Jogo 7 · Atividade do livro</span>
+          <button class="game-close" type="button" data-close-game aria-label="Fechar o jogo">
+            <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="game-body" id="game7Body">
+        <section class="game-step" data-step="intro">
+          <div class="game-hero-dragon" aria-hidden="true">
+            <span class="dragon-halo"></span>
+            <img src="assets/knight-dragon.webp" alt="">
+            <span class="game-spark game-spark-1">✦</span>
+            <span class="game-spark game-spark-2">✦</span>
+          </div>
+          <p class="game-eyebrow">Preparando-se para a batalha</p>
+          <h2 id="game7Title" tabindex="-1">Como derrotar meus dragões?</h2>
+          <p class="game-lead">Um jogo de jornada pelo tabuleiro: role o dado, ande pelas 60 casas e enfrente cada carta que aparecer no caminho.</p>
+          <p class="game-lead">Ao cair numa casa com o número terminado em <strong>0</strong>, você cumpre uma carta de <strong>Desafio</strong> antes de continuar. Nos outros números, o dado decide: par traz uma carta de <strong>Identificando</strong>, ímpar uma de <strong>Derrotando</strong>.</p>
+          <div class="game-actions">
+            <button class="btn btn-primary" type="button" id="game7Start">Começar a jornada</button>
+            <button class="btn btn-secondary" type="button" id="game7Resume" hidden>Continuar a jornada <span id="game7ResumeAt"></span></button>
+            <button class="btn btn-ghost" type="button" data-close-game>Agora não</button>
+          </div>
+          <p class="game-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg> Sua jornada fica guardada só neste aparelho. <span id="game7Victories"></span></p>
+        </section>
+
+        <section class="game-step" data-step="board" hidden>
+          <div class="board-hud">
+            <div>
+              <p class="game-eyebrow" style="margin-bottom:2px">Sua jornada</p>
+              <p class="board-position">Casa <strong id="game7Position">0</strong> de 60</p>
+            </div>
+            <button class="board-reset" type="button" id="game7Reset">Recomeçar</button>
+          </div>
+          <div class="board-endpoints" aria-hidden="true">
+            <span>Início</span>
+            <span>Chegada</span>
+          </div>
+          <div class="board" id="game7Board" role="group" aria-label="Tabuleiro das 60 casas"></div>
+          <p class="board-status" id="game7StatusLive" role="status" aria-live="polite">Toque no dado para jogar.</p>
+        </section>
+
+        <section class="game-step" data-step="card" hidden>
+          <button class="game-back" type="button" data-game7-back="board" hidden>← Voltar ao tabuleiro</button>
+          <div class="card-panel" id="game7CardPanel">
+            <span class="card-kicker" id="game7CardKicker">Carta</span>
+            <span class="card-icon" aria-hidden="true"><svg class="icon"><use id="game7CardIconUse" href="#i-sparkle"></use></svg></span>
+            <h2 class="card-title" id="game7CardTitle" tabindex="-1"></h2>
+            <p class="card-body" id="game7CardBody"></p>
+            <div class="game-field" id="game7CardField" hidden>
+              <label for="game7CardNote">Anote o que veio na sua cabeça <span>se quiser</span></label>
+              <textarea id="game7CardNote" rows="3" maxlength="200" placeholder="Escreva aqui…"></textarea>
+            </div>
+            <div class="game-actions">
+              <button class="btn btn-primary" type="button" id="game7CardDone">Continuar</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="game-step" data-step="finish" hidden>
+          <div class="game-finish">
+            <span class="finish-badge" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+            <h2 tabindex="-1">Você derrotou seus dragões!</h2>
+            <p class="game-lead">Você chegou até a chegada: reconheceu, entendeu e enfrentou cada desafio pelo caminho. Isso é coragem de verdade.</p>
+            <p class="board-stats" id="game7Stats"></p>
+            <div class="game-actions">
+              <button class="btn btn-primary" type="button" id="game7PlayAgain">Jogar de novo</button>
+              <button class="btn btn-secondary" type="button" data-close-game>Voltar aos jogos</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="game-footer game7-footer" id="game7Footer" hidden>
+        <button class="die" type="button" id="game7Die" aria-label="Rolar o dado">
+          <span class="die-face" id="game7DieFace" data-value="6" aria-hidden="true">
+            <span class="pip pip-tl"></span><span class="pip pip-tr"></span>
+            <span class="pip pip-ml"></span><span class="pip pip-c"></span><span class="pip pip-mr"></span>
+            <span class="pip pip-bl"></span><span class="pip pip-br"></span>
+          </span>
+        </button>
+        <p class="die-caption">Toque no dado para jogar</p>
       </div>
     </div>
   </dialog>
