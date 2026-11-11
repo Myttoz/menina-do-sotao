@@ -135,6 +135,7 @@ function sfx(kind) {
     else if (kind === 'choose') play(660, 'sine', 0, 0.13);
     else if (kind === 'win') [523, 659, 784, 1047].forEach((f, i) => play(f, 'sine', i * 0.14, 0.24));
     else if (kind === 'error') play(150, 'sawtooth', 0, 0.2, 0.5);
+    else if (kind === 'growl') { play(82, 'sawtooth', 0, 0.3, 0.7); play(73, 'sawtooth', 0.07, 0.3, 0.5); }
     setTimeout(() => ctx.close(), 1600);
   } catch (error) {
     /* som é um extra: nunca deve quebrar a navegação */
@@ -311,12 +312,17 @@ function updateGame6CollectionLead() {
 function renderGame6Dragons() {
   game6Grid.innerHTML = '';
   updateGame6CollectionLead();
+  const caveCount = $('#game6CaveCount');
+  caveCount.textContent = dragons.length
+    ? `${dragons.length} ${dragons.length === 1 ? 'dragão guardado' : 'dragões guardados'}`
+    : '';
 
-  dragons.forEach((dragon) => {
+  dragons.forEach((dragon, index) => {
     const size = DRAGON_SIZES[dragon.size] || DRAGON_SIZES.medio;
     const feelings = (dragon.feelings || []).map((feeling) => DRAGON_FEELINGS[feeling] || feeling);
     const card = document.createElement('article');
     card.className = 'dragon-card';
+    card.style.animationDelay = `${index * 80}ms`;
 
     const image = document.createElement('img');
     image.src = 'assets/dragon-green.webp';
@@ -437,6 +443,13 @@ game6SavedBtn.addEventListener('click', () => {
   setGame6Step('collection');
 });
 
+const game6SizeEcho = $('#game6SizeEcho');
+const GAME6_SIZE_ECHO = {
+  grande: 'Que coragem falar de um dragão grande. Vamos dar um nome a ele.',
+  medio: 'Nem grande, nem pequeno: dá para lidar com ele. Vamos dar um nome a ele.',
+  pequeno: 'Pequeno e esperto, esse dragão. Vamos dar um nome a ele.'
+};
+
 $$('.size-card', game6).forEach((card) => {
   card.addEventListener('click', () => {
     dragonDraft = { size: card.dataset.size, feelings: new Set(), note: '', name: '' };
@@ -446,6 +459,10 @@ $$('.size-card', game6).forEach((card) => {
     game6Note.value = '';
     game6Name.value = '';
     game6Error.hidden = true;
+    $$('.size-card', game6).forEach((c) => c.classList.toggle('size-card--picked', c === card));
+    $('.size-options', game6).classList.add('size-options--chosen');
+    game6SizeEcho.textContent = GAME6_SIZE_ECHO[card.dataset.size] || '';
+    sfx('growl');
     setGame6Step('details');
   });
 });
@@ -458,6 +475,18 @@ $$('.chip', game6Feelings).forEach((chip) => {
     if (pressed) dragonDraft.feelings.delete(chip.dataset.feeling);
     else dragonDraft.feelings.add(chip.dataset.feeling);
     game6Error.hidden = true;
+    chip.classList.remove('chip--pop');
+    void chip.offsetWidth;
+    chip.classList.add('chip--pop');
+    sfx('choose');
+  });
+});
+
+$$('#game6NameSuggest .suggest-chip').forEach((button) => {
+  button.addEventListener('click', () => {
+    game6Name.value = button.dataset.name;
+    game6Name.focus();
+    sfx('choose');
   });
 });
 
@@ -490,6 +519,7 @@ $('#game6Save').addEventListener('click', () => {
   renderGame6Dragons();
   setGame6Step('collection');
   game6Status.textContent = 'Dragão guardado.';
+  sfx('growl');
 });
 
 $('#game6Add').addEventListener('click', () => {
@@ -497,7 +527,11 @@ $('#game6Add').addEventListener('click', () => {
   setGame6Step('size');
 });
 
-$('#game6Finish').addEventListener('click', () => setGame6Step('finish'));
+$('#game6Finish').addEventListener('click', () => {
+  setGame6Step('finish');
+  sfx('win');
+  spawnConfetti('game6ConfettiStage', GAME6_CONFETTI_COLORS);
+});
 
 $('#game6SeeAll').addEventListener('click', () => {
   renderGame6Dragons();
@@ -1396,13 +1430,15 @@ function finishGame7() {
   game7Live.textContent = 'Você chegou ao fim da jornada!';
   setGame7Step('finish');
   sfx('win');
-  spawnGame7Confetti();
+  spawnConfetti('game7ConfettiStage', GAME7_CONFETTI_COLORS);
 }
 
-function spawnGame7Confetti() {
-  const stage = $('#game7ConfettiStage');
+const GAME7_CONFETTI_COLORS = ['#E8C05A', '#C4A3D4', '#7FB5B5', '#E9A0C0', '#A8B8E0', '#C99A32'];
+const GAME6_CONFETTI_COLORS = ['#E8C05A', '#A6427A', '#E9A0C0', '#C99A32', '#F8E1A5'];
+
+function spawnConfetti(stageId, colors) {
+  const stage = document.getElementById(stageId);
   if (!stage) return;
-  const colors = ['#E8C05A', '#C4A3D4', '#7FB5B5', '#E9A0C0', '#A8B8E0', '#C99A32'];
   for (let i = 0; i < 44; i += 1) {
     const piece = document.createElement('span');
     piece.className = 'confetti';

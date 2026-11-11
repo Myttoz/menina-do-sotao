@@ -32,6 +32,7 @@
     <symbol id="i-music" viewBox="0 0 24 24"><path d="M9.5 18V5.5L19 3v12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.8" cy="18" r="2.7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16.3" cy="15.5" r="2.7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
     <symbol id="i-pause" viewBox="0 0 24 24"><rect x="7" y="5" width="3.6" height="14" rx="1.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
     <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1.3-4.6L14.5 6l3.5 3.5L8.6 18.7 4 20Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="m12.6 7.9 3.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-cave" viewBox="0 0 24 24"><path d="M3 20v-5a9 9 0 0 1 18 0v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 20v-2a5 5 0 0 1 10 0v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-toolbox" viewBox="0 0 24 24"><rect x="3" y="8.5" width="18" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8.5V6.8A1.8 1.8 0 0 1 10.8 5h2.4A1.8 1.8 0 0 1 15 6.8v1.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3 13h18" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.6 13v2.2h2.8V13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
   </svg>
 
@@ -447,7 +448,7 @@
               <small>Aparece de vez em quando</small>
             </button>
           </div>
-          <p class="game-hint">Não existe tamanho certo. É só como você sente hoje.</p>
+          <p class="size-echo" id="game6SizeEcho" aria-live="polite">Não existe tamanho certo. É só como você sente hoje.</p>
         </section>
 
         <section class="game-step" data-step="details" hidden>
@@ -480,16 +481,29 @@
             <div class="game-field">
               <label for="game6Name">Dê um nome ao seu dragão <span>se quiser</span></label>
               <input id="game6Name" type="text" maxlength="30" placeholder="Ex.: Dragão do barulho" autocomplete="off">
+              <div class="name-suggest" id="game6NameSuggest" aria-label="Sugestões de nome">
+                <span class="suggest-label">Sugestões:</span>
+                <button type="button" class="suggest-chip" data-name="Fogainho">Fogainho</button>
+                <button type="button" class="suggest-chip" data-name="Trovão">Trovão</button>
+                <button type="button" class="suggest-chip" data-name="Bigode">Bigode</button>
+                <button type="button" class="suggest-chip" data-name="Sombra">Sombra</button>
+              </div>
             </div>
             <p class="game-error" id="game6Error" role="alert" hidden>Escolha um sentimento ou escreva uma palavra para guardar seu dragão.</p>
           </div>
         </section>
 
         <section class="game-step" data-step="collection" hidden>
-          <p class="game-eyebrow">Sua caverna</p>
-          <h2 tabindex="-1">Meus dragões</h2>
-          <p class="game-lead" id="game6CollectionLead"></p>
-          <div class="dragon-grid" id="game6DragonGrid"></div>
+          <div class="cave-panel">
+            <div class="cave-top">
+              <svg class="icon cave-icon" aria-hidden="true"><use href="#i-cave"></use></svg>
+              <span class="cave-title">Sua caverna</span>
+              <span class="cave-count" id="game6CaveCount"></span>
+            </div>
+            <h2 tabindex="-1" class="cave-heading">Meus dragões</h2>
+            <p class="cave-lead" id="game6CollectionLead"></p>
+            <div class="dragon-grid" id="game6DragonGrid"></div>
+          </div>
           <div class="game-actions">
             <button class="btn btn-primary" type="button" id="game6Add">Adicionar outro dragão</button>
             <button class="btn btn-secondary" type="button" id="game6Finish">Terminar</button>
@@ -498,7 +512,7 @@
         </section>
 
         <section class="game-step" data-step="finish" hidden>
-          <div class="game-finish">
+          <div class="game-finish confetti-stage" id="game6ConfettiStage">
             <span class="finish-badge" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
             <h2 tabindex="-1">Reconhecer é o primeiro passo.</h2>
             <p class="game-lead">Você deu nome ao que sente. Isso já é coragem. Quando quiser, pode voltar para conhecer outros dragões.</p>

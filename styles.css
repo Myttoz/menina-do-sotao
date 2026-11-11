@@ -2285,3 +2285,161 @@ body.calm .confetti,
 body.calm .cell--hop { animation: none !important; }
 body.calm .confetti { display: none; }
 body.calm .journey-fill { transition: none; }
+
+/* Jogo 6 · melhorias de imersão */
+.size-echo {
+  margin: 14px 0 0;
+  font-size: .95rem;
+  font-weight: 800;
+  color: var(--plum);
+  min-height: 1.5em;
+}
+.size-options--chosen .size-card { opacity: .45; transform: scale(.96); }
+.size-options--chosen .size-card--picked {
+  opacity: 1;
+  transform: scale(1.05);
+  border-color: var(--gold-deep);
+  box-shadow: 0 0 0 2px var(--gold-deep), 0 12px 24px rgba(102, 43, 117, .22);
+}
+.size-card { transition: transform .18s, opacity .18s, border-color .18s, box-shadow .18s; }
+
+@keyframes dragonBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+.draft-preview img { animation: dragonBob 3.2s ease-in-out infinite; }
+
+@keyframes chipPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.22); }
+  100% { transform: scale(1); }
+}
+.chip--pop { animation: chipPop .3s ease; }
+
+.name-suggest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+.suggest-label {
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--plum-soft);
+}
+.suggest-chip {
+  padding: 5px 12px;
+  border: 1.5px dashed rgba(102, 43, 117, .35);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--plum);
+  font: inherit;
+  font-size: .8rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.suggest-chip:hover { background: var(--mauve-soft); border-color: var(--plum); }
+.suggest-chip:focus-visible { outline: 3px solid var(--teal-bright); outline-offset: 2px; }
+
+.cave-panel {
+  position: relative;
+  margin-top: 14px;
+  padding: 18px 16px 20px;
+  border-radius: 24px;
+  border: 1px solid rgba(248, 225, 165, .28);
+  background:
+    radial-gradient(140% 90% at 50% -20%, rgba(248, 225, 165, .3) 0%, rgba(248, 225, 165, 0) 55%),
+    radial-gradient(120% 100% at 50% 120%, #33203A 0%, #241128 62%, #1A091F 100%);
+  overflow: hidden;
+}
+.cave-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 18% 32%, rgba(255, 244, 214, .8) 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 78% 22%, rgba(255, 244, 214, .65) 50%, transparent 51%),
+    radial-gradient(1.8px 1.8px at 58% 58%, rgba(255, 244, 214, .7) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 32% 78%, rgba(255, 244, 214, .6) 50%, transparent 51%),
+    radial-gradient(2px 2px at 88% 66%, rgba(255, 244, 214, .55) 50%, transparent 51%);
+}
+.cave-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.cave-icon { color: #F8E1A5; width: 26px; height: 26px; }
+.cave-title {
+  font-family: 'Baloo 2', sans-serif;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #F8E1A5;
+}
+.cave-count {
+  margin-left: auto;
+  font-size: .75rem;
+  font-weight: 800;
+  color: rgba(255, 246, 217, .75);
+}
+.cave-heading {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 4px !important;
+  color: #FFF3D6 !important;
+}
+.cave-lead {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: .9rem;
+  line-height: 1.55;
+  color: rgba(255, 246, 217, .85);
+}
+.cave-panel .dragon-grid { position: relative; z-index: 1; margin-top: 14px; }
+.cave-panel .dragon-card {
+  background: rgba(255, 252, 244, .96);
+  border-color: rgba(248, 225, 165, .4);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .35);
+}
+.cave-panel .game-actions { position: relative; z-index: 1; margin-top: 16px; }
+.dragon-grid .dragon-card { animation: dragonCardIn .45s cubic-bezier(.2, 1.2, .4, 1) both; }
+@keyframes dragonCardIn {
+  from { opacity: 0; transform: translateY(14px) scale(.92); }
+  to { opacity: 1; transform: none; }
+}
+
+body.calm .draft-preview img,
+body.calm .chip--pop,
+body.calm .dragon-card { animation: none !important; }
+
+@media (max-width: 680px) {
+  .draft-preview { padding: 6px 12px; margin-bottom: 10px; }
+  .draft-preview img { height: 56px; }
+  .draft-preview img[data-size="grande"] { height: 68px; }
+  .draft-preview img[data-size="pequeno"] { height: 46px; }
+  .game-step h2 { font-size: 1.7rem; }
+  .game-field textarea { min-height: 70px; }
+  .game-form { gap: 10px; }
+  .chips { gap: 6px; }
+}
+
+@media (max-width: 680px) {
+  .game-back { margin-top: 0; margin-bottom: 8px; }
+  .game-eyebrow { margin-bottom: 3px; }
+  .game-step h2 { font-size: 1.6rem; margin-bottom: 8px; }
+  .game-lead { margin-bottom: 8px; }
+  .game-field textarea { min-height: 64px; }
+  .draft-preview img[data-size="grande"] { height: 60px; }
+  .draft-preview img { height: 50px; }
+  .draft-preview { margin-bottom: 8px; }
+}
