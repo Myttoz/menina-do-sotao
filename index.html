@@ -752,12 +752,10 @@
 
       <div class="game-body" id="game7Body">
         <section class="game-step" data-step="intro">
-          <div class="game-hero-dragon" aria-hidden="true">
-            <span class="dragon-halo"></span>
-            <img src="assets/knight-dragon.webp" alt="">
-            <span class="game-spark game-spark-1">✦</span>
-            <span class="game-spark game-spark-2">✦</span>
-          </div>
+          <figure class="storybook-frame" aria-hidden="true">
+            <img src="assets/knight-scene.webp" alt="">
+            <figcaption>Do livro “A Menina do Sótão”</figcaption>
+          </figure>
           <p class="game-eyebrow">Preparando-se para a batalha</p>
           <h2 id="game7Title" tabindex="-1">Como derrotar meus dragões?</h2>
           <p class="game-lead">Um jogo de jornada pelo tabuleiro: role o dado, ande pelas 60 casas e enfrente cada carta que aparecer no caminho.</p>
@@ -782,29 +780,36 @@
             <span>Início</span>
             <span>Chegada</span>
           </div>
+          <div class="journey-track" aria-hidden="true"><div class="journey-fill" id="game7JourneyFill"></div></div>
           <div class="board" id="game7Board" role="group" aria-label="Tabuleiro das 60 casas"></div>
           <p class="board-status" id="game7StatusLive" role="status" aria-live="polite">Toque no dado para jogar.</p>
         </section>
 
         <section class="game-step" data-step="card" hidden>
-          <button class="game-back" type="button" data-game7-back="board" hidden>← Voltar ao tabuleiro</button>
-          <div class="card-panel" id="game7CardPanel">
-            <span class="card-kicker" id="game7CardKicker">Carta</span>
-            <span class="card-icon" aria-hidden="true"><svg class="icon"><use id="game7CardIconUse" href="#i-sparkle"></use></svg></span>
-            <h2 class="card-title" id="game7CardTitle" tabindex="-1"></h2>
-            <p class="card-body" id="game7CardBody"></p>
-            <div class="game-field" id="game7CardField" hidden>
-              <label for="game7CardNote">Anote o que veio na sua cabeça <span>se quiser</span></label>
-              <textarea id="game7CardNote" rows="3" maxlength="200" placeholder="Escreva aqui…"></textarea>
-            </div>
-            <div class="game-actions">
-              <button class="btn btn-primary" type="button" id="game7CardDone">Continuar</button>
+          <div class="card-stage">
+            <button class="card-veil" id="game7CardVeil" type="button" aria-label="Revelar a carta">
+              <img id="game7CardBackImg" src="assets/card-back-identificando.webp" alt="">
+              <span class="veil-hint">Toque na carta para revelar</span>
+            </button>
+            <div class="card-panel" id="game7CardPanel" hidden>
+              <span class="card-kicker" id="game7CardKicker">Carta</span>
+              <span class="card-icon" aria-hidden="true"><svg class="icon"><use id="game7CardIconUse" href="#i-sparkle"></use></svg></span>
+              <h2 class="card-title" id="game7CardTitle" tabindex="-1"></h2>
+              <p class="card-body" id="game7CardBody"></p>
+              <div class="game-field" id="game7CardField" hidden>
+                <label for="game7CardNote">Anote o que veio na sua cabeça <span>se quiser</span></label>
+                <textarea id="game7CardNote" rows="3" maxlength="200" placeholder="Escreva aqui…"></textarea>
+              </div>
+              <div class="game-actions">
+                <button class="btn btn-primary" type="button" id="game7CardDone">Continuar</button>
+              </div>
             </div>
           </div>
         </section>
 
         <section class="game-step" data-step="finish" hidden>
-          <div class="game-finish">
+          <div class="game-finish confetti-stage" id="game7ConfettiStage">
+            <img class="finish-dragon" src="assets/knight-dragon.webp" alt="">
             <span class="finish-badge" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
             <h2 tabindex="-1">Você derrotou seus dragões!</h2>
             <p class="game-lead">Você chegou até a chegada: reconheceu, entendeu e enfrentou cada desafio pelo caminho. Isso é coragem de verdade.</p>

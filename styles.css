@@ -2133,3 +2133,155 @@ body.calm .size-card:hover { transform: none; }
   .pip { width: 9px; height: 9px; }
   .die-caption { max-width: 9ch; font-size: .72rem; }
 }
+
+/* Jogo 7 · melhorias de imersão */
+.storybook-frame {
+  max-width: 420px;
+  margin: 2px auto 14px;
+  padding: 10px 10px 8px;
+  background: var(--cream-2);
+  border: 2.5px solid var(--gold-deep);
+  border-radius: 20px;
+  box-shadow: 0 10px 24px rgba(102, 43, 117, .25), inset 0 0 0 1px rgba(102, 43, 117, .12);
+  transform: rotate(-1.1deg);
+}
+.storybook-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.storybook-frame figcaption {
+  margin: 8px 2px 0;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--plum-soft);
+}
+
+.journey-track {
+  height: 8px;
+  margin: 0 0 12px;
+  border-radius: 999px;
+  background: rgba(102, 43, 117, .14);
+  overflow: hidden;
+}
+.journey-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--gold-deep) 100%);
+  transition: width .45s ease;
+}
+
+@keyframes desafioPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201, 154, 50, .0); }
+  50% { box-shadow: 0 0 0 3px rgba(201, 154, 50, .45); }
+}
+.cell--desafio { animation: desafioPulse 2.4s ease-in-out infinite; }
+
+@keyframes cellHop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.28); }
+  100% { transform: scale(1); }
+}
+.cell--hop { animation: cellHop .28s ease; }
+
+@keyframes tokenDrop {
+  0% { transform: translateY(-160%) scale(.4); opacity: 0; }
+  55% { transform: translateY(12%) scale(1.18); opacity: 1; }
+  75% { transform: translateY(-8%) scale(.96); }
+  100% { transform: translateY(0) scale(1); }
+}
+.cell--current .token { animation: tokenDrop .5s cubic-bezier(.2, 1.4, .4, 1); }
+
+.card-stage {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding-top: 6px;
+}
+.card-veil {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  transition: transform .3s ease;
+}
+.card-veil:focus-visible { outline: 3px solid var(--teal-bright); outline-offset: 6px; border-radius: 20px; }
+.card-veil img {
+  height: min(430px, 56dvh);
+  width: auto;
+  border-radius: 22px;
+  box-shadow: 0 18px 40px rgba(74, 30, 85, .4);
+  transition: transform .28s ease, opacity .28s ease;
+}
+.card-veil:hover img { transform: translateY(-6px) rotate(-1deg) scale(1.02); }
+.veil-hint {
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: var(--plum);
+  color: #FFF6D9;
+  font-family: 'Baloo 2', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  animation: veilPulse 1.6s ease-in-out infinite;
+}
+@keyframes veilPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+.card-veil.veil-out img { transform: rotateY(82deg) scale(.35); opacity: 0; }
+.card-veil.veil-out { pointer-events: none; }
+
+@keyframes cardReveal {
+  0% { transform: scale(.6) translateY(30px); opacity: 0; }
+  60% { transform: scale(1.08) translateY(-4px); opacity: 1; }
+  100% { transform: scale(1) translateY(0); }
+}
+.card-panel.card-reveal { animation: cardReveal .45s cubic-bezier(.2, 1.4, .4, 1); }
+
+.confetti-stage { position: relative; overflow: hidden; }
+.confetti {
+  position: absolute;
+  top: -16px;
+  width: 10px;
+  height: 14px;
+  border-radius: 3px;
+  opacity: .95;
+  pointer-events: none;
+  animation: confettiFall 2.8s ease-in forwards;
+}
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(640px) rotate(540deg); opacity: .2; }
+}
+.finish-dragon {
+  height: 150px;
+  width: auto;
+  margin: 0 auto 6px;
+  filter: drop-shadow(0 12px 14px rgba(102, 43, 117, .25));
+  animation: dragonFloat 2.6s ease-in-out infinite;
+}
+@keyframes dragonFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.card-stage { min-height: min(500px, 66dvh); }
+
+body.calm .cell--desafio,
+body.calm .cell--current .token,
+body.calm .veil-hint,
+body.calm .finish-dragon,
+body.calm .confetti,
+body.calm .cell--hop { animation: none !important; }
+body.calm .confetti { display: none; }
+body.calm .journey-fill { transition: none; }

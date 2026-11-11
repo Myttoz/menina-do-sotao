@@ -107,6 +107,40 @@ soundBtn.addEventListener('click', () => {
   if (soundOn) chime();
 });
 
+/* Efeitos sonoros suaves (respeitam o mesmo botão de som do site) */
+function sfx(kind) {
+  if (!soundOn) return;
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const master = ctx.createGain();
+    master.gain.value = 0.05;
+    master.connect(ctx.destination);
+    const play = (freq, type, start, dur, vol = 1) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + start);
+      gain.gain.setValueAtTime(0.0001, ctx.currentTime + start);
+      gain.gain.exponentialRampToValueAtTime(vol, ctx.currentTime + start + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + start + dur);
+      osc.connect(gain).connect(master);
+      osc.start(ctx.currentTime + start);
+      osc.stop(ctx.currentTime + start + dur + 0.02);
+    };
+    if (kind === 'roll') [180, 230, 160, 260].forEach((f, i) => play(f, 'square', i * 0.07, 0.05, 0.45));
+    else if (kind === 'step') play(330, 'sine', 0, 0.08, 0.6);
+    else if (kind === 'flip') { play(520, 'triangle', 0, 0.12); play(760, 'triangle', 0.1, 0.15); }
+    else if (kind === 'choose') play(660, 'sine', 0, 0.13);
+    else if (kind === 'win') [523, 659, 784, 1047].forEach((f, i) => play(f, 'sine', i * 0.14, 0.24));
+    else if (kind === 'error') play(150, 'sawtooth', 0, 0.2, 0.5);
+    setTimeout(() => ctx.close(), 1600);
+  } catch (error) {
+    /* som é um extra: nunca deve quebrar a navegação */
+  }
+}
+
 /* --------------------------------------------------------------------------
    Perfil local: nome + companheiro, salvo só neste aparelho
    -------------------------------------------------------------------------- */
@@ -1030,6 +1064,8 @@ const game7Resume = $('#game7Resume');
 const game7ResumeAt = $('#game7ResumeAt');
 const game7Victories = $('#game7Victories');
 const game7Stats = $('#game7Stats');
+const game7CardVeil = $('#game7CardVeil');
+const game7CardBackImg = $('#game7CardBackImg');
 const game7CardPanel = $('#game7CardPanel');
 const game7CardKicker = $('#game7CardKicker');
 const game7CardTitle = $('#game7CardTitle');
@@ -1120,6 +1156,8 @@ function renderGame7Board() {
     }
   }
   game7Position.textContent = String(battle.position);
+  const journeyFill = $('#game7JourneyFill');
+  if (journeyFill) journeyFill.style.width = `${(battle.position / 60) * 100}%`;
 }
 
 function setGame7DieFace(value) {
@@ -1226,7 +1264,10 @@ game7Reset.addEventListener('click', () => {
   game7Live.textContent = 'Toque no dado para jogar.';
 });
 
-game7Die.addEventListener('click', rollGame7Die);
+game7Die.addEventListener('click', () => {
+  sfx('roll');
+  rollGame7Die();
+});
 
 function rollGame7Die() {
   if (game7Rolling) return;
@@ -1250,19 +1291,31 @@ function rollGame7Die() {
 }
 
 function advanceGame7(value) {
-  battle.position = Math.min(60, battle.position + value);
-  saveBattle();
-  renderGame7Board();
-  const landed = battle.position;
-
-  if (landed >= 60) {
-    finishGame7();
-    return;
-  }
-
-  const kind = landed % 10 === 0 ? 'desafio' : value % 2 === 0 ? 'identificando' : 'derrotando';
-  game7Live.textContent = `Dado: ${value}. Você caiu na casa ${landed}.`;
-  showGame7Card(kind);
+  const to = Math.min(60, battle.position + value);
+  game7Live.textContent = `Dado: ${value}. Avançando…`;
+  const timer = setInterval(() => {
+    battle.position += 1;
+    saveBattle();
+    renderGame7Board();
+    sfx('step');
+    const cell = game7Board.querySelector(`[data-square="${battle.position}"]`);
+    if (cell) {
+      cell.classList.remove('cell--hop');
+      void cell.offsetWidth;
+      cell.classList.add('cell--hop');
+    }
+    if (battle.position >= to) {
+      clearInterval(timer);
+      const landed = battle.position;
+      if (landed >= 60) {
+        finishGame7();
+        return;
+      }
+      const kind = landed % 10 === 0 ? 'desafio' : value % 2 === 0 ? 'identificando' : 'derrotando';
+      game7Live.textContent = `Dado: ${value}. Você caiu na casa ${landed}.`;
+      showGame7Card(kind);
+    }
+  }, 150);
 }
 
 function pickGame7Card(kind) {
@@ -1277,6 +1330,12 @@ function pickGame7Card(kind) {
   return cards[index];
 }
 
+const GAME7_CARD_BACKS = {
+  identificando: 'card-back-identificando.webp',
+  derrotando: 'card-back-derrotando.webp',
+  desafio: 'card-back-desafio.webp'
+};
+
 function showGame7Card(kind) {
   const card = pickGame7Card(kind);
   game7CurrentCardKind = kind;
@@ -1289,10 +1348,32 @@ function showGame7Card(kind) {
   game7CardNote.value = '';
   game7CardField.hidden = kind !== 'identificando';
   game7CardDone.textContent = meta.done;
+
+  game7CardBackImg.src = `assets/${GAME7_CARD_BACKS[kind]}`;
+  game7CardBackImg.alt = `Carta ${meta.label}`;
+  game7CardVeil.classList.remove('veil-out');
+  game7CardVeil.hidden = false;
+  game7CardPanel.hidden = true;
+  game7CardPanel.classList.remove('card-reveal');
+
   setGame7Step('card');
+  game7CardVeil.focus({ preventScroll: true });
 }
 
+game7CardVeil.addEventListener('click', () => {
+  if (game7CardVeil.classList.contains('veil-out')) return;
+  game7CardVeil.classList.add('veil-out');
+  sfx('flip');
+  setTimeout(() => {
+    game7CardVeil.hidden = true;
+    game7CardPanel.hidden = false;
+    game7CardPanel.classList.add('card-reveal');
+    game7CardTitle.focus({ preventScroll: true });
+  }, 240);
+});
+
 game7CardDone.addEventListener('click', () => {
+  sfx('choose');
   if (game7CurrentCardKind === 'desafio') {
     battle.challenges += 1;
     saveBattle();
@@ -1314,6 +1395,26 @@ function finishGame7() {
   game7Stats.textContent = `Desafios cumpridos nesta jornada: ${completedChallenges}. Vitórias acumuladas: ${battle.victories}.`;
   game7Live.textContent = 'Você chegou ao fim da jornada!';
   setGame7Step('finish');
+  sfx('win');
+  spawnGame7Confetti();
+}
+
+function spawnGame7Confetti() {
+  const stage = $('#game7ConfettiStage');
+  if (!stage) return;
+  const colors = ['#E8C05A', '#C4A3D4', '#7FB5B5', '#E9A0C0', '#A8B8E0', '#C99A32'];
+  for (let i = 0; i < 44; i += 1) {
+    const piece = document.createElement('span');
+    piece.className = 'confetti';
+    piece.style.left = `${Math.random() * 100}%`;
+    piece.style.background = colors[i % colors.length];
+    piece.style.width = `${6 + Math.random() * 8}px`;
+    piece.style.height = `${9 + Math.random() * 9}px`;
+    if (Math.random() < 0.35) piece.style.borderRadius = '50%';
+    piece.style.animationDelay = `${Math.random() * 1.3}s`;
+    stage.appendChild(piece);
+    setTimeout(() => piece.remove(), 4600);
+  }
 }
 
 game7PlayAgain.addEventListener('click', () => {
