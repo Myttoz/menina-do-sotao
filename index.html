@@ -25,6 +25,7 @@
     <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 20c.5-4 2.5-6 5.5-6s5 2 5.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="9" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 14c2.8 0 4.3 1.8 4.6 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
   </svg>
 
   <header class="site-header">
@@ -189,7 +190,7 @@
           </div>
         </a>
 
-        <a class="game-card tint-olive" data-game="6" href="#jogos">
+        <a class="game-card tint-olive" data-game="6" href="#jogo-6">
           <div class="card-inner">
             <div class="card-art">
               <span class="card-num">6</span>
@@ -382,6 +383,133 @@
       <span>Livro</span>
     </a>
   </nav>
+
+  <dialog class="game-dialog" id="game6" aria-labelledby="game6Title">
+    <div class="game-shell">
+      <div class="game-top">
+        <div class="game-top-row">
+          <span class="game-kicker">Jogo 6 · Atividade do livro</span>
+          <button class="game-close" type="button" data-close-game aria-label="Fechar o jogo">
+            <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+          </button>
+        </div>
+        <div class="game-progress" id="game6Progress" aria-hidden="true">
+          <span></span><span></span>
+        </div>
+      </div>
+
+      <div class="game-body" id="game6Body">
+        <section class="game-step" data-step="intro">
+          <div class="game-hero-dragon" aria-hidden="true">
+            <span class="dragon-halo"></span>
+            <img src="assets/dragon-green.webp" alt="">
+            <span class="game-spark game-spark-1">✦</span>
+            <span class="game-spark game-spark-2">✦</span>
+          </div>
+          <p class="game-eyebrow">Um convite do livro</p>
+          <h2 id="game6Title" tabindex="-1">Quais são meus dragões?</h2>
+          <p class="game-lead">Às vezes os dragões aparecem no nosso caminho. Eles são situações, pensamentos e emoções que nos fazem sentir mal.</p>
+          <p class="game-lead">Dar nome aos nossos desafios é o primeiro passo para entendê-los.</p>
+          <div class="game-actions">
+            <button class="btn btn-primary" type="button" data-game-start>Encontrar meu dragão</button>
+            <button class="btn btn-secondary" type="button" id="game6SavedBtn" data-game-saved hidden>Ver meus dragões <span id="game6SavedCount"></span></button>
+            <button class="btn btn-ghost" type="button" data-close-game>Agora não</button>
+          </div>
+          <p class="game-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg> Seus dragões ficam guardados só neste aparelho.</p>
+        </section>
+
+        <section class="game-step" data-step="size" hidden>
+          <button class="game-back" type="button" data-game-back="intro">← Voltar</button>
+          <p class="game-eyebrow">Passo 1 de 2</p>
+          <h2 tabindex="-1">Qual é o tamanho do seu dragão?</h2>
+          <p class="game-lead">Pense em algo que te incomoda. Ele parece grande, médio ou pequeno?</p>
+          <div class="size-options">
+            <button class="size-card" type="button" data-size="grande">
+              <span class="size-art"><img src="assets/dragon-green.webp" alt=""></span>
+              <strong>Grande</strong>
+              <small>Ocupa muito espaço</small>
+            </button>
+            <button class="size-card" type="button" data-size="medio">
+              <span class="size-art"><img src="assets/dragon-green.webp" alt=""></span>
+              <strong>Médio</strong>
+              <small>Incomoda, mas dá para respirar</small>
+            </button>
+            <button class="size-card" type="button" data-size="pequeno">
+              <span class="size-art"><img src="assets/dragon-green.webp" alt=""></span>
+              <strong>Pequeno</strong>
+              <small>Aparece de vez em quando</small>
+            </button>
+          </div>
+          <p class="game-hint">Não existe tamanho certo. É só como você sente hoje.</p>
+        </section>
+
+        <section class="game-step" data-step="details" hidden>
+          <button class="game-back" type="button" data-game-back="size">← Voltar</button>
+          <div class="draft-preview">
+            <img id="game6DraftDragon" src="assets/dragon-green.webp" alt="" data-size="grande">
+            <div>
+              <span class="game-eyebrow">Seu dragão</span>
+              <strong id="game6DraftSize">Grande</strong>
+            </div>
+          </div>
+          <h2 tabindex="-1">O que esse dragão representa?</h2>
+          <p class="game-lead">Pode ser uma situação, um pensamento ou um sentimento.</p>
+          <div class="game-form">
+            <fieldset class="game-field">
+              <legend>O que ele traz? <span>pode escolher mais de um</span></legend>
+              <div class="chips" id="game6Feelings">
+                <button type="button" class="chip" data-feeling="medo" aria-pressed="false">Medo</button>
+                <button type="button" class="chip" data-feeling="tristeza" aria-pressed="false">Tristeza</button>
+                <button type="button" class="chip" data-feeling="raiva" aria-pressed="false">Raiva</button>
+                <button type="button" class="chip" data-feeling="preocupacao" aria-pressed="false">Preocupação</button>
+                <button type="button" class="chip" data-feeling="vergonha" aria-pressed="false">Vergonha</button>
+                <button type="button" class="chip" data-feeling="outro" aria-pressed="false">Outro</button>
+              </div>
+            </fieldset>
+            <div class="game-field">
+              <label for="game6Note">Quer contar com suas palavras? <span>opcional</span></label>
+              <textarea id="game6Note" maxlength="240" rows="3" placeholder="Ex.: fico com medo quando tenho que falar na frente da turma."></textarea>
+            </div>
+            <div class="game-field">
+              <label for="game6Name">Dê um nome ao seu dragão <span>se quiser</span></label>
+              <input id="game6Name" type="text" maxlength="30" placeholder="Ex.: Dragão do barulho" autocomplete="off">
+            </div>
+            <p class="game-error" id="game6Error" role="alert" hidden>Escolha um sentimento ou escreva uma palavra para guardar seu dragão.</p>
+          </div>
+        </section>
+
+        <section class="game-step" data-step="collection" hidden>
+          <p class="game-eyebrow">Sua caverna</p>
+          <h2 tabindex="-1">Meus dragões</h2>
+          <p class="game-lead" id="game6CollectionLead"></p>
+          <div class="dragon-grid" id="game6DragonGrid"></div>
+          <div class="game-actions">
+            <button class="btn btn-primary" type="button" id="game6Add">Adicionar outro dragão</button>
+            <button class="btn btn-secondary" type="button" id="game6Finish">Terminar</button>
+          </div>
+          <p class="game-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg> Fica guardado só neste aparelho. Nada é enviado para a internet.</p>
+        </section>
+
+        <section class="game-step" data-step="finish" hidden>
+          <div class="game-finish">
+            <span class="finish-badge" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+            <h2 tabindex="-1">Reconhecer é o primeiro passo.</h2>
+            <p class="game-lead">Você deu nome ao que sente. Isso já é coragem. Quando quiser, pode voltar para conhecer outros dragões.</p>
+            <div class="game-actions">
+              <button class="btn btn-primary" type="button" data-close-game>Voltar aos jogos</button>
+              <button class="btn btn-secondary" type="button" id="game6SeeAll">Ver meus dragões</button>
+            </div>
+          </div>
+        </section>
+
+        <p class="sr-only" id="game6Status" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="game-footer" id="game6Footer" hidden>
+        <button class="btn btn-primary" type="button" id="game6Save">Guardar meu dragão</button>
+      </div>
+    </div>
+  </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

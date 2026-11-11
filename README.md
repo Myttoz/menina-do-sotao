@@ -44,12 +44,17 @@ conhecer a história e brincar com as atividades que nasceram dela.
 ## O que você encontra aqui
 
 - **Oito jogos terapêuticos**, inspirados nas atividades do livro.
+- **Jogo 6 · Quais são meus dragões?** já disponível: a criança dá nome ao que
+  sente, escolhe o tamanho do dragão e guarda os desafios que reconheceu.
 - **Meu cantinho**, onde a criança escolhe um nome e um companheiro.
 - **Modo calmo**, para uma experiência mais tranquila.
 - **Tamanho do texto ajustável**, pensado para diferentes necessidades.
 - **A história da Lelê**, com o livro original e seus links.
 
-Os jogos estão sendo preparados com cuidado e chegam em breve.
+Os outros jogos estão sendo preparados com cuidado e chegam nas próximas fases.
+
+Tudo o que a criança escreve fica guardado **apenas no aparelho** — o site não
+tem login, não tem banco de dados e não envia nada para a internet.
 
 ## Créditos
 

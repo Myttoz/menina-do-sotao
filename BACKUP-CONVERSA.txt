@@ -24,9 +24,9 @@ Público: crianças e adolescentes, muitos com TDAH, autismo ou dificuldades
 intelectuais. O site precisa ser simples, acolhedor, previsível, sem login e
 sem backend.
 
-Fase atual: layout da página inicial pronto. Próximo passo: publicar o link
-e depois implementar os jogos 6 e 2. O repositório será público e o GitHub
-Pages gerará o link HTTPS antes dos jogos.
+Fase atual: layout pronto, jogo 6 implementado e testado. Próximo passo:
+implementar o jogo 2. O repositório é público e o GitHub Pages publica o
+link HTTPS: https://myttoz.github.io/menina-do-sotao/
 
 --------------------------------------------------------------------------------
  2. DECISÕES IMPORTANTES
@@ -73,14 +73,26 @@ Correções feitas nesta rodada:
   - navegação inferior reescrita para funcionar por rolagem (mais confiável);
   - cabeçalho mobile ajustado para 360 px e para texto em 125%.
 
+Jogo 6 "Quais são meus dragões?" implementado:
+  - abre em um <dialog> nativo em tela cheia, sem sair da página;
+  - fluxo: introdução -> tamanho (grande/médio/pequeno) -> detalhes
+    (sentimentos, relato opcional, nome) -> coleção -> conclusão;
+  - sentimentos em chips acessíveis (aria-pressed), com validação;
+  - dragões salvos em localStorage (lele:v1:dragons), com remoção em duas
+    etapas (Remover -> Confirmar?);
+  - link direto #jogo-6, foco gerenciado, fechamento devolve o foco;
+  - botão "Ver meus dragões" só aparece quando há dragões salvos;
+  - rodapé fixo com "Guardar meu dragão" aparece apenas no passo de detalhes.
+
 Arquivos principais:
-  index.html                      página única
-  styles.css                      design system e responsivo
-  script.js                       preferências, perfil, toast e navegação
+  index.html                      página única + jogo 6 em <dialog>
+  styles.css                      design system, responsivo e estilos do jogo 6
+  script.js                       preferências, perfil, toast, navegação e jogo 6
   assets/                         ilustrações, fontes e texturas
   README.md                       visão geral, paleta, estrutura e créditos
   PROMPT-LAYOUT.md                briefing original da fase 1 + status
   GITHUB-PASSO-A-PASSO.md         instruções de GitHub e publicação
+  GUIA-GITHUB-RAPIDO.md           consulta rápida do dia a dia no GitHub
   menina-do-sotao-referencia.zip  backup portátil (fora do Git)
 
 --------------------------------------------------------------------------------
@@ -95,6 +107,15 @@ Arquivos principais:
 - Nenhum erro de JavaScript observado nas interações testadas.
 - Único 404: favicon.ico da página de diagnóstico (não do site).
 
+Jogo 6 (testes automatizados em 11/11/2026):
+- fluxo completo em 390 px: intro -> tamanho -> detalhes -> coleção -> fim;
+- validação sem sentimento/relato, chips, nome e relato salvos corretamente;
+- persistência após recarregar e link direto #jogo-6;
+- remoção em duas etapas; fechamento devolve o foco e limpa o hash;
+- rodapé fixo visível só nos detalhes, sem cobrir os campos;
+- larguras 360, 390, 768 e 1440 px, inclusive texto em 125%: sem overflow;
+- jogos ainda não implementados continuam mostrando o toast.
+
 Prévia local:
   cd "/home/infra/Documentos/Pessoal/APPWEB-Menina-do--sotao"
   python3 -m http.server 8123
@@ -103,8 +124,9 @@ Prévia local:
 --------------------------------------------------------------------------------
  5. GIT E GITHUB
 --------------------------------------------------------------------------------
-Estado: Git inicializado, primeiro commit criado, remote origin configurado.
-Falta: o usuário rodar o primeiro push (precisa de autenticação/token).
+Estado: Git inicializado, remote origin configurado, primeiros commits
+enviados. O usuário trocou o Personal Access Token em 11/11/2026; se o push
+falhar, usar o token novo (escopo repo).
 
 No notebook do trabalho:
   cd "/home/infra/Documentos/Pessoal/APPWEB-Menina-do--sotao"
@@ -129,11 +151,10 @@ Publicação futura:
 --------------------------------------------------------------------------------
  6. PENDÊNCIAS
 --------------------------------------------------------------------------------
-1. Tornar o repositório público, ativar o GitHub Pages e abrir o link no
+1. Confirmar que o repositório está público e o Pages ativo; abrir o link no
    celular e no notebook.
-2. Publicar o README de apresentação (commit local já feito; falta o push).
-3. Implementar o jogo 6 "Quais são meus dragões?".
-4. Implementar o jogo 2 "O que eu preciso agora?".
+2. Publicar o jogo 6 (commit e push desta rodada).
+3. Implementar o jogo 2 "O que eu preciso agora?".
 5. Testar os dois jogos no celular e no notebook.
 6. Mostrar o link final para a psicóloga.
 7. Só depois: preços, guia do profissional, privacidade, domínio próprio.

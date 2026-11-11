@@ -185,7 +185,7 @@ $$('input[name="avatar"]').forEach((input) => {
    Quando um jogo for implementado, basta adicionar o número em playableGames.
    -------------------------------------------------------------------------- */
 
-const playableGames = new Set();
+const playableGames = new Set(['6']);
 
 $$('.game-card').forEach((card) => {
   card.addEventListener('click', (event) => {
@@ -195,6 +195,284 @@ $$('.game-card').forEach((card) => {
     if (soundOn) chime();
   });
 });
+
+/* --------------------------------------------------------------------------
+   Jogo 6 · Quais são meus dragões?
+   Dados ficam no localStorage, no aparelho. Nada é enviado para servidor.
+   -------------------------------------------------------------------------- */
+
+const game6 = $('#game6');
+const game6Body = $('#game6Body');
+const game6Footer = $('#game6Footer');
+const game6Steps = $$('.game-step', game6);
+const game6Progress = $('#game6Progress');
+const game6Status = $('#game6Status');
+const game6SavedBtn = $('#game6SavedBtn');
+const game6SavedCount = $('#game6SavedCount');
+const game6DraftDragon = $('#game6DraftDragon');
+const game6DraftSize = $('#game6DraftSize');
+const game6Feelings = $('#game6Feelings');
+const game6Note = $('#game6Note');
+const game6Name = $('#game6Name');
+const game6Error = $('#game6Error');
+const game6Grid = $('#game6DragonGrid');
+const game6CollectionLead = $('#game6CollectionLead');
+
+const DRAGON_SIZES = {
+  grande: { label: 'Grande' },
+  medio: { label: 'Médio' },
+  pequeno: { label: 'Pequeno' }
+};
+
+const DRAGON_FEELINGS = {
+  medo: 'Medo',
+  tristeza: 'Tristeza',
+  raiva: 'Raiva',
+  preocupacao: 'Preocupação',
+  vergonha: 'Vergonha',
+  outro: 'Outro'
+};
+
+let dragons = store.get('dragons', []);
+if (!Array.isArray(dragons)) dragons = [];
+let dragonDraft = null;
+let game6ReturnFocus = null;
+let removeConfirmTimer;
+
+function setGame6Step(step) {
+  game6Steps.forEach((section) => {
+    section.hidden = section.dataset.step !== step;
+  });
+
+  const showProgress = step === 'size' || step === 'details';
+  game6Progress.hidden = !showProgress;
+  game6Footer.hidden = step !== 'details';
+  if (showProgress) {
+    const active = step === 'details' ? 2 : 1;
+    $$('span', game6Progress).forEach((bar, index) => {
+      bar.classList.toggle('on', index < active);
+    });
+  }
+
+  game6Body.scrollTop = 0;
+  const heading = $('.game-step:not([hidden]) h2', game6);
+  if (heading) heading.focus({ preventScroll: true });
+}
+
+function updateGame6SavedButton() {
+  game6SavedBtn.hidden = dragons.length === 0;
+  game6SavedCount.textContent = dragons.length ? `(${dragons.length})` : '';
+}
+
+function updateGame6CollectionLead() {
+  if (!dragons.length) {
+    game6CollectionLead.textContent = 'Nenhum dragão por aqui ainda.';
+    return;
+  }
+  game6CollectionLead.textContent = dragons.length === 1
+    ? 'Você reconheceu 1 dragão. Dar nome a ele já é um passo importante.'
+    : `Você reconheceu ${dragons.length} dragões. Dar nome a eles já é um passo importante.`;
+}
+
+function renderGame6Dragons() {
+  game6Grid.innerHTML = '';
+  updateGame6CollectionLead();
+
+  dragons.forEach((dragon) => {
+    const size = DRAGON_SIZES[dragon.size] || DRAGON_SIZES.medio;
+    const feelings = (dragon.feelings || []).map((feeling) => DRAGON_FEELINGS[feeling] || feeling);
+    const card = document.createElement('article');
+    card.className = 'dragon-card';
+
+    const image = document.createElement('img');
+    image.src = 'assets/dragon-green.webp';
+    image.alt = '';
+    image.dataset.size = dragon.size;
+
+    const info = document.createElement('div');
+    info.className = 'dragon-info';
+
+    const title = document.createElement('h3');
+    title.textContent = dragon.name || 'Dragão sem nome';
+
+    const sizeLabel = document.createElement('p');
+    sizeLabel.className = 'dragon-size';
+    sizeLabel.textContent = size.label;
+
+    info.append(title, sizeLabel);
+
+    if (feelings.length) {
+      const feelingsBox = document.createElement('p');
+      feelingsBox.className = 'dragon-feelings';
+      feelings.forEach((feeling) => {
+        const tag = document.createElement('span');
+        tag.textContent = feeling;
+        feelingsBox.appendChild(tag);
+      });
+      info.appendChild(feelingsBox);
+    }
+
+    if (dragon.note) {
+      const note = document.createElement('p');
+      note.className = 'dragon-note';
+      note.textContent = dragon.note;
+      info.appendChild(note);
+    }
+
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'dragon-remove';
+    remove.textContent = 'Remover';
+    remove.setAttribute('aria-label', `Remover ${dragon.name || 'dragão sem nome'}`);
+    remove.addEventListener('click', () => handleRemoveDragon(dragon.id, remove));
+
+    info.appendChild(remove);
+    card.append(image, info);
+    game6Grid.appendChild(card);
+  });
+}
+
+function handleRemoveDragon(id, button) {
+  if (!button.classList.contains('confirm')) {
+    button.classList.add('confirm');
+    button.textContent = 'Confirmar?';
+    clearTimeout(removeConfirmTimer);
+    removeConfirmTimer = setTimeout(() => {
+      button.classList.remove('confirm');
+      button.textContent = 'Remover';
+    }, 4000);
+    return;
+  }
+
+  dragons = dragons.filter((dragon) => dragon.id !== id);
+  store.set('dragons', dragons);
+  updateGame6SavedButton();
+  renderGame6Dragons();
+  game6Status.textContent = 'Dragão removido.';
+  if (!dragons.length) setGame6Step('intro');
+}
+
+function openGame6() {
+  if (!game6 || game6.open) return;
+  game6ReturnFocus = document.activeElement;
+  dragonDraft = null;
+  updateGame6SavedButton();
+  game6.showModal();
+  document.body.classList.add('game-open');
+  setGame6Step('intro');
+}
+
+function closeGame6() {
+  if (game6 && game6.open) game6.close();
+}
+
+game6.addEventListener('close', () => {
+  document.body.classList.remove('game-open');
+  if (location.hash === '#jogo-6') {
+    history.replaceState(null, '', `${location.pathname}${location.search}#jogos`);
+  }
+  if (game6ReturnFocus && typeof game6ReturnFocus.focus === 'function') {
+    game6ReturnFocus.focus({ preventScroll: true });
+  }
+});
+
+game6.addEventListener('click', (event) => {
+  if (event.target === game6) closeGame6();
+});
+
+$$('[data-close-game]', game6).forEach((button) => {
+  button.addEventListener('click', closeGame6);
+});
+
+$$('[data-game-back]', game6).forEach((button) => {
+  button.addEventListener('click', () => setGame6Step(button.dataset.gameBack));
+});
+
+$('[data-game-start]', game6).addEventListener('click', () => {
+  dragonDraft = { size: null, feelings: new Set(), note: '', name: '' };
+  setGame6Step('size');
+});
+
+game6SavedBtn.addEventListener('click', () => {
+  renderGame6Dragons();
+  setGame6Step('collection');
+});
+
+$$('.size-card', game6).forEach((card) => {
+  card.addEventListener('click', () => {
+    dragonDraft = { size: card.dataset.size, feelings: new Set(), note: '', name: '' };
+    game6DraftDragon.dataset.size = card.dataset.size;
+    game6DraftSize.textContent = DRAGON_SIZES[card.dataset.size].label;
+    $$('.chip', game6Feelings).forEach((chip) => chip.setAttribute('aria-pressed', 'false'));
+    game6Note.value = '';
+    game6Name.value = '';
+    game6Error.hidden = true;
+    setGame6Step('details');
+  });
+});
+
+$$('.chip', game6Feelings).forEach((chip) => {
+  chip.addEventListener('click', () => {
+    if (!dragonDraft) return;
+    const pressed = chip.getAttribute('aria-pressed') === 'true';
+    chip.setAttribute('aria-pressed', String(!pressed));
+    if (pressed) dragonDraft.feelings.delete(chip.dataset.feeling);
+    else dragonDraft.feelings.add(chip.dataset.feeling);
+    game6Error.hidden = true;
+  });
+});
+
+$('#game6Save').addEventListener('click', () => {
+  if (!dragonDraft || !dragonDraft.size) {
+    setGame6Step('size');
+    return;
+  }
+
+  const note = game6Note.value.trim().slice(0, 240);
+  const name = game6Name.value.trim().slice(0, 30);
+
+  if (!dragonDraft.feelings.size && !note) {
+    game6Error.hidden = false;
+    game6Note.focus();
+    return;
+  }
+
+  dragons.unshift({
+    id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+    size: dragonDraft.size,
+    feelings: [...dragonDraft.feelings],
+    note,
+    name,
+    createdAt: new Date().toISOString()
+  });
+  store.set('dragons', dragons);
+  dragonDraft = null;
+  updateGame6SavedButton();
+  renderGame6Dragons();
+  setGame6Step('collection');
+  game6Status.textContent = 'Dragão guardado.';
+});
+
+$('#game6Add').addEventListener('click', () => {
+  dragonDraft = { size: null, feelings: new Set(), note: '', name: '' };
+  setGame6Step('size');
+});
+
+$('#game6Finish').addEventListener('click', () => setGame6Step('finish'));
+
+$('#game6SeeAll').addEventListener('click', () => {
+  renderGame6Dragons();
+  setGame6Step('collection');
+});
+
+function syncGame6FromHash() {
+  if (location.hash === '#jogo-6') openGame6();
+  else if (game6.open) closeGame6();
+}
+
+window.addEventListener('hashchange', syncGame6FromHash);
+updateGame6SavedButton();
+if (location.hash === '#jogo-6') openGame6();
 
 /* --------------------------------------------------------------------------
    Navegação inferior: destaca a seção visível
