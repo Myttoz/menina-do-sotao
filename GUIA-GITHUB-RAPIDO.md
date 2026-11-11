@@ -16,6 +16,7 @@ que fazer quando algo dá errado.
 |---|---|
 | Ver o link do site publicado | [1. Onde está o link do site](#1-onde-está-o-link-do-site) |
 | Editar o README sem instalar nada | [3. Como mudar o README pelo navegador](#3-como-mudar-o-readme-pelo-navegador) |
+| Site com cara de versão antiga | [12. Zen Browser — limpar cache e cookies de um site](#12-zen-browser--limpar-cache-e-cookies-de-um-site-específico) |
 | Enviar minhas alterações para o GitHub | [4. Como enviar alterações (push)](#4-como-enviar-alterações-push) |
 | Baixar alterações feitas em outro computador | [5. Como baixar alterações (pull)](#5-como-baixar-alterações-pull) |
 | Criar ou trocar o token de acesso | [6. Como criar o token (Personal Access Token)](#6-como-criar-o-token-personal-access-token) |
@@ -376,9 +377,11 @@ primeiro commit com `git add -A` e `git commit -m "primeiro commit"`.
 ### O site não atualiza depois do push
 
 1. Espere 1 a 3 minutos.
-2. Recarregue com `Ctrl + Shift + R`.
+2. Recarregue com `Ctrl + Shift + R` (ou feche e abra a aba no celular).
 3. Confira a aba **Actions** para ver se a publicação terminou.
 4. Confirme que o arquivo alterado está na branch `main`.
+5. Se ainda assim não atualizar, limpe o cache só do site
+   (veja a [seção 12](#12-zen-browser--limpar-cache-e-cookies-de-um-site-específico)).
 
 ### “Failed to connect to github.com”
 
@@ -406,6 +409,45 @@ O GitHub não mostra o token de novo. Crie outro e apague o antigo
 | **Token** | Senha longa gerada pelo GitHub para usar no terminal. |
 | **GitHub Pages** | Serviço que publica o site a partir do repositório. |
 | **README** | Arquivo de apresentação que aparece na página do repositório. |
+
+---
+
+## 12. Zen Browser — limpar cache e cookies de um site específico
+
+O Zen é baseado no Firefox, então os passos abaixo valem para os dois.
+Limpar só o site é melhor do que limpar tudo: você continua logado e com os
+dados dos outros sites.
+
+### Opção A — pela barra de endereço (mais rápida)
+
+1. Abra o site, por exemplo `https://myttoz.github.io/menina-do-sotao/`.
+2. Clique no **cadeado** (🔒) à esquerda do endereço.
+3. Clique em **Limpar cookies e dados do site…** (ou "Clear cookies and site
+   data…") e confirme.
+4. Feche a aba, abra de novo e recarregue com `Ctrl + Shift + R`.
+
+### Opção B — pelas Configurações (mais completa)
+
+1. Clique no menu **☰** (canto superior direito) → **Configurações**.
+2. No menu da esquerda, vá em **Privacidade e Segurança**.
+3. Em **Cookies e dados de sites**, clique em **Gerenciar dados…**.
+4. Na caixa de busca, digite `myttoz.github.io`.
+5. Selecione o site que aparecer e clique em **Remover selecionados**.
+6. Clique em **Salvar alterações** → **Remover** para confirmar.
+
+### Opção C — atalho para limpar tudo de uma vez
+
+Se quiser limpar geral (não só do site):
+
+- `Ctrl + Shift + Delete` abre a janela **Limpar histórico recente**.
+- Marque **Cache** e, se quiser, **Cookies**, escolha o período **Tudo** e
+  clique em **Limpar agora**.
+
+### Truque para nunca passar aperto
+
+Se suspeitar que o site está com uma versão velha, abra uma **janela privada**
+(`Ctrl + Shift + P`) e visite o endereço: a janela privada não usa o cache
+guardado. Se lá funcionar, é só cache — limpe pela opção A ou B.
 
 ---
 
