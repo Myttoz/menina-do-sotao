@@ -2443,3 +2443,128 @@ body.calm .dragon-card { animation: none !important; }
   .draft-preview img { height: 50px; }
   .draft-preview { margin-bottom: 8px; }
 }
+
+/* Jogo 8 · melhorias de imersão */
+.storybook-frame--wide { max-width: 480px; }
+
+.crate {
+  margin: 16px 0 6px;
+  padding: 12px 14px 14px;
+  border: 2px solid #5E3A28;
+  border-radius: 20px;
+  background: linear-gradient(165deg, #7A4B33 0%, #5E3A28 55%, #472A1D 100%);
+  box-shadow: inset 0 2px 0 rgba(255, 235, 200, .25), inset 0 -6px 14px rgba(0, 0, 0, .35), 0 8px 18px rgba(60, 20, 5, .35);
+}
+.crate-lid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 6px 10px;
+  border-bottom: 2px dashed rgba(255, 235, 200, .3);
+  margin-bottom: 10px;
+}
+.crate-title {
+  font-family: 'Baloo 2', sans-serif;
+  font-size: .78rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: #F8E1A5;
+}
+.crate-count {
+  font-size: .75rem;
+  font-weight: 800;
+  color: rgba(255, 246, 217, .85);
+}
+.crate-sockets {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+.socket {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1.5px dashed rgba(255, 235, 200, .4);
+  border-radius: 12px;
+  color: rgba(255, 235, 200, .4);
+  transition: background .2s, border-color .2s;
+}
+.socket .icon { width: 22px; height: 22px; }
+.socket.filled {
+  border-style: solid;
+  border-color: var(--gold-deep);
+  background: linear-gradient(160deg, #F8E1A5 0%, #E8C05A 100%);
+  color: var(--plum);
+  box-shadow: 0 3px 0 rgba(201, 154, 50, .6), 0 6px 10px rgba(0, 0, 0, .3);
+  animation: socketPop .38s cubic-bezier(.2, 1.6, .4, 1);
+}
+@keyframes socketPop {
+  0% { transform: scale(.3); opacity: 0; }
+  60% { transform: scale(1.35); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.crate-customs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1.5px dashed rgba(255, 235, 200, .3);
+}
+.crate-custom {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(248, 225, 165, .2);
+  border: 1px solid rgba(248, 225, 165, .5);
+  color: #FFF3D6;
+  font-size: .72rem;
+  font-weight: 800;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.crate-custom .icon { width: 12px; height: 12px; flex: none; }
+
+.breath-stage { display: grid; justify-items: center; gap: 14px; padding: 18px 0 8px; }
+.breath-circle {
+  display: grid;
+  place-items: center;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, #F8E1A5 0%, #E8C05A 55%, #C99A32 100%);
+  box-shadow: 0 0 0 8px rgba(232, 192, 90, .3), 0 0 60px rgba(232, 192, 90, .45), 0 14px 26px rgba(102, 43, 117, .3);
+  transition: transform 3s ease-in-out;
+  color: var(--plum);
+  text-align: center;
+}
+.breath-circle.in { transform: scale(1.35); transition: transform 3s ease-in-out; }
+.breath-circle.out { transform: scale(1); transition: transform 4s ease-in-out; }
+.breath-circle span {
+  font-family: 'Baloo 2', sans-serif;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.25;
+  max-width: 18ch;
+  padding: 0 12px;
+}
+.breath-round {
+  margin: 0;
+  font-size: .8rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--plum-soft);
+}
+
+@media (max-width: 680px) {
+  .socket .icon { width: 18px; height: 18px; }
+  .breath-circle { width: 140px; height: 140px; }
+  .crate-sockets { gap: 4px; }
+}
+
+body.calm .socket.filled,
+body.calm .breath-circle { animation: none !important; }

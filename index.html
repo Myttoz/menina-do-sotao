@@ -548,12 +548,10 @@
 
       <div class="game-body" id="game8Body">
         <section class="game-step" data-step="intro">
-          <div class="game-hero-dragon" aria-hidden="true">
-            <span class="dragon-halo"></span>
-            <img src="assets/knight-dragon.webp" alt="">
-            <span class="game-spark game-spark-1">✦</span>
-            <span class="game-spark game-spark-2">✦</span>
-          </div>
+          <figure class="storybook-frame storybook-frame--wide" aria-hidden="true">
+            <img src="assets/knights-army.webp" alt="">
+            <figcaption>Do livro “A Menina do Sótão”</figcaption>
+          </figure>
           <p class="game-eyebrow">Preparando-se para as batalhas</p>
           <h2 id="game8Title" tabindex="-1">Caixa de ferramentas</h2>
           <p class="game-lead">Agora que você já conhece seus dragões, que tal montar sua caixa pessoal de coragem?</p>
@@ -570,7 +568,15 @@
           <button class="game-back" type="button" data-game8-back="intro">← Voltar</button>
           <p class="game-eyebrow">Passo 1 de 2</p>
           <h2 tabindex="-1">O que te ajuda quando o dragão aparece?</h2>
-          <p class="game-lead">Escolha as ferramentas que fazem sentido para você. Pode marcar quantas quiser.</p>
+          <p class="game-lead">Toque nas ferramentas para guardá-las na sua caixa. Pode marcar quantas quiser.</p>
+          <div class="crate" id="game8Crate" aria-label="Sua caixa de ferramentas">
+            <div class="crate-lid">
+              <span class="crate-title">Minha caixa</span>
+              <span class="crate-count" id="game8CrateCount">0 de 6</span>
+            </div>
+            <div class="crate-sockets" id="game8CrateSockets"></div>
+            <div class="crate-customs" id="game8CrateCustoms" hidden></div>
+          </div>
           <div class="tool-grid" id="game8Tools"></div>
           <div class="custom-tool-block">
             <label for="game8Custom">Tem uma ferramenta sua? <span>se quiser</span></label>
@@ -580,6 +586,19 @@
             </div>
           </div>
           <p class="game-error" id="game8Error" role="alert" hidden>Escolha pelo menos uma ferramenta ou escreva a sua antes de guardar.</p>
+        </section>
+
+        <section class="game-step" data-step="breathing" hidden>
+          <p class="game-eyebrow">Praticando agora</p>
+          <h2 tabindex="-1">Respire com o dragão</h2>
+          <p class="game-lead">Inspire devagar pelo nariz, segure um instante e solte pela boca bem devagar. Vamos juntos, duas vezes.</p>
+          <div class="breath-stage">
+            <div class="breath-circle" id="game8BreathCircle"><span id="game8BreathLabel">Respire comigo</span></div>
+            <p class="breath-round" id="game8BreathRound">Rodada 1 de 2</p>
+          </div>
+          <div class="game-actions">
+            <button class="btn btn-ghost" type="button" id="game8BreathSkip">Voltar para a caixa</button>
+          </div>
         </section>
 
         <section class="game-step" data-step="box" hidden>
@@ -595,13 +614,14 @@
           </div>
           <p class="game-hint">Essas ferramentas podem te ajudar a vencer os dragões. Você pode mudar a sua caixa quando quiser.</p>
           <div class="game-actions">
+            <button class="btn btn-secondary" type="button" id="game8Breathe" hidden><svg class="icon" aria-hidden="true"><use href="#i-breath"></use></svg> Praticar a respiração agora</button>
             <button class="btn btn-secondary" type="button" data-game8-back="choose">Mudar minhas ferramentas</button>
             <button class="btn btn-primary" type="button" id="game8Finish">Terminar</button>
           </div>
         </section>
 
         <section class="game-step" data-step="finish" hidden>
-          <div class="game-finish">
+          <div class="game-finish confetti-stage" id="game8ConfettiStage">
             <span class="finish-badge" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
             <h2 tabindex="-1">Sua caixa está pronta.</h2>
             <p class="game-lead">Agora você tem ferramentas suas para os momentos difíceis. E lembre: você não precisa enfrentar os dragões sozinha.</p>

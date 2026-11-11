@@ -134,6 +134,7 @@ function sfx(kind) {
     else if (kind === 'flip') { play(520, 'triangle', 0, 0.12); play(760, 'triangle', 0.1, 0.15); }
     else if (kind === 'choose') play(660, 'sine', 0, 0.13);
     else if (kind === 'win') [523, 659, 784, 1047].forEach((f, i) => play(f, 'sine', i * 0.14, 0.24));
+    else if (kind === 'snap') { play(1200, 'square', 0, 0.05, 0.6); play(1500, 'square', 0.06, 0.06, 0.5); }
     else if (kind === 'error') play(150, 'sawtooth', 0, 0.2, 0.5);
     else if (kind === 'growl') { play(82, 'sawtooth', 0, 0.3, 0.7); play(73, 'sawtooth', 0.07, 0.3, 0.5); }
     setTimeout(() => ctx.close(), 1600);
@@ -556,6 +557,16 @@ const game8Custom = $('#game8Custom');
 const game8AddCustomBtn = $('#game8AddCustom');
 const game8Error = $('#game8Error');
 const game8BoxList = $('#game8BoxList');
+const game8Crate = $('#game8Crate');
+const game8CrateCount = $('#game8CrateCount');
+const game8CrateSockets = $('#game8CrateSockets');
+const game8CrateCustoms = $('#game8CrateCustoms');
+const game8BreathCircle = $('#game8BreathCircle');
+const game8BreathLabel = $('#game8BreathLabel');
+const game8BreathRound = $('#game8BreathRound');
+const game8Breathe = $('#game8Breathe');
+const game8BreathSkip = $('#game8BreathSkip');
+const game8ConfettiStage = $('#game8ConfettiStage');
 
 const TOOL8_TOOLS = [
   { id: 'breath', icon: 'i-breath', title: 'Respire devagar', hint: 'Inspire pelo nariz e solte pela boca bem devagar.' },
@@ -615,7 +626,37 @@ function updateGame8SavedButton() {
   game8SavedCount.textContent = count ? `(${count})` : '';
 }
 
+const TOOL8_ICONS = Object.fromEntries(TOOL8_TOOLS.map((tool) => [tool.id, tool.icon]));
+
+function renderGame8Crate() {
+  game8CrateSockets.innerHTML = '';
+  TOOL8_TOOLS.forEach((tool) => {
+    const filled = selectedTools.has(tool.id);
+    const slot = document.createElement('div');
+    slot.className = 'socket' + (filled ? ' filled' : '');
+    slot.dataset.socketId = tool.id;
+    slot.innerHTML = `<svg class="icon" aria-hidden="true"><use href="#${tool.icon}"></use></svg>`;
+    slot.setAttribute('role', 'img');
+    slot.setAttribute('aria-label', filled ? `${tool.title} na caixa` : `${tool.title} fora da caixa`);
+    game8CrateSockets.appendChild(slot);
+  });
+  const builtinCount = TOOL8_TOOLS.filter((tool) => selectedTools.has(tool.id)).length;
+  game8CrateCount.textContent = `${builtinCount} de 6`;
+
+  const chosenCustoms = customTools.filter((tool) => selectedTools.has(tool.id));
+  game8CrateCustoms.hidden = chosenCustoms.length === 0;
+  game8CrateCustoms.innerHTML = '';
+  chosenCustoms.forEach((tool) => {
+    const chip = document.createElement('span');
+    chip.className = 'crate-custom';
+    chip.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-sparkle"></use></svg>';
+    chip.appendChild(document.createTextNode(tool.text));
+    game8CrateCustoms.appendChild(chip);
+  });
+}
+
 function renderGame8Tools() {
+  renderGame8Crate();
   game8ToolsBox.innerHTML = '';
 
   TOOL8_TOOLS.forEach((tool) => {
@@ -668,6 +709,7 @@ function toggleTool8(id) {
   if (selectedTools.has(id)) selectedTools.delete(id);
   else selectedTools.add(id);
   game8Error.hidden = true;
+  sfx('choose');
   renderGame8Tools();
   updateGame8SavedButton();
 }
@@ -683,6 +725,7 @@ function addCustomTool8() {
   selectedTools.add(id);
   game8Custom.value = '';
   game8Error.hidden = true;
+  sfx('choose');
   renderGame8Tools();
   updateGame8SavedButton();
   game8Status.textContent = 'Ferramenta sua adicionada à caixa.';
@@ -712,6 +755,7 @@ function renderGame8Box() {
     ...TOOL8_TOOLS.filter((tool) => selectedTools.has(tool.id)),
     ...customTools.filter((tool) => selectedTools.has(tool.id))
   ];
+  game8Breathe.hidden = !selectedTools.has('breath');
 
   chosen.forEach((tool) => {
     const item = document.createElement('li');
@@ -785,10 +829,72 @@ $('#game8Save').addEventListener('click', () => {
   saveToolbox8();
   renderGame8Box();
   game8Status.textContent = 'Caixa guardada.';
+  sfx('snap');
   setGame8Step('box');
 });
 
-$('#game8Finish').addEventListener('click', () => setGame8Step('finish'));
+const GAME8_BREATH_PHASES = [
+  { label: 'Inspire pelo nariz…', mode: 'in', duration: 3000 },
+  { label: 'Segure…', mode: 'hold', duration: 2000 },
+  { label: 'Solte pela boca bem devagar…', mode: 'out', duration: 4000 }
+];
+let game8BreathTimers = [];
+
+function clearGame8BreathTimers() {
+  game8BreathTimers.forEach(clearTimeout);
+  game8BreathTimers = [];
+}
+
+function setGame8BreathPhase(phase) {
+  game8BreathLabel.textContent = phase.label;
+  if (phase.mode === 'in') {
+    game8BreathCircle.classList.remove('out');
+    game8BreathCircle.classList.add('in');
+  } else if (phase.mode === 'out') {
+    game8BreathCircle.classList.remove('in');
+    game8BreathCircle.classList.add('out');
+  }
+}
+
+function startGame8BreathExercise() {
+  clearGame8BreathTimers();
+  const rounds = 2;
+  let at = 0;
+  for (let round = 1; round <= rounds; round += 1) {
+    GAME8_BREATH_PHASES.forEach((phase) => {
+      const currentRound = round;
+      game8BreathTimers.push(setTimeout(() => {
+        game8BreathRound.textContent = `Rodada ${currentRound} de ${rounds}`;
+        setGame8BreathPhase(phase);
+      }, at));
+      at += phase.duration;
+    });
+  }
+  game8BreathTimers.push(setTimeout(() => {
+    game8BreathLabel.textContent = 'Você respirou direitinho.';
+    game8BreathCircle.classList.remove('in', 'out');
+    game8BreathRound.textContent = 'Pronto!';
+  }, at));
+  game8BreathTimers.push(setTimeout(() => setGame8Step('box'), at + 2000));
+}
+
+game8Breathe.addEventListener('click', () => {
+  setGame8Step('breathing');
+  startGame8BreathExercise();
+});
+
+game8BreathSkip.addEventListener('click', () => {
+  clearGame8BreathTimers();
+  setGame8Step('box');
+});
+
+game8.addEventListener('close', clearGame8BreathTimers);
+
+$('#game8Finish').addEventListener('click', () => {
+  setGame8Step('finish');
+  sfx('win');
+  spawnConfetti('game8ConfettiStage', ['#E8C05A', '#C99A32', '#F8E1A5', '#7FB5B5', '#C4A3D4']);
+});
 
 $('#game8SeeBox').addEventListener('click', () => {
   renderGame8Box();
