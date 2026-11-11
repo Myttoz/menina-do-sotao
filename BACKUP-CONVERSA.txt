@@ -24,9 +24,9 @@ Público: crianças e adolescentes, muitos com TDAH, autismo ou dificuldades
 intelectuais. O site precisa ser simples, acolhedor, previsível, sem login e
 sem backend.
 
-Fase atual: layout pronto, jogo 6 implementado e testado. Próximo passo:
-implementar o jogo 2. O repositório é público e o GitHub Pages publica o
-link HTTPS: https://myttoz.github.io/menina-do-sotao/
+Fase atual: layout pronto, jogos 6 e 8 implementados e testados. Push feito
+pelo usuário no terminal dele; o repositório é público e o GitHub Pages
+publica o link HTTPS: https://myttoz.github.io/menina-do-sotao/
 
 --------------------------------------------------------------------------------
  2. DECISÕES IMPORTANTES
@@ -72,6 +72,16 @@ Correções feitas nesta rodada:
   - toast dos jogos implementado;
   - navegação inferior reescrita para funcionar por rolagem (mais confiável);
   - cabeçalho mobile ajustado para 360 px e para texto em 125%.
+
+Jogo 8 "Caixa de ferramentas" implementado:
+  - mesmo padrão de dialog em tela cheia do jogo 6, link #jogo-8;
+  - fluxo: introdução -> escolher ferramentas (6 do livro + ideias da criança)
+    -> caixa pronta -> conclusão;
+  - ferramentas do livro: respirar devagar, contar até 10, falar com alguém,
+    ouvir música, pausa de 1 minuto e escrever o que sente;
+  - ferramentas personalizadas criadas pela criança, com remoção;
+  - guardada em localStorage (lele:v1:toolbox), botão "Ver minha caixa";
+  - ilustração knight-dragon.webp na abertura; ícones SVG no sprite.
 
 Jogo 6 "Quais são meus dragões?" implementado:
   - abre em um <dialog> nativo em tela cheia, sem sair da página;
@@ -154,7 +164,7 @@ Publicação futura:
 1. Confirmar que o repositório está público e o Pages ativo; abrir o link no
    celular e no notebook.
 2. Publicar o jogo 6 (commit e push desta rodada).
-3. Implementar o jogo 2 "O que eu preciso agora?".
+3. Implementar o jogo 2 "O que eu preciso agora?" (pendente de aprovação do usuário).
 5. Testar os dois jogos no celular e no notebook.
 6. Mostrar o link final para a psicóloga.
 7. Só depois: preços, guia do profissional, privacidade, domínio próprio.

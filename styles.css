@@ -1561,3 +1561,219 @@ body.calm .size-card:hover { transform: none; }
   .game-form { gap: 12px; }
   .game-field textarea { min-height: 78px; }
 }
+
+/* ==========================================================================
+   Jogo 8 · Caixa de ferramentas
+   ========================================================================== */
+
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+.tool-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 10px 14px;
+  border: 1.5px solid rgba(102, 43, 117, .16);
+  border-radius: 20px;
+  background: var(--cream-2);
+  color: var(--plum);
+  font-family: inherit;
+  text-align: center;
+  cursor: pointer;
+  transition: transform .15s, border-color .15s, box-shadow .15s;
+}
+.tool-card:hover,
+.tool-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--gold-deep);
+  outline: none;
+}
+.tool-card:focus-visible { outline: 3px solid var(--teal-bright); outline-offset: 2px; }
+.tool-card[aria-pressed="true"] {
+  border-color: var(--gold-deep);
+  background: rgba(248, 225, 165, .55);
+  box-shadow: 0 0 0 1px var(--gold-deep), 0 8px 16px rgba(102, 43, 117, .12);
+}
+.tool-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: var(--mauve-soft);
+  color: var(--plum);
+}
+.tool-card[aria-pressed="true"] .tool-icon {
+  background: var(--gold);
+  box-shadow: 0 3px 0 var(--gold-deep);
+}
+.tool-icon .icon { width: 26px; height: 26px; }
+.tool-title {
+  font-family: 'Baloo 2', sans-serif;
+  font-size: .95rem;
+  line-height: 1.15;
+}
+.tool-hint {
+  font-size: .66rem;
+  line-height: 1.3;
+  color: var(--plum-soft);
+}
+.tool-check {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 1.5px solid var(--gold-deep);
+  color: var(--plum);
+}
+.tool-check .icon { width: 14px; height: 14px; }
+.tool-card[aria-pressed="true"] .tool-check { display: grid; }
+
+.tool-card-custom { justify-content: flex-start; }
+.custom-tool-block { margin-top: 18px; }
+.custom-tool-block label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: .95rem;
+  font-weight: 800;
+  color: var(--plum);
+}
+.custom-tool-block label span { font-size: .8rem; font-weight: 700; color: var(--plum-soft); }
+.custom-tool-row { display: flex; gap: 10px; }
+.custom-tool-row input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1.5px solid rgba(102, 43, 117, .2);
+  border-radius: 14px;
+  background: var(--cream-2);
+  color: var(--plum-deep);
+  font: inherit;
+  font-size: 1rem;
+}
+.custom-tool-row input:focus {
+  outline: 3px solid var(--teal-bright);
+  outline-offset: 2px;
+  border-color: var(--teal);
+}
+.custom-add { min-height: 50px; padding: 0 18px; font-size: .95rem; }
+.tool-remove {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(102, 43, 117, .1);
+  color: var(--plum);
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1;
+}
+.tool-remove:hover { background: rgba(102, 43, 117, .2); }
+.tool-remove:focus-visible { outline: 3px solid var(--teal-bright); outline-offset: 2px; }
+
+.toolbox-panel {
+  margin: 20px 0 14px;
+  padding: 18px;
+  border: 2px solid rgba(102, 43, 117, .18);
+  border-radius: 24px;
+  background: linear-gradient(160deg, #F3E7D8 0%, #E9D8F0 100%);
+}
+.toolbox-lid {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-family: 'Baloo 2', sans-serif;
+  font-size: 1.15rem;
+  color: var(--plum);
+}
+.toolbox-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: var(--gold);
+  border: 1.5px solid var(--gold-deep);
+  box-shadow: 0 3px 0 var(--gold-deep);
+}
+.toolbox-icon .icon { width: 24px; height: 24px; }
+.toolbox-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.toolbox-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 252, 244, .75);
+  font-weight: 700;
+  color: var(--plum-deep);
+}
+.toolbox-item .tool-icon { width: 40px; height: 40px; border-radius: 11px; }
+.toolbox-item .tool-icon .icon { width: 20px; height: 20px; }
+
+@media (max-width: 680px) {
+  .tool-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .tool-card { padding: 13px 8px 12px; }
+  .custom-tool-row { flex-direction: column; }
+  .custom-add { width: 100%; }
+}
+
+.tool-card-custom {
+  padding: 0;
+  align-items: stretch;
+  justify-content: stretch;
+}
+.tool-toggle {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 100%;
+  padding: 16px 10px 14px;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  color: var(--plum);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+.tool-toggle:hover { background: rgba(102, 43, 117, .05); }
+.tool-toggle:focus-visible { outline: 3px solid var(--teal-bright); outline-offset: -3px; border-radius: 18px; }
+.tool-toggle[aria-pressed="true"] .tool-check { display: grid; }
+.tool-toggle[aria-pressed="true"] .tool-icon {
+  background: var(--gold);
+  box-shadow: 0 3px 0 var(--gold-deep);
+}
+.tool-card-custom:has(.tool-toggle[aria-pressed="true"]) {
+  border-color: var(--gold-deep);
+  background: rgba(248, 225, 165, .55);
+  box-shadow: 0 0 0 1px var(--gold-deep), 0 8px 16px rgba(102, 43, 117, .12);
+}

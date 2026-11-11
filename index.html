@@ -26,6 +26,13 @@
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-breath" viewBox="0 0 24 24"><path d="M3 8h8.5a2.8 2.8 0 1 0-2.8-2.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 12.5h14.5a2.8 2.8 0 1 1-2.8 2.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 17h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-count" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></symbol>
+    <symbol id="i-talk" viewBox="0 0 24 24"><path d="M4 7.5A3.5 3.5 0 0 1 7.5 4h9A3.5 3.5 0 0 1 20 7.5v4a3.5 3.5 0 0 1-3.5 3.5H10l-6 4v-11.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 9.5h5M9.5 12.2h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9.5 18V5.5L19 3v12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.8" cy="18" r="2.7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16.3" cy="15.5" r="2.7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="7" y="5" width="3.6" height="14" rx="1.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1.3-4.6L14.5 6l3.5 3.5L8.6 18.7 4 20Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="m12.6 7.9 3.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-toolbox" viewBox="0 0 24 24"><rect x="3" y="8.5" width="18" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8.5V6.8A1.8 1.8 0 0 1 10.8 5h2.4A1.8 1.8 0 0 1 15 6.8v1.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3 13h18" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.6 13v2.2h2.8V13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
   </svg>
 
   <header class="site-header">
@@ -218,7 +225,7 @@
           </div>
         </a>
 
-        <a class="game-card tint-teal" data-game="8" href="#jogos">
+        <a class="game-card tint-teal" data-game="8" href="#jogo-8">
           <div class="card-inner">
             <div class="card-art">
               <span class="card-num">8</span>
@@ -507,6 +514,95 @@
 
       <div class="game-footer" id="game6Footer" hidden>
         <button class="btn btn-primary" type="button" id="game6Save">Guardar meu dragão</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="game-dialog" id="game8" aria-labelledby="game8Title">
+    <div class="game-shell">
+      <div class="game-top">
+        <div class="game-top-row">
+          <span class="game-kicker">Jogo 8 · Atividade do livro</span>
+          <button class="game-close" type="button" data-close-game aria-label="Fechar o jogo">
+            <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+          </button>
+        </div>
+        <div class="game-progress" id="game8Progress" aria-hidden="true" hidden>
+          <span></span><span></span>
+        </div>
+      </div>
+
+      <div class="game-body" id="game8Body">
+        <section class="game-step" data-step="intro">
+          <div class="game-hero-dragon" aria-hidden="true">
+            <span class="dragon-halo"></span>
+            <img src="assets/knight-dragon.webp" alt="">
+            <span class="game-spark game-spark-1">✦</span>
+            <span class="game-spark game-spark-2">✦</span>
+          </div>
+          <p class="game-eyebrow">Preparando-se para as batalhas</p>
+          <h2 id="game8Title" tabindex="-1">Caixa de ferramentas</h2>
+          <p class="game-lead">Agora que você já conhece seus dragões, que tal montar sua caixa pessoal de coragem?</p>
+          <p class="game-lead">Dentro dela vão ficar coisas que trazem conforto, calma e força nos momentos difíceis — as suas ferramentas.</p>
+          <div class="game-actions">
+            <button class="btn btn-primary" type="button" data-game8-start>Montar minha caixa</button>
+            <button class="btn btn-secondary" type="button" id="game8SavedBtn" data-game8-saved hidden>Ver minha caixa <span id="game8SavedCount"></span></button>
+            <button class="btn btn-ghost" type="button" data-close-game>Agora não</button>
+          </div>
+          <p class="game-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg> Sua caixa fica guardada só neste aparelho.</p>
+        </section>
+
+        <section class="game-step" data-step="choose" hidden>
+          <button class="game-back" type="button" data-game8-back="intro">← Voltar</button>
+          <p class="game-eyebrow">Passo 1 de 2</p>
+          <h2 tabindex="-1">O que te ajuda quando o dragão aparece?</h2>
+          <p class="game-lead">Escolha as ferramentas que fazem sentido para você. Pode marcar quantas quiser.</p>
+          <div class="tool-grid" id="game8Tools"></div>
+          <div class="custom-tool-block">
+            <label for="game8Custom">Tem uma ferramenta sua? <span>se quiser</span></label>
+            <div class="custom-tool-row">
+              <input id="game8Custom" type="text" maxlength="48" placeholder="Ex.: apertar o meu ursinho" autocomplete="off">
+              <button class="btn btn-secondary custom-add" type="button" id="game8AddCustom"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg> Adicionar</button>
+            </div>
+          </div>
+          <p class="game-error" id="game8Error" role="alert" hidden>Escolha pelo menos uma ferramenta ou escreva a sua antes de guardar.</p>
+        </section>
+
+        <section class="game-step" data-step="box" hidden>
+          <p class="game-eyebrow">Passo 2 de 2</p>
+          <h2 tabindex="-1">Minha caixa de ferramentas</h2>
+          <p class="game-lead">Quando seus dragões aparecerem, abra esta caixa.</p>
+          <div class="toolbox-panel">
+            <div class="toolbox-lid">
+              <span class="toolbox-icon"><svg class="icon" aria-hidden="true"><use href="#i-toolbox"></use></svg></span>
+              Minha caixa
+            </div>
+            <ul class="toolbox-list" id="game8BoxList"></ul>
+          </div>
+          <p class="game-hint">Essas ferramentas podem te ajudar a vencer os dragões. Você pode mudar a sua caixa quando quiser.</p>
+          <div class="game-actions">
+            <button class="btn btn-secondary" type="button" data-game8-back="choose">Mudar minhas ferramentas</button>
+            <button class="btn btn-primary" type="button" id="game8Finish">Terminar</button>
+          </div>
+        </section>
+
+        <section class="game-step" data-step="finish" hidden>
+          <div class="game-finish">
+            <span class="finish-badge" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+            <h2 tabindex="-1">Sua caixa está pronta.</h2>
+            <p class="game-lead">Agora você tem ferramentas suas para os momentos difíceis. E lembre: você não precisa enfrentar os dragões sozinha.</p>
+            <div class="game-actions">
+              <button class="btn btn-primary" type="button" data-close-game>Voltar aos jogos</button>
+              <button class="btn btn-secondary" type="button" id="game8SeeBox">Ver minha caixa</button>
+            </div>
+          </div>
+        </section>
+
+        <p class="sr-only" id="game8Status" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="game-footer" id="game8Footer" hidden>
+        <button class="btn btn-primary" type="button" id="game8Save">Guardar minha caixa</button>
       </div>
     </div>
   </dialog>

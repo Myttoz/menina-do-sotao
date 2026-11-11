@@ -46,6 +46,8 @@ conhecer a história e brincar com as atividades que nasceram dela.
 - **Oito jogos terapêuticos**, inspirados nas atividades do livro.
 - **Jogo 6 · Quais são meus dragões?** já disponível: a criança dá nome ao que
   sente, escolhe o tamanho do dragão e guarda os desafios que reconheceu.
+- **Jogo 8 · Caixa de ferramentas** já disponível: a criança monta a própria
+  caixa de coragem com o que a acalma, e pode acrescentar as suas ideias.
 - **Meu cantinho**, onde a criança escolhe um nome e um companheiro.
 - **Modo calmo**, para uma experiência mais tranquila.
 - **Tamanho do texto ajustável**, pensado para diferentes necessidades.

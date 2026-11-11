@@ -185,7 +185,7 @@ $$('input[name="avatar"]').forEach((input) => {
    Quando um jogo for implementado, basta adicionar o número em playableGames.
    -------------------------------------------------------------------------- */
 
-const playableGames = new Set(['6']);
+const playableGames = new Set(['6', '8']);
 
 $$('.game-card').forEach((card) => {
   card.addEventListener('click', (event) => {
@@ -380,8 +380,11 @@ game6.addEventListener('click', (event) => {
   if (event.target === game6) closeGame6();
 });
 
-$$('[data-close-game]', game6).forEach((button) => {
-  button.addEventListener('click', closeGame6);
+$$('[data-close-game]').forEach((button) => {
+  button.addEventListener('click', () => {
+    closeGame6();
+    closeGame8();
+  });
 });
 
 $$('[data-game-back]', game6).forEach((button) => {
@@ -465,14 +468,281 @@ $('#game6SeeAll').addEventListener('click', () => {
   setGame6Step('collection');
 });
 
+/* --------------------------------------------------------------------------
+   Jogo 8 · Caixa de ferramentas
+   A criança monta a caixa pessoal de coragem. Guardada só no aparelho.
+   -------------------------------------------------------------------------- */
+
+const game8 = $('#game8');
+const game8Body = $('#game8Body');
+const game8Footer = $('#game8Footer');
+const game8Steps = $$('.game-step', game8);
+const game8Progress = $('#game8Progress');
+const game8Status = $('#game8Status');
+const game8SavedBtn = $('#game8SavedBtn');
+const game8SavedCount = $('#game8SavedCount');
+const game8ToolsBox = $('#game8Tools');
+const game8Custom = $('#game8Custom');
+const game8AddCustomBtn = $('#game8AddCustom');
+const game8Error = $('#game8Error');
+const game8BoxList = $('#game8BoxList');
+
+const TOOL8_TOOLS = [
+  { id: 'breath', icon: 'i-breath', title: 'Respire devagar', hint: 'Inspire pelo nariz e solte pela boca bem devagar.' },
+  { id: 'count', icon: 'i-count', title: 'Conte até 10', hint: 'Devagar, um número de cada vez.' },
+  { id: 'talk', icon: 'i-talk', title: 'Fale com alguém', hint: 'Conte para alguém sobre como você se sente.' },
+  { id: 'music', icon: 'i-music', title: 'Ouça uma música', hint: 'Uma que te acalme e que você goste.' },
+  { id: 'pause', icon: 'i-pause', title: 'Faça uma pausa', hint: 'Pare, respire e se afaste por 1 minuto.' },
+  { id: 'write', icon: 'i-pencil', title: 'Escreva o que sente', hint: 'Coloque no papel os seus sentimentos.' }
+];
+
+let toolbox = store.get('toolbox', null);
+if (!toolbox || typeof toolbox !== 'object') {
+  toolbox = { builtin: [], custom: [] };
+}
+toolbox.builtin = Array.isArray(toolbox.builtin) ? toolbox.builtin.filter((id) => TOOL8_TOOLS.some((tool) => tool.id === id)) : [];
+toolbox.custom = Array.isArray(toolbox.custom)
+  ? toolbox.custom
+      .map((item, index) => (typeof item === 'string' ? { id: `c-seed-${index}`, text: item } : item))
+      .filter((item) => item && typeof item.text === 'string' && item.text.trim())
+      .map((item) => ({ id: String(item.id || `c-seed-${item.text}`), text: item.text.trim().slice(0, 48) }))
+  : [];
+
+const selectedTools = new Set(toolbox.builtin);
+let customTools = [...toolbox.custom];
+customTools.forEach((tool) => selectedTools.add(tool.id));
+
+let game8ReturnFocus = null;
+
+function setGame8Step(step) {
+  game8Steps.forEach((section) => {
+    section.hidden = section.dataset.step !== step;
+  });
+
+  const showProgress = step === 'choose' || step === 'box';
+  game8Progress.hidden = !showProgress;
+  if (showProgress) {
+    const active = step === 'box' ? 2 : 1;
+    $$('span', game8Progress).forEach((bar, index) => {
+      bar.classList.toggle('on', index < active);
+    });
+  }
+
+  game8Footer.hidden = step !== 'choose';
+  game8Body.scrollTop = 0;
+  const heading = $('.game-step:not([hidden]) h2', game8);
+  if (heading) heading.focus({ preventScroll: true });
+}
+
+function tool8SelectedCount() {
+  return TOOL8_TOOLS.filter((tool) => selectedTools.has(tool.id)).length +
+    customTools.filter((tool) => selectedTools.has(tool.id)).length;
+}
+
+function updateGame8SavedButton() {
+  const count = tool8SelectedCount();
+  game8SavedBtn.hidden = count === 0;
+  game8SavedCount.textContent = count ? `(${count})` : '';
+}
+
+function renderGame8Tools() {
+  game8ToolsBox.innerHTML = '';
+
+  TOOL8_TOOLS.forEach((tool) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'tool-card';
+    button.dataset.toolId = tool.id;
+    button.setAttribute('aria-pressed', String(selectedTools.has(tool.id)));
+    button.innerHTML = `
+      <span class="tool-check" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+      <span class="tool-icon" aria-hidden="true"><svg class="icon"><use href="#${tool.icon}"></use></svg></span>
+      <span class="tool-title">${tool.title}</span>
+      <span class="tool-hint">${tool.hint}</span>`;
+    button.addEventListener('click', () => toggleTool8(tool.id));
+    game8ToolsBox.appendChild(button);
+  });
+
+  customTools.forEach((tool) => {
+    const card = document.createElement('div');
+    card.className = 'tool-card tool-card-custom';
+    card.dataset.customId = tool.id;
+
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'tool-toggle';
+    toggle.setAttribute('aria-pressed', String(selectedTools.has(tool.id)));
+    toggle.setAttribute('aria-label', `Ferramenta ${tool.text}`);
+    toggle.innerHTML = `
+      <span class="tool-check" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+      <span class="tool-icon" aria-hidden="true"><svg class="icon"><use href="#i-sparkle"></use></svg></span>
+      <span class="tool-title"></span>
+      <span class="tool-hint">Sua ideia</span>`;
+    toggle.querySelector('.tool-title').textContent = tool.text;
+
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'tool-remove';
+    remove.innerHTML = '&times;';
+    remove.setAttribute('aria-label', `Remover ${tool.text}`);
+
+    toggle.addEventListener('click', () => toggleTool8(tool.id));
+    remove.addEventListener('click', () => removeCustomTool8(tool.id));
+
+    card.append(toggle, remove);
+    game8ToolsBox.appendChild(card);
+  });
+}
+
+function toggleTool8(id) {
+  if (selectedTools.has(id)) selectedTools.delete(id);
+  else selectedTools.add(id);
+  game8Error.hidden = true;
+  renderGame8Tools();
+  updateGame8SavedButton();
+}
+
+function addCustomTool8() {
+  const text = game8Custom.value.trim().slice(0, 48);
+  if (!text) {
+    game8Custom.focus();
+    return;
+  }
+  const id = `c-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`;
+  customTools.push({ id, text });
+  selectedTools.add(id);
+  game8Custom.value = '';
+  game8Error.hidden = true;
+  renderGame8Tools();
+  updateGame8SavedButton();
+  game8Status.textContent = 'Ferramenta sua adicionada à caixa.';
+}
+
+function removeCustomTool8(id) {
+  customTools = customTools.filter((tool) => tool.id !== id);
+  selectedTools.delete(id);
+  renderGame8Tools();
+  updateGame8SavedButton();
+  game8Status.textContent = 'Ferramenta sua removida.';
+}
+
+function saveToolbox8() {
+  toolbox = {
+    builtin: TOOL8_TOOLS.filter((tool) => selectedTools.has(tool.id)).map((tool) => tool.id),
+    custom: customTools.filter((tool) => selectedTools.has(tool.id)),
+    updatedAt: new Date().toISOString()
+  };
+  store.set('toolbox', toolbox);
+  updateGame8SavedButton();
+}
+
+function renderGame8Box() {
+  game8BoxList.innerHTML = '';
+  const chosen = [
+    ...TOOL8_TOOLS.filter((tool) => selectedTools.has(tool.id)),
+    ...customTools.filter((tool) => selectedTools.has(tool.id))
+  ];
+
+  chosen.forEach((tool) => {
+    const item = document.createElement('li');
+    item.className = 'toolbox-item';
+    const icon = document.createElement('span');
+    icon.className = 'tool-icon';
+    icon.innerHTML = `<svg class="icon" aria-hidden="true"><use href="#${tool.icon || 'i-sparkle'}"></use></svg>`;
+    const text = document.createElement('span');
+    text.textContent = tool.title || tool.text;
+    item.append(icon, text);
+    game8BoxList.appendChild(item);
+  });
+}
+
+function openGame8() {
+  if (!game8 || game8.open) return;
+  game8ReturnFocus = document.activeElement;
+  updateGame8SavedButton();
+  renderGame8Tools();
+  game8.showModal();
+  document.body.classList.add('game-open');
+  setGame8Step('intro');
+}
+
+function closeGame8() {
+  if (game8 && game8.open) game8.close();
+}
+
+game8.addEventListener('close', () => {
+  document.body.classList.remove('game-open');
+  if (location.hash === '#jogo-8') {
+    history.replaceState(null, '', `${location.pathname}${location.search}#jogos`);
+  }
+  if (game8ReturnFocus && typeof game8ReturnFocus.focus === 'function') {
+    game8ReturnFocus.focus({ preventScroll: true });
+  }
+});
+
+game8.addEventListener('click', (event) => {
+  if (event.target === game8) closeGame8();
+});
+
+$$('[data-game8-back]', game8).forEach((button) => {
+  button.addEventListener('click', () => setGame8Step(button.dataset.game8Back));
+});
+
+$('[data-game8-start]', game8).addEventListener('click', () => {
+  game8Error.hidden = true;
+  renderGame8Tools();
+  setGame8Step('choose');
+});
+
+game8SavedBtn.addEventListener('click', () => {
+  renderGame8Box();
+  setGame8Step('box');
+});
+
+game8AddCustomBtn.addEventListener('click', addCustomTool8);
+game8Custom.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    addCustomTool8();
+  }
+});
+
+$('#game8Save').addEventListener('click', () => {
+  if (tool8SelectedCount() === 0) {
+    game8Error.hidden = false;
+    return;
+  }
+  saveToolbox8();
+  renderGame8Box();
+  game8Status.textContent = 'Caixa guardada.';
+  setGame8Step('box');
+});
+
+$('#game8Finish').addEventListener('click', () => setGame8Step('finish'));
+
+$('#game8SeeBox').addEventListener('click', () => {
+  renderGame8Box();
+  setGame8Step('box');
+});
+
+function syncGame8FromHash() {
+  if (location.hash === '#jogo-8') openGame8();
+  else if (game8.open) closeGame8();
+}
+
 function syncGame6FromHash() {
   if (location.hash === '#jogo-6') openGame6();
   else if (game6.open) closeGame6();
 }
 
-window.addEventListener('hashchange', syncGame6FromHash);
-updateGame6SavedButton();
-if (location.hash === '#jogo-6') openGame6();
+function syncGamesFromHash() {
+  syncGame6FromHash();
+  syncGame8FromHash();
+}
+
+window.addEventListener('hashchange', syncGamesFromHash);
+updateGame8SavedButton();
+if (location.hash === '#jogo-8') openGame8();
 
 /* --------------------------------------------------------------------------
    Navegação inferior: destaca a seção visível
