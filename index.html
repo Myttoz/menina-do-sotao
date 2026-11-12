@@ -146,7 +146,7 @@
           </div>
         </a>
 
-        <a class="game-card tint-gold" data-game="3" href="#jogos">
+        <a class="game-card tint-gold" data-game="3" href="#jogo-3">
           <div class="card-inner">
             <div class="card-art">
               <span class="card-num">3</span>
@@ -907,6 +907,148 @@
         </section>
 
         <p class="sr-only" id="game2Status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="game-dialog" id="game3" aria-labelledby="game3Title">
+    <div class="game-shell">
+      <div class="game-top">
+        <div class="game-top-row">
+          <span class="game-kicker">Jogo 3 · Atividade do livro</span>
+          <button class="game-close" type="button" data-close-game aria-label="Fechar o jogo">
+            <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+          </button>
+        </div>
+        <div class="game-progress" id="game3Progress" aria-hidden="true" hidden>
+          <span></span><span></span>
+        </div>
+      </div>
+
+      <div class="game-body" id="game3Body">
+        <section class="game-step" data-step="intro">
+          <div class="house-hero" aria-hidden="true">
+            <span class="house-roof"></span>
+            <div class="house-stack house-stack-mini">
+              <div class="house-room room-sotao"><svg class="icon"><use href="#i-heart"></use></svg></div>
+              <div class="house-room room-quarto"><svg class="icon"><use href="#i-sparkle"></use></svg></div>
+              <div class="house-room room-sala"><svg class="icon"><use href="#i-talk"></use></svg></div>
+              <div class="house-room room-porta"><svg class="icon"><use href="#i-home"></use></svg></div>
+            </div>
+          </div>
+          <p class="game-eyebrow">Um convite do livro</p>
+          <h2 id="game3Title" tabindex="-1">A chave do sótão</h2>
+          <p class="game-lead">O sótão é um lugar seguro e íntimo. Não são todas as pessoas que podem entrar — somente pessoas especiais, que nos amem e aceitem como somos.</p>
+          <p class="game-lead">Sua casa tem quatro espaços: a <strong>porta de fora</strong>, a <strong>sala</strong>, o <strong>quarto</strong> e o <strong>sótão</strong>. Cada um guarda um nível diferente de confiança.</p>
+          <div class="game-actions">
+            <button class="btn btn-primary" type="button" data-game3-start>Montar minha casa</button>
+            <button class="btn btn-secondary" type="button" id="game3SavedBtn" data-game3-saved hidden>Ver minha casa <span id="game3SavedCount"></span></button>
+            <button class="btn btn-ghost" type="button" data-close-game>Agora não</button>
+          </div>
+          <p class="game-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg> Sua casa fica guardada só neste aparelho. Pode usar apelidos ou iniciais, se preferir.</p>
+        </section>
+
+        <section class="game-step" data-step="name" hidden>
+          <button class="game-back" type="button" data-game3-back="intro">← Voltar</button>
+          <p class="game-eyebrow" id="game3NameEyebrow">Passo 1 de 2</p>
+          <h2 tabindex="-1">Quem você quer convidar?</h2>
+          <p class="game-lead">Pode ser alguém da família, um amigo, alguém da escola…</p>
+          <div class="game-form">
+            <label class="field-label" for="game3NameInput">Nome (ou apelido) da pessoa</label>
+            <input type="text" id="game3NameInput" maxlength="24" autocomplete="off" placeholder="Ex.: Vovó, Miguel, Tia Ana…">
+            <p class="game-error" id="game3NameError" role="alert" hidden>Escreva um nome para continuar.</p>
+          </div>
+          <div class="game-actions">
+            <button class="btn btn-primary" type="button" id="game3NameNext">Continuar</button>
+          </div>
+        </section>
+
+        <section class="game-step" data-step="room" hidden>
+          <button class="game-back" type="button" data-game3-back="name">← Voltar</button>
+          <p class="game-eyebrow">Passo 2 de 2</p>
+          <h2 tabindex="-1" id="game3RoomTitle">Onde essa pessoa fica?</h2>
+          <p class="game-lead">Não existe lugar certo ou errado. É o seu coração que decide.</p>
+          <div class="room-options">
+            <button class="room-card" type="button" data-room="porta">
+              <span class="room-tag room-tag-porta"><svg class="icon"><use href="#i-home"></use></svg> Porta de fora</span>
+              <p>Pessoas que encontro às vezes: escola, balé, futebol. São legais, mas ainda não conheço o suficiente para confiar completamente.</p>
+            </button>
+            <button class="room-card" type="button" data-room="sala">
+              <span class="room-tag room-tag-sala"><svg class="icon"><use href="#i-talk"></use></svg> Sala</span>
+              <p>Já convivi tempo suficiente para convidar. Falamos de assuntos, jogos, interesses. Mas ainda não compartilho segredos.</p>
+            </button>
+            <button class="room-card" type="button" data-room="quarto">
+              <span class="room-tag room-tag-quarto"><svg class="icon"><use href="#i-sparkle"></use></svg> Quarto</span>
+              <p>Já confio nessa pessoa. Falo dos meus sentimentos e pensamentos. Me sinto bem quando estamos juntos.</p>
+            </button>
+            <button class="room-card" type="button" data-room="sotao">
+              <span class="room-tag room-tag-sotao"><svg class="icon"><use href="#i-heart"></use></svg> Sótão</span>
+              <p>Meu lugar secreto: lembranças, medos, tristezas, lutas secretas. Só entra quem se mostrou confiável de verdade.</p>
+            </button>
+          </div>
+        </section>
+
+        <section class="game-step" data-step="house" hidden>
+          <p class="game-eyebrow">Sua casa emocional</p>
+          <h2 tabindex="-1">Os cômodos da confiança</h2>
+          <div class="house-stack" id="game3House">
+            <div class="house-room room-sotao" data-room="sotao">
+              <div class="room-head">
+                <span class="room-tag room-tag-sotao"><svg class="icon"><use href="#i-heart"></use></svg> Sótão</span>
+                <p>Só entra quem se mostrou confiável de verdade.</p>
+              </div>
+              <div class="room-people" role="list" aria-label="Pessoas no sótão"></div>
+            </div>
+            <div class="house-room room-quarto" data-room="quarto">
+              <div class="room-head">
+                <span class="room-tag room-tag-quarto"><svg class="icon"><use href="#i-sparkle"></use></svg> Quarto</span>
+                <p>Já confio. Falo dos meus sentimentos com ela.</p>
+              </div>
+              <div class="room-people" role="list" aria-label="Pessoas no quarto"></div>
+            </div>
+            <div class="house-room room-sala" data-room="sala">
+              <div class="room-head">
+                <span class="room-tag room-tag-sala"><svg class="icon"><use href="#i-talk"></use></svg> Sala</span>
+                <p>Convido, mas ainda sem segredos.</p>
+              </div>
+              <div class="room-people" role="list" aria-label="Pessoas na sala"></div>
+            </div>
+            <div class="house-room room-porta" data-room="porta">
+              <div class="room-head">
+                <span class="room-tag room-tag-porta"><svg class="icon"><use href="#i-home"></use></svg> Porta de fora</span>
+                <p>Encontro às vezes. Ainda estou conhecendo.</p>
+              </div>
+              <div class="room-people" role="list" aria-label="Pessoas na porta de fora"></div>
+            </div>
+          </div>
+          <div class="quiz-think">
+            <p class="group-label">Pense e converse</p>
+            <ul class="quiz-think-list">
+              <li>Por que ela está aqui?</li>
+              <li>O que faz alguém entrar?</li>
+              <li>Com quem você se sente seguro(a)?</li>
+            </ul>
+          </div>
+          <p class="game-hint">O sótão é o espaço mais íntimo da casa — e você escolhe quem tem a chave.</p>
+          <div class="game-actions">
+            <button class="btn btn-primary" type="button" data-game3-add>Colocar outra pessoa</button>
+            <button class="btn btn-secondary" type="button" id="game3Finish">Terminar</button>
+          </div>
+        </section>
+
+        <section class="game-step" data-step="finish" hidden>
+          <div class="game-finish confetti-stage" id="game3ConfettiStage">
+            <span class="finish-badge" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+            <h2 tabindex="-1">Sua casa está montada.</h2>
+            <p class="game-lead">Escolher quem entra em cada parte da sua casa emocional é um jeito de cuidar de você. Sua chave, suas regras.</p>
+            <div class="game-actions">
+              <button class="btn btn-primary" type="button" data-close-game>Voltar aos jogos</button>
+              <button class="btn btn-secondary" type="button" id="game3SeeHouse">Ver minha casa</button>
+            </div>
+          </div>
+        </section>
+
+        <p class="sr-only" id="game3Status" role="status" aria-live="polite"></p>
       </div>
     </div>
   </dialog>

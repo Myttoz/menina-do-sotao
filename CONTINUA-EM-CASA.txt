@@ -21,6 +21,7 @@ CONTINUA EM CASA — passos + prompt para o proximo chat
 5. Deep links que funcionam (todos os jogos implementados):
       http://localhost:8123/#jogo-1   -> Jogo 1 "Quem sou eu?" (autorretrato)
       http://localhost:8123/#jogo-2   -> Jogo 2 "O que eu preciso agora?" (quiz)
+      http://localhost:8123/#jogo-3   -> Jogo 3 "A chave do sotao" (casa da confianca)
       http://localhost:8123/#jogo-6   -> Jogo 6 "Quais são meus dragões?"
       http://localhost:8123/#jogo-7   -> Jogo 7 "Como derrotar meus dragões?"
       http://localhost:8123/#jogo-8   -> Jogo 8 "Caixa de ferramentas"
@@ -65,7 +66,16 @@ REQUISITOS IMPORTANTES (nao negociaveis)
 ESTADO ATUAL DO CODIGO
 ----------------------
 - Repo: /home/infra/Documentos/Pessoal/APPWEB-Menina-do--sotao
-- Branch atual: carta-na-manga. Head: Jogo 2 "O que eu preciso agora?" implementado
+- Branch atual: carta-na-manga. Head: Jogo 3 "A chave do sotao" implementado
+  (Atividade 3 do livro: casa com 4 comodos — Porta de fora / Sala / Quarto /
+  Sotao. Crianca digita nome (ou apelido) da pessoa, escolhe o comodo pelos
+  cartoes com as descricoes do livro, e a casa mostra os chips em cada comodo.
+  Pode Mudar (reabre escolha de comodo) ou Sair (confirmacao em 2 cliques).
+  3 perguntas de reflexao do livro no passo casa. Guardado em lele:v1:house
+  = array [{id, name, room}]. IDs: #game3, #game3House, #game3NameInput,
+  #game3RoomTitle; constantes GAME3_ROOMS; openGame3/closeGame3;
+  deep link #jogo-3.
+  Jogo 2 "O que eu preciso agora?" implementado
   (quiz do livro, Atividade 2: 5 perguntas A-E; resultado = necessidade emocional
   dominante: A Vinculo / B Autonomia / C Limites / D Emocoes / E Lazer;
   3 perguntas de reflexao do livro; confete no fim; guardado em lele:v1:quiz).

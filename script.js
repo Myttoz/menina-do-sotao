@@ -221,7 +221,7 @@ $$('input[name="avatar"]').forEach((input) => {
    Quando um jogo for implementado, basta adicionar o número em playableGames.
    -------------------------------------------------------------------------- */
 
-const playableGames = new Set(['1', '2', '6', '7', '8']);
+const playableGames = new Set(['1', '2', '3', '6', '7', '8']);
 
 $$('.game-card').forEach((card) => {
   card.addEventListener('click', (event) => {
@@ -425,6 +425,7 @@ $$('[data-close-game]').forEach((button) => {
   button.addEventListener('click', () => {
     closeGame1();
     closeGame2();
+    closeGame3();
     closeGame6();
     closeGame7();
     closeGame8();
@@ -1574,6 +1575,251 @@ $('#game2Finish').addEventListener('click', () => {
 });
 
 /* --------------------------------------------------------------------------
+   Jogo 3 · A chave do sótão
+   Casa de 4 cômodos da confiança (Atividade 3 do livro): Porta de fora,
+   Sala, Quarto e Sótão — níveis de intimidade. A criança coloca pessoas
+   da vida dela em cada cômodo. Guardado só no aparelho.
+   -------------------------------------------------------------------------- */
+
+const game3 = $('#game3');
+const game3Body = $('#game3Body');
+const game3Steps = $$('.game-step', game3);
+const game3Progress = $('#game3Progress');
+const game3Status = $('#game3Status');
+const game3SavedBtn = $('#game3SavedBtn');
+const game3SavedCount = $('#game3SavedCount');
+const game3NameEyebrow = $('#game3NameEyebrow');
+const game3NameInput = $('#game3NameInput');
+const game3NameError = $('#game3NameError');
+const game3RoomTitle = $('#game3RoomTitle');
+const game3House = $('#game3House');
+const game3ConfettiStage = $('#game3ConfettiStage');
+
+const GAME3_ROOMS = {
+  sotao: { label: 'Sótão' },
+  quarto: { label: 'Quarto' },
+  sala: { label: 'Sala' },
+  porta: { label: 'Porta de fora' }
+};
+
+let house = store.get('house', null);
+if (!Array.isArray(house)) house = [];
+let houseDraft = null;   // pessoa sendo colocada/movida
+let game3ReturnFocus = null;
+let game3RemoveTimer;
+
+function setGame3Step(step) {
+  game3Steps.forEach((section) => {
+    section.hidden = section.dataset.step !== step;
+  });
+
+  const showProgress = step === 'name' || step === 'room';
+  game3Progress.hidden = !showProgress;
+  if (showProgress) {
+    const active = step === 'room' ? 2 : 1;
+    $$('span', game3Progress).forEach((bar, index) => {
+      bar.classList.toggle('on', index < active);
+    });
+  }
+
+  game3Body.scrollTop = 0;
+  const heading = $('.game-step:not([hidden]) h2', game3);
+  if (heading) heading.focus({ preventScroll: true });
+  if (step === 'name') setTimeout(() => game3NameInput.focus({ preventScroll: true }), 60);
+}
+
+function updateGame3SavedButton() {
+  game3SavedBtn.hidden = house.length === 0;
+  game3SavedCount.textContent = house.length ? `(${house.length})` : '';
+}
+
+function roomCount(roomId) {
+  return house.filter((person) => person.room === roomId).length;
+}
+
+function renderGame3House() {
+  $$('.house-room', game3House).forEach((roomEl) => {
+    const roomId = roomEl.dataset.room;
+    const list = $('.room-people', roomEl);
+    list.innerHTML = '';
+    const people = house.filter((person) => person.room === roomId);
+    roomEl.classList.toggle('room-empty', people.length === 0);
+
+    if (!people.length) {
+      const empty = document.createElement('p');
+      empty.className = 'room-empty-note';
+      empty.textContent = roomId === 'sotao'
+        ? 'O sótão está quietinho. A chave é sua.'
+        : 'Ninguém aqui ainda.';
+      list.appendChild(empty);
+      return;
+    }
+
+    people.forEach((person) => {
+      const chip = document.createElement('span');
+      chip.className = 'person-chip';
+      chip.setAttribute('role', 'listitem');
+      chip.style.animationDelay = `${people.indexOf(person) * 60}ms`;
+
+      const name = document.createElement('b');
+      name.textContent = person.name;
+      chip.appendChild(name);
+
+      const move = document.createElement('button');
+      move.type = 'button';
+      move.className = 'person-move';
+      move.textContent = 'Mudar';
+      move.setAttribute('aria-label', `Mudar ${person.name} de cômodo`);
+      move.addEventListener('click', () => startGame3Move(person.id));
+      chip.appendChild(move);
+
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'person-remove';
+      remove.textContent = 'Sair';
+      remove.setAttribute('aria-label', `Tirar ${person.name} da casa`);
+      remove.addEventListener('click', () => handleGame3Remove(person.id, remove));
+      chip.appendChild(remove);
+
+      list.appendChild(chip);
+    });
+  });
+}
+
+function startGame3Move(id) {
+  const person = house.find((item) => item.id === id);
+  if (!person) return;
+  houseDraft = { id: person.id, name: person.name };
+  game3RoomTitle.textContent = `Onde ${person.name} fica?`;
+  setGame3Step('room');
+  sfx('choose');
+}
+
+function handleGame3Remove(id, button) {
+  if (!button.classList.contains('confirm')) {
+    button.classList.add('confirm');
+    button.textContent = 'Confirmar?';
+    clearTimeout(game3RemoveTimer);
+    game3RemoveTimer = setTimeout(() => {
+      button.classList.remove('confirm');
+      button.textContent = 'Sair';
+    }, 4000);
+    return;
+  }
+  house = house.filter((person) => person.id !== id);
+  store.set('house', house);
+  updateGame3SavedButton();
+  renderGame3House();
+  game3Status.textContent = 'Pessoa saiu da casa.';
+}
+
+function saveGame3Person() {
+  if (!houseDraft) return;
+  const existing = house.find((person) => person.id === houseDraft.id);
+  if (existing) {
+    existing.room = houseDraft.room;
+    game3Status.textContent = `${houseDraft.name} agora está em: ${GAME3_ROOMS[houseDraft.room].label}.`;
+  } else {
+    house.push({ id: houseDraft.id, name: houseDraft.name, room: houseDraft.room });
+    game3Status.textContent = `${houseDraft.name} entrou em: ${GAME3_ROOMS[houseDraft.room].label}.`;
+  }
+  store.set('house', house);
+  updateGame3SavedButton();
+  renderGame3House();
+  houseDraft = null;
+  setGame3Step('house');
+  sfx('step');
+}
+
+function openGame3() {
+  if (!game3 || game3.open) return;
+  game3ReturnFocus = document.activeElement;
+  houseDraft = null;
+  updateGame3SavedButton();
+  game3.showModal();
+  document.body.classList.add('game-open');
+  setGame3Step('intro');
+}
+
+function closeGame3() {
+  if (game3 && game3.open) game3.close();
+}
+
+game3.addEventListener('close', () => {
+  document.body.classList.remove('game-open');
+  if (location.hash === '#jogo-3') {
+    history.replaceState(null, '', `${location.pathname}${location.search}#jogos`);
+  }
+  if (game3ReturnFocus && typeof game3ReturnFocus.focus === 'function') {
+    game3ReturnFocus.focus({ preventScroll: true });
+  }
+});
+
+game3.addEventListener('click', (event) => {
+  if (event.target === game3) closeGame3();
+});
+
+$('[data-game3-start]', game3).addEventListener('click', () => {
+  game3NameInput.value = '';
+  game3NameEyebrow.textContent = 'Passo 1 de 2';
+  game3NameError.hidden = true;
+  setGame3Step('name');
+});
+
+$('[data-game3-add]', game3).addEventListener('click', () => {
+  game3NameInput.value = '';
+  game3NameEyebrow.textContent = 'Passo 1 de 2';
+  game3NameError.hidden = true;
+  setGame3Step('name');
+});
+
+$('#game3NameNext').addEventListener('click', () => {
+  const name = game3NameInput.value.trim().slice(0, 24);
+  if (!name) {
+    game3NameError.hidden = false;
+    game3NameInput.focus();
+    return;
+  }
+  game3NameError.hidden = true;
+  houseDraft = { id: `p${Date.now()}`, name };
+  game3RoomTitle.textContent = `Onde ${name} fica?`;
+  setGame3Step('room');
+  sfx('step');
+});
+
+game3NameInput.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    $('#game3NameNext').click();
+  }
+});
+
+$$('#game3 [data-game3-back]').forEach((button) => {
+  button.addEventListener('click', () => setGame3Step(button.dataset.game3Back));
+});
+
+$$('.room-card', game3).forEach((card) => {
+  card.addEventListener('click', () => {
+    if (!houseDraft) return;
+    houseDraft.room = card.dataset.room;
+    saveGame3Person();
+  });
+});
+
+game3SavedBtn.addEventListener('click', () => {
+  renderGame3House();
+  setGame3Step('house');
+});
+
+$('#game3Finish').addEventListener('click', () => {
+  setGame3Step('finish');
+  sfx('win');
+  spawnConfetti('game3ConfettiStage', ['#E8C05A', '#C99A32', '#AFC8F0', '#7FB5B5', '#C4A3D4']);
+});
+
+$('#game3SeeHouse').addEventListener('click', () => setGame3Step('house'));
+
+/* --------------------------------------------------------------------------
    Jogo 7 · Como derrotar meus dragões?
    Tabuleiro de 60 casas, dado e cartas (Atividade 7 do livro).
    Regra do livro: PAR -> carta Identificando; ÍMPAR -> Derrotando;
@@ -1985,9 +2231,15 @@ function syncGame2FromHash() {
   else if (game2.open) closeGame2();
 }
 
+function syncGame3FromHash() {
+  if (location.hash === '#jogo-3') openGame3();
+  else if (game3.open) closeGame3();
+}
+
 function syncGamesFromHash() {
   syncGame1FromHash();
   syncGame2FromHash();
+  syncGame3FromHash();
   syncGame6FromHash();
   syncGame7FromHash();
   syncGame8FromHash();
@@ -1996,9 +2248,11 @@ function syncGamesFromHash() {
 window.addEventListener('hashchange', syncGamesFromHash);
 updateGame1SavedButton();
 updateGame2SavedButton();
+updateGame3SavedButton();
 updateGame8SavedButton();
 if (location.hash === '#jogo-1') openGame1();
 if (location.hash === '#jogo-2') openGame2();
+if (location.hash === '#jogo-3') openGame3();
 if (location.hash === '#jogo-7') openGame7();
 if (location.hash === '#jogo-8') openGame8();
 

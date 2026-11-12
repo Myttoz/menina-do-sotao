@@ -2930,3 +2930,188 @@ body.calm .wind-lines path { stroke-dashoffset: 0; }
   .quiz-option { min-height: 58px; padding: 9px 12px; font-size: .95rem; }
   .quiz-option-letter { width: 36px; height: 36px; }
 }
+
+/* Jogo 3 · A chave do sótão — casa dos cômodos da confiança */
+.house-hero {
+  display: grid;
+  justify-items: center;
+  gap: 0;
+  margin-bottom: 8px;
+}
+.house-roof {
+  width: 150px;
+  height: 34px;
+  background: linear-gradient(180deg, #C99A32 0%, #E8C05A 100%);
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+  border-radius: 6px;
+}
+.house-stack {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  margin-top: 6px;
+}
+.house-stack-mini { width: 210px; gap: 5px; margin-top: 0; }
+.house-stack-mini .house-room {
+  min-height: 34px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  justify-content: center;
+}
+.house-stack-mini .house-room .icon { width: 18px; height: 18px; }
+.house-room {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(102, 43, 117, .18);
+}
+.room-sotao {
+  background: linear-gradient(180deg, rgba(232, 192, 90, .22), rgba(232, 192, 90, .1));
+  border-color: rgba(201, 154, 50, .45);
+}
+.room-quarto {
+  background: linear-gradient(180deg, rgba(196, 163, 212, .18), rgba(196, 163, 212, .08));
+}
+.room-sala {
+  background: linear-gradient(180deg, rgba(175, 200, 240, .16), rgba(175, 200, 240, .07));
+}
+.room-porta {
+  background: linear-gradient(180deg, rgba(127, 181, 181, .16), rgba(127, 181, 181, .07));
+}
+.room-head {
+  display: grid;
+  gap: 2px;
+}
+.room-head p {
+  margin: 0;
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--plum-soft);
+}
+.room-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  align-self: flex-start;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-family: 'Baloo 2', sans-serif;
+  font-size: .92rem;
+  font-weight: 800;
+  color: var(--plum);
+}
+.room-tag .icon { width: 17px; height: 17px; }
+.room-tag-porta { background: rgba(127, 181, 181, .3); }
+.room-tag-sala { background: rgba(175, 200, 240, .45); }
+.room-tag-quarto { background: rgba(196, 163, 212, .45); }
+.room-tag-sotao { background: var(--gold); border: 1.5px solid var(--gold-deep); }
+.room-people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.room-empty-note {
+  margin: 0;
+  font-size: .82rem;
+  font-style: italic;
+  color: var(--plum-soft);
+  opacity: .75;
+}
+.person-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(102, 43, 117, .22);
+  background: var(--cream-2);
+  font-size: .88rem;
+  color: var(--plum);
+  animation: chipIn .3s ease backwards;
+}
+@keyframes chipIn {
+  from { opacity: 0; transform: translateY(6px) scale(.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.person-chip b { font-weight: 800; }
+.person-move,
+.person-remove {
+  border: none;
+  background: rgba(102, 43, 117, .08);
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-family: inherit;
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--plum-soft);
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.person-move:hover,
+.person-remove:hover { background: rgba(102, 43, 117, .16); color: var(--plum); }
+.person-remove.confirm {
+  background: var(--gold-deep);
+  color: #fff;
+}
+.person-remove:focus-visible,
+.person-move:focus-visible { outline: 2px solid var(--teal-bright); outline-offset: 1px; }
+
+.room-options {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 8px;
+}
+.room-card {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1.5px solid rgba(102, 43, 117, .18);
+  border-radius: 18px;
+  background: var(--cream-2);
+  color: var(--plum);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform .15s, border-color .15s, box-shadow .15s;
+}
+.room-card:hover,
+.room-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--gold-deep);
+  box-shadow: 0 6px 14px rgba(102, 43, 117, .16);
+}
+.room-card:focus-visible { outline: 3px solid var(--teal-bright); outline-offset: 2px; }
+.room-card:active { transform: scale(.985); }
+.room-card p {
+  margin: 0;
+  font-size: .88rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--plum-soft);
+}
+
+.field-label {
+  display: block;
+  font-weight: 700;
+  color: var(--plum);
+  margin-bottom: 6px;
+}
+#game3NameInput {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid rgba(102, 43, 117, .3);
+  border-radius: 14px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--plum);
+}
+#game3NameInput:focus-visible { outline: 3px solid var(--teal-bright); outline-offset: 2px; }
+
+@media (max-width: 680px) {
+  .house-room { padding: 10px 12px; }
+  .room-head p { font-size: .78rem; }
+  .person-chip { font-size: .84rem; }
+}
