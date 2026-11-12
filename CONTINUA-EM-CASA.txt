@@ -125,6 +125,13 @@ ESTADO ATUAL DO CODIGO
   evento afterprint. Itens da
   IMPORTANTE: index.html carrega styles.css e script.js com
   ?v=20261112b (quebra de cache). SEMPRE que mexer no CSS ou no JS,
+  IMPORTANTE: a impressao do jogo 5 NAO depende do CSS @media print
+  do site (no Zen/Firefox a folha saia em branco). O botao "Imprimir
+  recadinhos" ABRE UMA ABA NOVA com uma pagina HTML autonoma (Blob
+  URL) com os cartoes e um script que chama window.print() sozinho.
+  Se o navegador bloquear o popup, aparece um link "Abrir a pagina
+  de impressao" (mesma Blob URL). O #printArea no site continua
+  existindo para quem imprimir com Ctrl+P.
   A impressao tambem funciona pelo Ctrl+P: enquanto o jogo 5 esta
   aberto, o body ganha a classe game5-open e o @media print mostra
   SO a #printArea (a area fica sempre preenchida, atualizada a cada

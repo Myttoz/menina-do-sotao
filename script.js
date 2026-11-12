@@ -2286,6 +2286,7 @@ function renderGame5List() {
   game5List.innerHTML = '';
   updateGame5SavedButton();
   buildGame5PrintArea();
+  refreshGame5PrintLink();
 
   if (!recadinhos.length) {
     game5CollectionLead.textContent = 'Nenhum recadinho por aqui ainda. Que tal escrever o primeiro?';
@@ -2370,6 +2371,7 @@ function openGame5() {
   document.body.classList.add('game-open');
   document.body.classList.add('game5-open');
   buildGame5PrintArea();
+  refreshGame5PrintLink();
   setGame5Step('intro');
 }
 
@@ -2524,14 +2526,118 @@ function buildGame5PrintArea() {
   });
 }
 
+function buildGame5PrintDocument() {
+  const cards = recadinhos.map((gift) => {
+    const type = GAME5_TYPES[gift.tipo] || GAME5_TYPES.carinho;
+    const img = `assets/ai/${type.art}.webp`;
+    return `
+      <article class="card" style="--cor:${type.color}">
+        <img src="${img}" alt="">
+        <div>
+          <p class="para">Para ${escapeHtml(gift.para)}</p>
+          <p class="texto">${escapeHtml(gift.texto)}</p>
+          <p class="de">De ${escapeHtml(senderName())}</p>
+        </div>
+      </article>`;
+  }).join('');
+
+  return `<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recadinhos do Coração</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px;
+    background: #fff;
+    color: #2b1440;
+    font-family: 'Baloo 2', 'Trebuchet MS', system-ui, sans-serif;
+  }
+  h1 { margin: 0 0 4px; font-size: 1.6rem; text-align: center; }
+  .dica { margin: 0 0 20px; font-size: .9rem; text-align: center; color: #6b4470; }
+  .card {
+    display: flex; align-items: center; gap: 16px;
+    margin: 0 0 18px; padding: 14px 16px;
+    border: 2px dashed var(--cor, #C082A9); border-radius: 18px;
+    break-inside: avoid; page-break-inside: avoid;
+  }
+  .card img { width: 92px; height: 92px; object-fit: cover; border-radius: 12px; }
+  .para { margin: 0 0 4px; font-size: .9rem; font-weight: 700; color: #6b4470; }
+  .texto { margin: 0 0 6px; font-size: 1.25rem; font-weight: 700; line-height: 1.35; }
+  .de { margin: 0; font-size: .85rem; font-weight: 700; color: #6b4470; }
+  .sem { text-align: center; font-weight: 700; color: #6b4470; }
+  @media print {
+    body { padding: 0; }
+    .aviso-impressao { display: none !important; }
+  }
+  @media screen {
+    .aviso-impressao {
+      max-width: 620px; margin: 0 auto 18px; padding: 12px 14px;
+      border-radius: 12px; background: #F6E8DD; color: #4A1E55;
+      font-size: .9rem; text-align: center;
+    }
+    .acoes { max-width: 620px; margin: 0 auto; text-align: center; }
+    .acoes button {
+      font: inherit; font-weight: 700; cursor: pointer;
+      padding: 10px 18px; border-radius: 999px; border: none;
+      background: #662B75; color: #fff;
+    }
+  }
+</style>
+</head>
+<body>
+  <p class="aviso-impressao">Clique em <strong>Imprimir</strong> abaixo (ou use Ctrl+P) para imprimir ou salvar em PDF. Cada recadinho tem borda tracejada: é só recortar.</p>
+  <h1>Recadinhos do Coração</h1>
+  <p class="dica">Recorte e entregue cada recadinho para a pessoa.</p>
+  ${cards || '<p class="sem">Nenhum recadinho para imprimir ainda.</p>'}
+  <div class="acoes"><button type="button" onclick="window.print()">Imprimir</button></div>
+  <script>
+    setTimeout(function () { try { window.print(); } catch (e) {} }, 400);
+  </script>
+</body>
+</html>`;
+}
+
+function escapeHtml(text) {
+  return String(text)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+let game5PrintUrl = '';
+
+function buildGame5PrintUrl() {
+  const doc = buildGame5PrintDocument();
+  const blob = new Blob([doc], { type: 'text/html;charset=utf-8' });
+  if (game5PrintUrl) URL.revokeObjectURL(game5PrintUrl);
+  game5PrintUrl = URL.createObjectURL(blob);
+  return game5PrintUrl;
+}
+
+function refreshGame5PrintLink() {
+  const link = $('#game5PrintLink');
+  link.href = buildGame5PrintUrl();
+  link.hidden = false;
+}
+
+function openGame5PrintPage() {
+  const url = buildGame5PrintUrl();
+  const win = window.open(url, '_blank');
+  if (!win) {
+    toast('O navegador bloqueou a janela. Toque em “Abrir a página de impressão”.');
+    refreshGame5PrintLink();
+  }
+}
+
 $('#game5Print').addEventListener('click', () => {
   renderGame5List();
   buildGame5PrintArea();
-  document.body.classList.add('printing-gifts');
-  window.addEventListener('afterprint', () => {
-    document.body.classList.remove('printing-gifts');
-  }, { once: true });
-  setTimeout(() => window.print(), 150);
+  openGame5PrintPage();
 });
 
 game5SavedBtn.addEventListener('click', () => {
