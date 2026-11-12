@@ -75,17 +75,22 @@ ESTADO ATUAL DO CODIGO
   = array [{id, name, room}]. IDs: #game3, #game3House, #game3NameInput,
   #game3RoomTitle; constantes GAME3_ROOMS; openGame3/closeGame3;
   deep link #jogo-3.
-  Imagens dos comodos: assets/room-porta.svg, room-sala.svg,
-  room-quarto.svg, room-sotao.svg — SVG desenhado a mao (NAO e arte de
-  IA) recriando o tema/cores do livro: telhado rosa, janelas azuis com
-  moldura marrom, mechas douradas, brilhos, ursinho, arco-iris e notas
-  musicais (inspirado no sotao da pagina 13 do livro). 2a versao com
-  textura tipo livro: filtro de deslocamento por ruido (borda tremida
-  de desenho a mao), hachura diagonal nos telhados/colcha/bau/cabelo,
-  sangra de aquarela (halo borrado atras das formas), striations nas
-  paredes e grao de papel (feTurbulence + mix-blend multiply). Usadas em 3
-  lugares: mini-casa da intro (grade 2x2), cartoes de comodo (imagem
-  inteira) e thumbs pequenos na casa montada.
+  Imagens dos comodos: assets/ai/room-*.webp — geradas com IA
+  (Pollinations, modelo black-forest-labs/flux.1-schnell, creditos
+  gratuitos), estilo aquarela/gouache com paper grain e crosshatching,
+  cores do livro (telhado rosa, janelas azuis, madeira ameixa, mechas
+  douradas). Usadas em 3 lugares: mini-casa da intro (grade 2x2),
+  cartoes de comodo (imagem inteira) e thumbs pequenos na casa montada.
+  Versao sem IA (SVG desenhado a mao) continua no repo em
+  assets/room-*.svg caso o dono prefira trocar de volta.
+  Vinhetas do quiz (jogo 2): assets/ai/quiz-{vinculo,autonomia,limites,
+  emocoes,lazer}.webp, exibidas no passo de resultado.
+  Artes das cartas (jogo 7): assets/ai/carta-{identificando,derrotando,
+  desafio}.webp, exibidas no painel da carta (classe .card-illustration).
+  Para regerar: python3 tools/gerar-imagens.py (chave em
+  ~/.config/opencode/pollinations.key ou $POLLINATIONS_API_KEY).
+  Modelos com imagem: google/gemini-nano-banana-2.1 (aceita referencia,
+  porem exige Paid Pollen); flux.1-schnell usa so texto (gratis).
   Jogo 2 "O que eu preciso agora?" implementado
   (quiz do livro, Atividade 2: 5 perguntas A-E; resultado = necessidade emocional
   dominante: A Vinculo / B Autonomia / C Limites / D Emocoes / E Lazer;

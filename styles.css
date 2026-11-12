@@ -3166,3 +3166,31 @@ body.calm .wind-lines path { stroke-dashoffset: 0; }
 }
 
 body.calm .person-chip { animation: none !important; }
+
+/* Imagens geradas com IA ( Pollinations ) — cômodos, vinhetas e cartas */
+.quiz-vignette {
+  width: 96px;
+  height: 96px;
+  flex: none;
+  border-radius: 18px;
+  object-fit: cover;
+  border: 2px solid rgba(102, 43, 117, .16);
+  box-shadow: 0 4px 10px rgba(102, 43, 117, .14);
+}
+.quiz-result-text {
+  display: grid;
+  gap: 2px;
+  justify-items: start;
+}
+.card-illustration {
+  display: block;
+  width: min(190px, 62%);
+  margin: 2px auto 6px;
+  border-radius: 16px;
+  border: 2px solid rgba(102, 43, 117, .14);
+  box-shadow: 0 4px 12px rgba(102, 43, 117, .14);
+}
+
+@media (max-width: 680px) {
+  .quiz-vignette { width: 76px; height: 76px; }
+}

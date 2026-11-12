@@ -1373,6 +1373,7 @@ const game2ResultLetter = $('#game2ResultLetter');
 const game2ResultName = $('#game2ResultName');
 const game2ResultText = $('#game2ResultText');
 const game2ResultCounts = $('#game2ResultCounts');
+const game2Vignette = $('#game2Vignette');
 const game2ConfettiStage = $('#game2ConfettiStage');
 
 const GAME2_QUESTIONS = [
@@ -1414,11 +1415,11 @@ const GAME2_QUESTIONS = [
 ];
 
 const GAME2_RESULTS = {
-  a: { name: 'Vínculo', text: 'Você precisa de carinho, apoio e pessoas que te façam sentir seguro.' },
-  b: { name: 'Autonomia', text: 'Você gosta de ter espaço para decidir e fazer as coisas do seu jeito.' },
-  c: { name: 'Limites', text: 'Você fica melhor quando tudo está claro e com regras.' },
-  d: { name: 'Emoções', text: 'Você sente intensamente e precisa colocar para fora — falando, escrevendo ou criando.' },
-  e: { name: 'Lazer', text: 'Você precisa de descanso, diversão e leveza para se equilibrar.' }
+  a: { name: 'Vínculo', art: 'quiz-vinculo', text: 'Você precisa de carinho, apoio e pessoas que te façam sentir seguro.' },
+  b: { name: 'Autonomia', art: 'quiz-autonomia', text: 'Você gosta de ter espaço para decidir e fazer as coisas do seu jeito.' },
+  c: { name: 'Limites', art: 'quiz-limites', text: 'Você fica melhor quando tudo está claro e com regras.' },
+  d: { name: 'Emoções', art: 'quiz-emocoes', text: 'Você sente intensamente e precisa colocar para fora — falando, escrevendo ou criando.' },
+  e: { name: 'Lazer', art: 'quiz-lazer', text: 'Você precisa de descanso, diversão e leveza para se equilibrar.' }
 };
 
 let quiz = store.get('quiz', null);
@@ -1479,6 +1480,8 @@ function renderGame2Question() {
 
 function renderGame2Result(data) {
   const result = GAME2_RESULTS[data.result];
+  game2Vignette.src = `assets/ai/${result.art}.webp`;
+  game2Vignette.alt = `Ilustração da necessidade ${result.name}`;
   game2ResultLetter.textContent = data.result.toUpperCase();
   game2ResultName.textContent = result.name;
   game2ResultText.textContent = result.text;
@@ -1848,6 +1851,8 @@ const game7CardKicker = $('#game7CardKicker');
 const game7CardTitle = $('#game7CardTitle');
 const game7CardBody = $('#game7CardBody');
 const game7CardIconUse = $('#game7CardIconUse');
+const game7CardArt = $('#game7CardArt');
+const game7CardIcon = $('#game7CardIcon');
 const game7CardField = $('#game7CardField');
 const game7CardNote = $('#game7CardNote');
 const game7CardDone = $('#game7CardDone');
@@ -2120,6 +2125,9 @@ function showGame7Card(kind) {
   game7CardPanel.className = `card-panel card-panel--${kind}`;
   game7CardKicker.textContent = meta.label;
   game7CardIconUse.setAttribute('href', `#${card.icon}`);
+  game7CardArt.src = `assets/ai/carta-${kind}.webp`;
+  game7CardArt.hidden = false;
+  game7CardIcon.hidden = true;
   game7CardTitle.textContent = card.title;
   game7CardBody.textContent = card.body;
   game7CardNote.value = '';

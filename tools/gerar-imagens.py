@@ -37,8 +37,9 @@ STYLE = (
     "soft digital watercolor washes, visible paper grain, delicate crosshatching on "
     "shaded areas, gentle watercolor bleeding at the edges. Palette of the book: "
     "dusty rose pink, plum purple, golden yellow hair, cream background, muted teal, "
-    "brown wooden window frames, dusty blue window glass. Warm, cozy, magical, "
-    "child-friendly. Flat wide composition. No text, no words, no letters, no watermark."
+    "dusty blue window glass, plum purple and dusty rose woodwork (NOT brown), "
+    "hand-tinted gouache with colored pencil outlines and soft crosshatching. "
+    "Warm, cozy, magical, child-friendly. Flat wide composition. No text, no words, no letters, no watermark."
 )
 
 JOBS = [
@@ -46,6 +47,7 @@ JOBS = [
     dict(
         name="room-porta",
         size="1024x576",
+        seed=42,
         refs=[REFS / "livro-casa-cabelo.png"],
         prompt=(
             "The outside of a small cosy house seen from the front: steep rose pink roof, "
@@ -58,6 +60,7 @@ JOBS = [
     dict(
         name="room-sala",
         size="1024x576",
+        seed=42,
         refs=[REFS / "livro-casa-cabelo.png"],
         prompt=(
             "A cosy living room inside the house: soft teal green sofa with round cushions, "
@@ -70,6 +73,7 @@ JOBS = [
     dict(
         name="room-quarto",
         size="1024x576",
+        seed=42,
         refs=[REFS / "livro-casa-cabelo.png"],
         prompt=(
             "A cosy bedroom inside the house: a bed with a plum purple blanket decorated with "
@@ -82,6 +86,7 @@ JOBS = [
     dict(
         name="room-sotao",
         size="1024x576",
+        seed=42,
         refs=[REFS / "livro-sotao.png", REFS / "livro-casa-cabelo.png"],
         prompt=(
             "The interior of an attic under a steep roof: a round wooden window with blue "
@@ -155,9 +160,11 @@ JOBS = [
         size="1024x1024",
         refs=[],
         prompt=(
-            "A warm illustration of big feelings: a big pink heart with colourful teardrops "
-            "of many colours spilling out of it and turning into tiny flowers and sparkles. "
-            "Tender and expressive, no people."
+            "A warm illustration of big feelings: one big pink heart standing alone on a "
+            "cream background, colourful teardrops of many colours spilling out of it and "
+            "turning into tiny flowers and sparkles, small green leaves at the base. "
+            "Tender and expressive. No girl, no child, no face, no person, only the heart "
+            "and the flowers."
         ),
     ),
     dict(
@@ -165,8 +172,10 @@ JOBS = [
         size="1024x1024",
         refs=[],
         prompt=(
-            "A warm illustration of play and rest: a bright beach ball, a kite in the sky and "
-            "a cup of cocoa on a rug, with small sparkles around. Light and joyful, no people."
+            "A warm illustration of play and rest: a bright striped beach ball, a diamond kite "
+            "flying on a string, a pink cup of cocoa with steam on a round rug, a few small "
+            "sparkles around. Light and joyful. No girl, no child, no face, no person, only "
+            "objects."
         ),
     ),
     # --- Jogo 7: cartas do tabuleiro ----------------------------------------
@@ -175,9 +184,10 @@ JOBS = [
         size="1024x1024",
         refs=[ROOT / "assets" / "knights-army.webp"],
         prompt=(
-            "A book card illustration: a magnifying glass held over a small green dragon "
-            "footprint, the dragon looking curious in the background. Icon-like, centred, "
-            "no text."
+            "A book card illustration: a round magnifying glass lying over an open blank book, "
+            "and inside the lens a single small three-toed dragon footprint print drawn as a "
+            "simple shape. Warm light, wood desk. Simple icon-like object scene, centred, no "
+            "animals, no characters, no hands, no people, no text."
         ),
     ),
     dict(
@@ -185,9 +195,9 @@ JOBS = [
         size="1024x1024",
         refs=[ROOT / "assets" / "knights-army.webp", ROOT / "assets" / "dragon-green.webp"],
         prompt=(
-            "A book card illustration: a tiny brave knight with a silver sword facing a "
-            "friendly green dragon, both smiling, the dragon being gently hugged away. "
-            "Icon-like, centred, no text."
+            "A book card illustration: a shining silver shield with a gentle green dragon "
+            "silhouette on it and a small heart, golden sparkles around. Simple icon-like "
+            "object scene, centred, no characters, no people, no text."
         ),
     ),
     dict(
@@ -195,9 +205,9 @@ JOBS = [
         size="1024x1024",
         refs=[ROOT / "assets" / "knights-army.webp"],
         prompt=(
-            "A book card illustration: a small castle with a question mark shaped cloud above "
-            "it and a winding path leading to the door, sparkles around. Icon-like, centred, "
-            "no text."
+            "A book card illustration: a small fairytale castle with a winding path leading "
+            "to the door and a cloud shaped like a question mark above it, sparkles around. "
+            "Simple icon-like object scene, centred, no characters, no people, no text."
         ),
     ),
     # --- Jogo 8: poses do dragão respirando ---------------------------------
@@ -286,7 +296,6 @@ def generate(job: dict, model: str, key: str, dry: bool = False) -> bool:
         payload = {
             "model": model,
             "input": [{"role": "user", "content": content}],
-            "size": job["size"],
         }
         try:
             data = request_json(f"{API}/v1/responses", payload, key)
@@ -309,6 +318,8 @@ def generate(job: dict, model: str, key: str, dry: bool = False) -> bool:
 
     # 2) /v1/images/generations (sem referencia)
     payload = {"model": model, "prompt": prompt, "size": job["size"], "n": 1}
+    if job.get("seed") is not None:
+        payload["seed"] = job["seed"]
     try:
         data = request_json(f"{API}/v1/images/generations", payload, key)
         if save_from_response(data, out):
@@ -325,7 +336,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--listar", action="store_true", help="lista os jobs e sai")
     ap.add_argument("--apenas", help="gera apenas este job (nome)")
-    ap.add_argument("--model", default="google/gemini-nano-banana-2.1")
+    ap.add_argument("--model", default="black-forest-labs/flux.1-schnell")
     ap.add_argument("--dry", action="store_true")
     args = ap.parse_args()
 
