@@ -22,6 +22,7 @@ CONTINUA EM CASA — passos + prompt para o proximo chat
       http://localhost:8123/#jogo-1   -> Jogo 1 "Quem sou eu?" (autorretrato)
       http://localhost:8123/#jogo-2   -> Jogo 2 "O que eu preciso agora?" (quiz)
       http://localhost:8123/#jogo-3   -> Jogo 3 "A chave do sotao" (casa da confianca)
+      http://localhost:8123/#jogo-4   -> Jogo 4 "O que tem em meu sotao?" (caixinha)
       http://localhost:8123/#jogo-6   -> Jogo 6 "Quais são meus dragões?"
       http://localhost:8123/#jogo-7   -> Jogo 7 "Como derrotar meus dragões?"
       http://localhost:8123/#jogo-8   -> Jogo 8 "Caixa de ferramentas"
@@ -91,6 +92,19 @@ ESTADO ATUAL DO CODIGO
   ~/.config/opencode/pollinations.key ou $POLLINATIONS_API_KEY).
   Modelos com imagem: google/gemini-nano-banana-2.1 (aceita referencia,
   porem exige Paid Pollen); flux.1-schnell usa so texto (gratis).
+  Jogo 4 "O que tem em meu sotao?" implementado (Atividade 4 do livro):
+  intro com a ILUSTRACAO ORIGINAL do livro (assets/sotao-livro.webp, o
+  sotao da pagina 13) + a frase do livro; passo 1 escolhe itens (10
+  ilustracoes em assets/ai/item-*.webp, geradas com IA), passo 2 escolhe
+  ate 3 cores (swatches da paleta do site), e o passo final monta a
+  "caixinha do sotao": as imagens escolhidas dentro de uma caixa com
+  fundo nas cores escolhidas + a frase "Meu sotão e feito de ..." +
+  as 3 perguntas de reflexao do livro. Guardado em lele:v1:sotao =
+  {items:[], colors:[], updatedAt}. IDs: #game4, #game4Items,
+  #game4Colors, #game4Box, #game4Sentence; constantes GAME4_ITENS
+  (com `word` para a frase) e GAME4_CORES; deep link #jogo-4.
+  DICA DE DIAG: um <dialog> modal aberto num iframe bloqueia os outros
+  frames da pagina de teste — rode uma largura por execucao.
   Jogo 2 "O que eu preciso agora?" implementado
   (quiz do livro, Atividade 2: 5 perguntas A-E; resultado = necessidade emocional
   dominante: A Vinculo / B Autonomia / C Limites / D Emocoes / E Lazer;

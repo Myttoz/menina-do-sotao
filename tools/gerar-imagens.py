@@ -210,6 +210,123 @@ JOBS = [
             "Simple icon-like object scene, centred, no characters, no people, no text."
         ),
     ),
+    # --- Jogo 4: itens da caixinha do sótão -------------------------------
+    dict(
+        name="item-musica",
+        size="1024x1024",
+        refs=[],
+        prompt=(
+            "A warm children's book illustration: a few colourful music notes and a small "
+            "tin drum floating in the air with tiny sparkles, on a cream background. "
+            "Watercolour gouache with visible paper grain and crosshatching, palette of dusty "
+            "rose, plum purple, golden yellow and muted teal. Simple centred object, no people."
+        ),
+    ),
+    dict(
+        name="item-livros",
+        size="1024x1024",
+        refs=[],
+        prompt=(
+            "A warm children's book illustration: a small stack of three closed books with "
+            "plum, teal and golden covers, slightly open, with a bookmark ribbon and tiny "
+            "sparkles, on a cream background. Watercolour gouache with visible paper grain and "
+            "crosshatching, palette of dusty rose, plum purple, golden yellow and muted teal. "
+            "Simple centred object, no people, no readable text on the covers."
+        ),
+    ),
+    dict(
+        name="item-risadas",
+        size="1024x1024",
+        refs=[],
+        prompt=(
+            "A warm children's book illustration: a happy clown-free swirl of laughter, shown "
+            "as round pink and golden bubbles and playful sparkles bouncing in the air, with "
+            "two tiny balloons, on a cream background. Watercolour gouache with visible paper "
+            "grain and crosshatching, palette of dusty rose, plum purple, golden yellow and "
+            "muted teal. Simple centred object, no people, no faces."
+        ),
+    ),
+    dict(
+        name="item-cores",
+        size="1024x1024",
+        refs=[],
+        prompt=(
+            "A warm children's book illustration: colourful paint splashes of pink, plum, "
+            "golden yellow, teal and blue, with a small round paintbrush resting beside them, "
+            "on a cream background. Watercolour gouache with visible paper grain and "
+            "crosshatching, palette of dusty rose, plum purple, golden yellow and muted teal. "
+            "Simple centred object, no people, no text."
+        ),
+    ),
+    dict(
+        name="item-lembrancas",
+        size="1024x1024",
+        refs=[],
+        prompt=(
+            "A warm children's book illustration: a small wooden picture frame with a golden "
+            "ribbon bow, showing inside it a tiny heart and a small star, on a cream "
+            "background. Watercolour gouache with visible paper grain and crosshatching, "
+            "palette of dusty rose, plum purple, golden yellow and muted teal. Simple centred "
+            "object, no people, no readable text."
+        ),
+    ),
+    dict(
+        name="item-brinquedos",
+        size="1024x1024",
+        refs=[],
+        prompt=(
+            "A warm children's book illustration: a small wooden toy chest open with a soft toy "
+            "bear peeking out and a bright ball beside it, on a cream background. Watercolour "
+            "gouache with visible paper grain and crosshatching, palette of dusty rose, plum "
+            "purple, golden yellow and muted teal. Simple centred object, no people, no text."
+        ),
+    ),
+    dict(
+        name="item-desenhos",
+        size="1024x1024",
+        refs=[],
+        prompt=(
+            "A warm children's book illustration: a fan of coloured pencils in pink, plum, "
+            "golden yellow, teal and blue, with a folded sheet of paper showing a simple "
+            "heart doodle, on a cream background. Watercolour gouache with visible paper grain "
+            "and crosshatching. Simple centred object, no people, no readable text."
+        ),
+    ),
+    dict(
+        name="item-natureza",
+        size="1024x1024",
+        refs=[],
+        prompt=(
+            "A warm children's book illustration: a single flower with plum pink petals and "
+            "golden heart centre, a green leaf and a small pine cone, on a cream background. "
+            "Watercolour gouache with visible paper grain and crosshatching, palette of dusty "
+            "rose, plum purple, golden yellow and muted teal. Simple centred object, no people."
+        ),
+    ),
+    dict(
+        name="item-silencio",
+        size="1024x1024",
+        refs=[],
+        prompt=(
+            "A warm children's book illustration: a small lit candle with a soft golden glow "
+            "and a thin curl of smoke, with tiny stars around, on a deep plum night background. "
+            "Watercolour gouache with visible paper grain and crosshatching, palette of dusty "
+            "rose, plum purple, golden yellow and muted teal. Simple centred object, no people."
+        ),
+    ),
+    dict(
+        name="item-companhia",
+        size="1024x1024",
+        refs=[],
+        prompt=(
+            "A warm children's book illustration: two mittens or two simple sleeves-free "
+            "soft shapes side by side holding a small pink heart between them, with tiny "
+            "sparkles, on a cream background. Watercolour gouache with visible paper grain and "
+            "crosshatching, palette of dusty rose, plum purple, golden yellow and muted teal. "
+            "Simple centred object, no people, no faces."
+        ),
+    ),
+
     # --- Jogo 8: poses do dragão respirando ---------------------------------
     dict(
         name="dragao-boca-fechada",

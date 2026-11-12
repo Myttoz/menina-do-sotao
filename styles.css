@@ -3194,3 +3194,190 @@ body.calm .person-chip { animation: none !important; }
 @media (max-width: 680px) {
   .quiz-vignette { width: 76px; height: 76px; }
 }
+
+/* Jogo 4 · O que tem em meu sótão? */
+.quote-book {
+  font-family: 'Baloo 2', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--plum);
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(232, 192, 90, .16);
+  border-left: 4px solid var(--gold-deep);
+}
+.attic-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 10px;
+  margin: 14px 0 10px;
+}
+.attic-item {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  padding: 10px 8px 12px;
+  border: 1.5px solid rgba(102, 43, 117, .16);
+  border-radius: 18px;
+  background: var(--cream-2);
+  color: var(--plum);
+  font-family: inherit;
+  font-size: .82rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+  transition: transform .15s, border-color .15s, box-shadow .15s, background .15s;
+}
+.attic-item img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1.5px solid rgba(102, 43, 117, .1);
+}
+.attic-item:hover,
+.attic-item:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--gold-deep);
+  box-shadow: 0 6px 14px rgba(102, 43, 117, .16);
+}
+.attic-item:focus-visible { outline: 3px solid var(--teal-bright); outline-offset: 2px; }
+.attic-item[aria-pressed="true"] {
+  background: rgba(232, 192, 90, .2);
+  border-color: var(--gold-deep);
+  box-shadow: 0 0 0 2px var(--gold) inset;
+}
+.attic-item { position: relative; }
+.attic-item[aria-pressed="true"]::after {
+  content: '✓';
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--gold-deep);
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 800;
+  box-shadow: 0 2px 6px rgba(102, 43, 117, .3);
+}
+
+.attic-colors {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 10px;
+  margin: 14px 0 10px;
+}
+.attic-color {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  padding: 10px 8px 12px;
+  border: 1.5px solid rgba(102, 43, 117, .16);
+  border-radius: 16px;
+  background: var(--cream-2);
+  font-family: inherit;
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--plum-soft);
+  cursor: pointer;
+  transition: transform .15s, border-color .15s, box-shadow .15s;
+}
+.attic-color-dot {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--swatch);
+  border: 2px solid rgba(102, 43, 117, .18);
+  box-shadow: inset 0 -4px 8px rgba(0, 0, 0, .12);
+}
+.attic-color:hover,
+.attic-color:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--gold-deep);
+}
+.attic-color:focus-visible { outline: 3px solid var(--teal-bright); outline-offset: 2px; }
+.attic-color[aria-pressed="true"] {
+  background: rgba(232, 192, 90, .2);
+  border-color: var(--gold-deep);
+  color: var(--plum);
+}
+
+.attic-box {
+  position: relative;
+  margin: 16px 0 12px;
+  padding: 34px 16px 18px;
+  border-radius: 20px;
+  background: var(--cream-2);
+  border: 2px solid rgba(102, 43, 117, .18);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.attic-box-lid {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 26px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .5), rgba(102, 43, 117, .08));
+  border-bottom: 2px solid rgba(102, 43, 117, .16);
+}
+.attic-box-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+.attic-box-item {
+  margin: 0;
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  width: 104px;
+  animation: atticPop .4s ease backwards;
+}
+@keyframes atticPop {
+  from { opacity: 0; transform: translateY(10px) scale(.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.attic-box-item img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, .7);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, .16);
+}
+.attic-box-item figcaption {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(74, 30, 85, .62);
+  font-size: .7rem;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  max-width: 100%;
+}
+.attic-sentence {
+  margin: 4px 0 6px;
+  font-family: 'Baloo 2', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--plum);
+  text-align: center;
+}
+
+@media (max-width: 680px) {
+  .attic-items { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+  .attic-item { font-size: .76rem; padding: 8px 6px 10px; }
+  .attic-colors { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+  .attic-color-dot { width: 38px; height: 38px; }
+  .attic-box-item { width: 88px; }
+}
+
+body.calm .attic-box-item { animation: none !important; }

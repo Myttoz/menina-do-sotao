@@ -221,7 +221,7 @@ $$('input[name="avatar"]').forEach((input) => {
    Quando um jogo for implementado, basta adicionar o número em playableGames.
    -------------------------------------------------------------------------- */
 
-const playableGames = new Set(['1', '2', '3', '6', '7', '8']);
+const playableGames = new Set(['1', '2', '3', '4', '6', '7', '8']);
 
 $$('.game-card').forEach((card) => {
   card.addEventListener('click', (event) => {
@@ -426,6 +426,7 @@ $$('[data-close-game]').forEach((button) => {
     closeGame1();
     closeGame2();
     closeGame3();
+    closeGame4();
     closeGame6();
     closeGame7();
     closeGame8();
@@ -1823,6 +1824,294 @@ $('#game3Finish').addEventListener('click', () => {
 $('#game3SeeHouse').addEventListener('click', () => setGame3Step('house'));
 
 /* --------------------------------------------------------------------------
+   Jogo 4 · O que tem em meu sótão?
+   Atividade 4 do livro: a criança monta a "caixinha do sótão" com itens que
+   trazem conforto, segurança e alegria, e escolhe as cores do seu sótão.
+   Guardado só no aparelho.
+   -------------------------------------------------------------------------- */
+
+const game4 = $('#game4');
+const game4Body = $('#game4Body');
+const game4Steps = $$('.game-step', game4);
+const game4Progress = $('#game4Progress');
+const game4Status = $('#game4Status');
+const game4SavedBtn = $('#game4SavedBtn');
+const game4Items = $('#game4Items');
+const game4ItemsCount = $('#game4ItemsCount');
+const game4Colors = $('#game4Colors');
+const game4ColorsCount = $('#game4ColorsCount');
+const game4BoxInner = $('#game4BoxInner');
+const game4Box = $('#game4Box');
+const game4Sentence = $('#game4Sentence');
+const game4ColorsSentence = $('#game4ColorsSentence');
+const game4ConfettiStage = $('#game4ConfettiStage');
+
+const GAME4_ITENS = [
+  { id: 'musica', label: 'Música', word: 'música', art: 'item-musica' },
+  { id: 'livros', label: 'Livros', word: 'livros', art: 'item-livros' },
+  { id: 'risadas', label: 'Risas e brincadeiras', word: 'risadas', art: 'item-risadas' },
+  { id: 'cores', label: 'Cores', word: 'cores', art: 'item-cores' },
+  { id: 'lembrancas', label: 'Lembranças', word: 'lembranças', art: 'item-lembrancas' },
+  { id: 'brinquedos', label: 'Brinquedos', word: 'brinquedos', art: 'item-brinquedos' },
+  { id: 'desenhos', label: 'Desenhos', word: 'desenhos', art: 'item-desenhos' },
+  { id: 'natureza', label: 'Flores e natureza', word: 'natureza', art: 'item-natureza' },
+  { id: 'silencio', label: 'Momentos de calma', word: 'calma', art: 'item-silencio' },
+  { id: 'companhia', label: 'Pessoas queridas', word: 'pessoas queridas', art: 'item-companhia' }
+];
+
+const GAME4_CORES = [
+  { id: 'ameixa', label: 'Ameixa', hex: '#662B75' },
+  { id: 'rosa', label: 'Rosa', hex: '#C082A9' },
+  { id: 'dourado', label: 'Dourado', hex: '#E8C05A' },
+  { id: 'verde-agua', label: 'Verde-água', hex: '#7FB5B5' },
+  { id: 'azul', label: 'Azul', hex: '#5C7C99' },
+  { id: 'lilas', label: 'Lilás', hex: '#AFC8F0' },
+  { id: 'rosa-claro', label: 'Rosa claro', hex: '#F3B6C8' },
+  { id: 'verde', label: 'Verde', hex: '#98935B' }
+];
+
+let sotao = store.get('sotao', null);
+if (!sotao || typeof sotao !== 'object') sotao = null;
+let game4SelectedItems = sotao && Array.isArray(sotao.items) ? [...sotao.items] : [];
+let game4SelectedColors = sotao && Array.isArray(sotao.colors) ? [...sotao.colors] : [];
+let game4ReturnFocus = null;
+
+function setGame4Step(step) {
+  game4Steps.forEach((section) => {
+    section.hidden = section.dataset.step !== step;
+  });
+
+  const showProgress = step === 'itens' || step === 'cores';
+  game4Progress.hidden = !showProgress;
+  if (showProgress) {
+    const active = step === 'cores' ? 2 : 1;
+    $$('span', game4Progress).forEach((bar, index) => {
+      bar.classList.toggle('on', index < active);
+    });
+  }
+
+  game4Body.scrollTop = 0;
+  const heading = $('.game-step:not([hidden]) h2', game4);
+  if (heading) heading.focus({ preventScroll: true });
+}
+
+function updateGame4SavedButton() {
+  game4SavedBtn.hidden = !sotao;
+}
+
+function renderGame4Items() {
+  game4Items.innerHTML = '';
+  GAME4_ITENS.forEach((item) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'attic-item';
+    button.dataset.item = item.id;
+    button.setAttribute('aria-pressed', game4SelectedItems.includes(item.id) ? 'true' : 'false');
+
+    const art = document.createElement('img');
+    art.src = `assets/ai/${item.art}.webp`;
+    art.alt = '';
+    art.loading = 'lazy';
+
+    const label = document.createElement('span');
+    label.textContent = item.label;
+
+    button.append(art, label);
+    button.addEventListener('click', () => {
+      const index = game4SelectedItems.indexOf(item.id);
+      if (index >= 0) {
+        game4SelectedItems.splice(index, 1);
+        sfx('flip');
+      } else {
+        game4SelectedItems.push(item.id);
+        sfx('choose');
+      }
+      renderGame4Items();
+    });
+    game4Items.appendChild(button);
+  });
+  const count = game4SelectedItems.length;
+  game4ItemsCount.textContent = count === 0
+    ? 'Escolha pelo menos 3 itens.'
+    : count < 3
+      ? `Faltam ${3 - count} ${3 - count === 1 ? 'item' : 'itens'} — mas você pode escolher quantos quiser.`
+      : `${count} ${count === 1 ? 'item escolhido' : 'itens escolhidos'}. Pode continuar.`;
+}
+
+function renderGame4Colors() {
+  game4Colors.innerHTML = '';
+  GAME4_CORES.forEach((color) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'attic-color';
+    button.dataset.color = color.id;
+    button.setAttribute('aria-pressed', game4SelectedColors.includes(color.id) ? 'true' : 'false');
+    button.style.setProperty('--swatch', color.hex);
+    button.setAttribute('aria-label', color.label);
+
+    const dot = document.createElement('span');
+    dot.className = 'attic-color-dot';
+    const label = document.createElement('span');
+    label.className = 'attic-color-label';
+    label.textContent = color.label;
+    button.append(dot, label);
+
+    button.addEventListener('click', () => {
+      const index = game4SelectedColors.indexOf(color.id);
+      if (index >= 0) {
+        game4SelectedColors.splice(index, 1);
+        sfx('flip');
+      } else if (game4SelectedColors.length < 3) {
+        game4SelectedColors.push(color.id);
+        sfx('choose');
+      } else {
+        game4Status.textContent = 'Escolha no máximo 3 cores.';
+        return;
+      }
+      renderGame4Colors();
+    });
+    game4Colors.appendChild(button);
+  });
+  const count = game4SelectedColors.length;
+  game4ColorsCount.textContent = count === 0
+    ? 'Escolha de 1 a 3 cores.'
+    : count === 1
+      ? '1 cor escolhida.'
+      : `${count} cores escolhidas.`;
+}
+
+function renderGame4Box() {
+  game4BoxInner.innerHTML = '';
+  const chosen = GAME4_ITENS.filter((item) => game4SelectedItems.includes(item.id));
+  const colorIds = game4SelectedColors.map((id) => (GAME4_CORES.find((c) => c.id === id) || {}).hex).filter(Boolean);
+  if (colorIds.length) {
+    game4Box.style.background = `linear-gradient(180deg, ${colorIds.join(', ')})`;
+  } else {
+    game4Box.style.background = '';
+  }
+
+  chosen.forEach((item, index) => {
+    const figure = document.createElement('figure');
+    figure.className = 'attic-box-item';
+    figure.style.animationDelay = `${index * 90}ms`;
+    const img = document.createElement('img');
+    img.src = `assets/ai/${item.art}.webp`;
+    img.alt = item.label;
+    img.loading = 'lazy';
+    const caption = document.createElement('figcaption');
+    caption.textContent = item.label;
+    figure.append(img, caption);
+    game4BoxInner.appendChild(figure);
+  });
+
+  const names = chosen.map((item) => item.word);
+  let sentence = 'Meu sótão é feito de…';
+  if (names.length === 0) {
+    sentence = 'Meu sótão ainda está vazio…';
+  } else if (names.length === 1) {
+    sentence = `Meu sótão é feito de ${names[0]}.`;
+  } else if (names.length === 2) {
+    sentence = `Meu sótão é feito de ${names[0]} e ${names[1]}.`;
+  } else {
+    sentence = `Meu sótão é feito de ${names.slice(0, -1).join(', ')} e ${names[names.length - 1]}.`;
+  }
+  game4Sentence.textContent = sentence;
+
+  const colorNames = game4SelectedColors
+    .map((id) => (GAME4_CORES.find((c) => c.id === id) || {}).label)
+    .filter(Boolean);
+  game4ColorsSentence.textContent = colorNames.length
+    ? `E as cores dele são ${colorNames.join(', ')}. E o seu, como é?`
+    : 'E o seu, como é?';
+}
+
+function saveGame4() {
+  sotao = {
+    items: [...game4SelectedItems],
+    colors: [...game4SelectedColors],
+    updatedAt: new Date().toISOString()
+  };
+  store.set('sotao', sotao);
+  updateGame4SavedButton();
+}
+
+function openGame4() {
+  if (!game4 || game4.open) return;
+  game4ReturnFocus = document.activeElement;
+  updateGame4SavedButton();
+  game4.showModal();
+  document.body.classList.add('game-open');
+  setGame4Step('intro');
+}
+
+function closeGame4() {
+  if (game4 && game4.open) game4.close();
+}
+
+game4.addEventListener('close', () => {
+  document.body.classList.remove('game-open');
+  if (location.hash === '#jogo-4') {
+    history.replaceState(null, '', `${location.pathname}${location.search}#jogos`);
+  }
+  if (game4ReturnFocus && typeof game4ReturnFocus.focus === 'function') {
+    game4ReturnFocus.focus({ preventScroll: true });
+  }
+});
+
+game4.addEventListener('click', (event) => {
+  if (event.target === game4) closeGame4();
+});
+
+$('[data-game4-start]', game4).addEventListener('click', () => {
+  renderGame4Items();
+  setGame4Step('itens');
+});
+
+$('#game4ItemsNext').addEventListener('click', () => {
+  if (game4SelectedItems.length < 1) {
+    game4ItemsCount.textContent = 'Escolha pelo menos um item para continuar.';
+    return;
+  }
+  renderGame4Colors();
+  setGame4Step('cores');
+});
+
+$('#game4ColorsNext').addEventListener('click', () => {
+  if (!game4SelectedColors.length) {
+    game4ColorsCount.textContent = 'Escolha pelo menos uma cor para continuar.';
+    return;
+  }
+  saveGame4();
+  renderGame4Box();
+  setGame4Step('caixa');
+  sfx('win');
+});
+
+$('#game4Refazer').addEventListener('click', () => {
+  renderGame4Items();
+  setGame4Step('itens');
+});
+
+$('#game4Finish').addEventListener('click', () => {
+  setGame4Step('finish');
+  sfx('win');
+  spawnConfetti('game4ConfettiStage', ['#C082A9', '#E8C05A', '#7FB5B5', '#AFC8F0', '#F3B6C8']);
+});
+
+$('#game4SeeBox').addEventListener('click', () => {
+  renderGame4Box();
+  setGame4Step('caixa');
+});
+
+game4SavedBtn.addEventListener('click', () => {
+  if (!sotao) return;
+  game4SelectedItems = [...sotao.items];
+  game4SelectedColors = [...sotao.colors];
+  renderGame4Box();
+  setGame4Step('caixa');
+});
+
+/* --------------------------------------------------------------------------
    Jogo 7 · Como derrotar meus dragões?
    Tabuleiro de 60 casas, dado e cartas (Atividade 7 do livro).
    Regra do livro: PAR -> carta Identificando; ÍMPAR -> Derrotando;
@@ -2241,13 +2530,20 @@ function syncGame2FromHash() {
 
 function syncGame3FromHash() {
   if (location.hash === '#jogo-3') openGame3();
+if (location.hash === '#jogo-4') openGame4();
   else if (game3.open) closeGame3();
+}
+
+function syncGame4FromHash() {
+  if (location.hash === '#jogo-4') openGame4();
+  else if (game4.open) closeGame4();
 }
 
 function syncGamesFromHash() {
   syncGame1FromHash();
   syncGame2FromHash();
   syncGame3FromHash();
+  syncGame4FromHash();
   syncGame6FromHash();
   syncGame7FromHash();
   syncGame8FromHash();
@@ -2257,10 +2553,12 @@ window.addEventListener('hashchange', syncGamesFromHash);
 updateGame1SavedButton();
 updateGame2SavedButton();
 updateGame3SavedButton();
+updateGame4SavedButton();
 updateGame8SavedButton();
 if (location.hash === '#jogo-1') openGame1();
 if (location.hash === '#jogo-2') openGame2();
 if (location.hash === '#jogo-3') openGame3();
+if (location.hash === '#jogo-4') openGame4();
 if (location.hash === '#jogo-7') openGame7();
 if (location.hash === '#jogo-8') openGame8();
 

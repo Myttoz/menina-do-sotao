@@ -160,7 +160,7 @@
           </div>
         </a>
 
-        <a class="game-card tint-sage" data-game="4" href="#jogos">
+        <a class="game-card tint-sage" data-game="4" href="#jogo-4">
           <div class="card-inner">
             <div class="card-art">
               <span class="card-num">4</span>
@@ -1165,6 +1165,102 @@
           </span>
         </button>
         <p class="die-caption">Toque no dado para jogar</p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="game-dialog" id="game4" aria-labelledby="game4Title">
+    <div class="game-shell">
+      <div class="game-top">
+        <div class="game-top-row">
+          <span class="game-kicker">Jogo 4 · Atividade do livro</span>
+          <button class="game-close" type="button" data-close-game aria-label="Fechar o jogo">
+            <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+          </button>
+        </div>
+        <div class="game-progress" id="game4Progress" aria-hidden="true" hidden>
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div class="game-body" id="game4Body">
+        <section class="game-step" data-step="intro">
+          <figure class="storybook-frame" aria-hidden="true">
+            <img src="assets/sotao-livro.webp" alt="">
+            <figcaption>Do livro “A Menina do Sótão”</figcaption>
+          </figure>
+          <p class="game-eyebrow">E seu sótão, como é?</p>
+          <h2 id="game4Title" tabindex="-1">O que tem em meu sótão?</h2>
+          <p class="game-lead">O sótão é o seu lugar secreto: um espaço onde você guarda o que é importante para você — sentimentos, gostos, lembranças e tudo o que faz de você quem você é.</p>
+          <p class="game-lead quote-book">“Meu sótão é feito de música, livros, risos e muitas cores... e o seu, como é?”</p>
+          <div class="game-actions">
+            <button class="btn btn-primary" type="button" data-game4-start>Montar meu sótão</button>
+            <button class="btn btn-secondary" type="button" id="game4SavedBtn" data-game4-saved hidden>Ver minha caixinha</button>
+            <button class="btn btn-ghost" type="button" data-close-game>Agora não</button>
+          </div>
+          <p class="game-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg> Sua caixinha fica guardada só neste aparelho.</p>
+        </section>
+
+        <section class="game-step" data-step="itens" hidden>
+          <button class="game-back" type="button" data-game4-back="intro">← Voltar</button>
+          <p class="game-eyebrow">Passo 1 de 2</p>
+          <h2 tabindex="-1">Do que é feito o seu sótão?</h2>
+          <p class="game-lead">Escolha tudo o que traz <strong>conforto, segurança e alegria</strong> para você. Pode escolher quantos quiser.</p>
+          <div class="attic-items" id="game4Items" role="group" aria-label="Itens do seu sótão"></div>
+          <p class="game-hint" id="game4ItemsCount">Escolha pelo menos 3 itens.</p>
+          <div class="game-actions">
+            <button class="btn btn-primary" type="button" id="game4ItemsNext">Continuar</button>
+          </div>
+        </section>
+
+        <section class="game-step" data-step="cores" hidden>
+          <button class="game-back" type="button" data-game4-back="itens">← Voltar</button>
+          <p class="game-eyebrow">Passo 2 de 2</p>
+          <h2 tabindex="-1">Quais cores teria o seu sótão?</h2>
+          <p class="game-lead">Escolha até 3 cores que combinam com você.</p>
+          <div class="attic-colors" id="game4Colors" role="group" aria-label="Cores do seu sótão"></div>
+          <p class="game-hint" id="game4ColorsCount">Escolha de 1 a 3 cores.</p>
+          <div class="game-actions">
+            <button class="btn btn-primary" type="button" id="game4ColorsNext">Montar minha caixinha</button>
+          </div>
+        </section>
+
+        <section class="game-step" data-step="caixa" hidden>
+          <p class="game-eyebrow">A caixinha do sótão</p>
+          <h2 tabindex="-1">O seu sótão é feito de…</h2>
+          <div class="attic-box" id="game4Box">
+            <div class="attic-box-lid" aria-hidden="true"></div>
+            <div class="attic-box-inner" id="game4BoxInner"></div>
+          </div>
+          <p class="attic-sentence" id="game4Sentence">…</p>
+          <p class="game-lead" id="game4ColorsSentence">…</p>
+          <div class="quiz-think">
+            <p class="group-label">Pense e converse</p>
+            <ul class="quiz-think-list">
+              <li>Por que esses itens são importantes para você?</li>
+              <li>Como eles mostram as partes bonitas e valiosas de quem você é?</li>
+              <li>O que mais está guardado no seu sótão?</li>
+            </ul>
+          </div>
+          <div class="game-actions">
+            <button class="btn btn-secondary" type="button" id="game4Refazer">Mudar meu sótão</button>
+            <button class="btn btn-primary" type="button" id="game4Finish">Terminar</button>
+          </div>
+        </section>
+
+        <section class="game-step" data-step="finish" hidden>
+          <div class="game-finish confetti-stage" id="game4ConfettiStage">
+            <span class="finish-badge" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+            <h2 tabindex="-1">Você montou o seu sótão.</h2>
+            <p class="game-lead">Esse lugar é só seu, e é lindo. Saber o que mora dentro de você é um superpoder.</p>
+            <div class="game-actions">
+              <button class="btn btn-primary" type="button" data-close-game>Voltar aos jogos</button>
+              <button class="btn btn-secondary" type="button" id="game4SeeBox">Ver minha caixinha</button>
+            </div>
+          </div>
+        </section>
+
+        <p class="sr-only" id="game4Status" role="status" aria-live="polite"></p>
       </div>
     </div>
   </dialog>
