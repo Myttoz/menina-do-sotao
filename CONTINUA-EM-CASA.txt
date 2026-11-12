@@ -123,6 +123,11 @@ ESTADO ATUAL DO CODIGO
   body > *:not(#printArea) e mostra so a area de impressao, com borda
   tracejada em cada cartao para recorte. A limpeza acontece no
   evento afterprint. Itens da
+  IMPORTANTE: index.html carrega styles.css e script.js com
+  ?v=20261112b (quebra de cache). SEMPRE que mexer no CSS ou no JS,
+  BUMPAR essa versao (ex.: ?v=20261112c) senao o navegador do dono
+  usa a versao antiga e da erro (a impressao saia em branco por
+  causa do cache).
   colecao podem ser apagados com confirmacao em 2 cliques.
   Ilustracoes: assets/ai/recadinho-{carinho,admiracao,agradecimento}.webp
   (IA). IDs: #game5, #game5Card, #game5List, #game5Message;
