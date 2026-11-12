@@ -75,6 +75,13 @@ ESTADO ATUAL DO CODIGO
   = array [{id, name, room}]. IDs: #game3, #game3House, #game3NameInput,
   #game3RoomTitle; constantes GAME3_ROOMS; openGame3/closeGame3;
   deep link #jogo-3.
+  Imagens dos comodos: assets/room-porta.svg, room-sala.svg,
+  room-quarto.svg, room-sotao.svg — SVG desenhado a mao (NAO e arte de
+  IA) recriando o tema/cores do livro: telhado rosa, janelas azuis com
+  moldura marrom, mechas douradas, brilhos, ursinho, arco-iris e notas
+  musicais (inspirado no sotao da pagina 13 do livro). Usadas em 3
+  lugares: mini-casa da intro (grade 2x2), cartoes de comodo (imagem
+  inteira) e thumbs pequenos na casa montada.
   Jogo 2 "O que eu preciso agora?" implementado
   (quiz do livro, Atividade 2: 5 perguntas A-E; resultado = necessidade emocional
   dominante: A Vinculo / B Autonomia / C Limites / D Emocoes / E Lazer;

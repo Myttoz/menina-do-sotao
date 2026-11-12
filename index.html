@@ -930,10 +930,10 @@
           <div class="house-hero" aria-hidden="true">
             <span class="house-roof"></span>
             <div class="house-stack house-stack-mini">
-              <div class="house-room room-sotao"><svg class="icon"><use href="#i-heart"></use></svg></div>
-              <div class="house-room room-quarto"><svg class="icon"><use href="#i-sparkle"></use></svg></div>
-              <div class="house-room room-sala"><svg class="icon"><use href="#i-talk"></use></svg></div>
-              <div class="house-room room-porta"><svg class="icon"><use href="#i-home"></use></svg></div>
+              <img class="room-mini" src="assets/room-sotao.svg" alt="">
+              <img class="room-mini" src="assets/room-quarto.svg" alt="">
+              <img class="room-mini" src="assets/room-sala.svg" alt="">
+              <img class="room-mini" src="assets/room-porta.svg" alt="">
             </div>
           </div>
           <p class="game-eyebrow">Um convite do livro</p>
@@ -970,18 +970,22 @@
           <p class="game-lead">Não existe lugar certo ou errado. É o seu coração que decide.</p>
           <div class="room-options">
             <button class="room-card" type="button" data-room="porta">
+              <img class="room-art" src="assets/room-porta.svg" alt="" aria-hidden="true">
               <span class="room-tag room-tag-porta"><svg class="icon"><use href="#i-home"></use></svg> Porta de fora</span>
               <p>Pessoas que encontro às vezes: escola, balé, futebol. São legais, mas ainda não conheço o suficiente para confiar completamente.</p>
             </button>
             <button class="room-card" type="button" data-room="sala">
+              <img class="room-art" src="assets/room-sala.svg" alt="" aria-hidden="true">
               <span class="room-tag room-tag-sala"><svg class="icon"><use href="#i-talk"></use></svg> Sala</span>
               <p>Já convivi tempo suficiente para convidar. Falamos de assuntos, jogos, interesses. Mas ainda não compartilho segredos.</p>
             </button>
             <button class="room-card" type="button" data-room="quarto">
+              <img class="room-art" src="assets/room-quarto.svg" alt="" aria-hidden="true">
               <span class="room-tag room-tag-quarto"><svg class="icon"><use href="#i-sparkle"></use></svg> Quarto</span>
               <p>Já confio nessa pessoa. Falo dos meus sentimentos e pensamentos. Me sinto bem quando estamos juntos.</p>
             </button>
             <button class="room-card" type="button" data-room="sotao">
+              <img class="room-art" src="assets/room-sotao.svg" alt="" aria-hidden="true">
               <span class="room-tag room-tag-sotao"><svg class="icon"><use href="#i-heart"></use></svg> Sótão</span>
               <p>Meu lugar secreto: lembranças, medos, tristezas, lutas secretas. Só entra quem se mostrou confiável de verdade.</p>
             </button>
@@ -994,29 +998,41 @@
           <div class="house-stack" id="game3House">
             <div class="house-room room-sotao" data-room="sotao">
               <div class="room-head">
-                <span class="room-tag room-tag-sotao"><svg class="icon"><use href="#i-heart"></use></svg> Sótão</span>
-                <p>Só entra quem se mostrou confiável de verdade.</p>
+                <div class="room-text">
+                  <span class="room-tag room-tag-sotao"><svg class="icon"><use href="#i-heart"></use></svg> Sótão</span>
+                  <p>Só entra quem se mostrou confiável de verdade.</p>
+                </div>
+                <img class="room-art-sm" src="assets/room-sotao.svg" alt="" aria-hidden="true">
               </div>
               <div class="room-people" role="list" aria-label="Pessoas no sótão"></div>
             </div>
             <div class="house-room room-quarto" data-room="quarto">
               <div class="room-head">
-                <span class="room-tag room-tag-quarto"><svg class="icon"><use href="#i-sparkle"></use></svg> Quarto</span>
-                <p>Já confio. Falo dos meus sentimentos com ela.</p>
+                <div class="room-text">
+                  <span class="room-tag room-tag-quarto"><svg class="icon"><use href="#i-sparkle"></use></svg> Quarto</span>
+                  <p>Já confio. Falo dos meus sentimentos com ela.</p>
+                </div>
+                <img class="room-art-sm" src="assets/room-quarto.svg" alt="" aria-hidden="true">
               </div>
               <div class="room-people" role="list" aria-label="Pessoas no quarto"></div>
             </div>
             <div class="house-room room-sala" data-room="sala">
               <div class="room-head">
-                <span class="room-tag room-tag-sala"><svg class="icon"><use href="#i-talk"></use></svg> Sala</span>
-                <p>Convido, mas ainda sem segredos.</p>
+                <div class="room-text">
+                  <span class="room-tag room-tag-sala"><svg class="icon"><use href="#i-talk"></use></svg> Sala</span>
+                  <p>Convido, mas ainda sem segredos.</p>
+                </div>
+                <img class="room-art-sm" src="assets/room-sala.svg" alt="" aria-hidden="true">
               </div>
               <div class="room-people" role="list" aria-label="Pessoas na sala"></div>
             </div>
             <div class="house-room room-porta" data-room="porta">
               <div class="room-head">
-                <span class="room-tag room-tag-porta"><svg class="icon"><use href="#i-home"></use></svg> Porta de fora</span>
-                <p>Encontro às vezes. Ainda estou conhecendo.</p>
+                <div class="room-text">
+                  <span class="room-tag room-tag-porta"><svg class="icon"><use href="#i-home"></use></svg> Porta de fora</span>
+                  <p>Encontro às vezes. Ainda estou conhecendo.</p>
+                </div>
+                <img class="room-art-sm" src="assets/room-porta.svg" alt="" aria-hidden="true">
               </div>
               <div class="room-people" role="list" aria-label="Pessoas na porta de fora"></div>
             </div>

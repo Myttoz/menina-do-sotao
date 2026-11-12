@@ -3115,3 +3115,54 @@ body.calm .wind-lines path { stroke-dashoffset: 0; }
   .room-head p { font-size: .78rem; }
   .person-chip { font-size: .84rem; }
 }
+
+/* Jogo 3 · imagens dos cômodos (SVGs recriados a partir do livro) */
+.house-stack-mini {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  width: 240px;
+  margin-top: 8px;
+  padding: 10px 10px 12px;
+  background: linear-gradient(180deg, #FBF3E4, #F3E3C3);
+  border: 2px solid rgba(102, 43, 117, .22);
+  border-radius: 0 0 16px 16px;
+  border-top: none;
+}
+.house-stack-mini .room-mini {
+  width: 100%;
+  height: 62px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1.5px solid rgba(102, 43, 117, .14);
+}
+.room-card .room-art {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  border: 1.5px solid rgba(102, 43, 117, .12);
+}
+.room-card { gap: 8px; }
+.room-head {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+}
+.room-head .room-text { display: grid; gap: 2px; justify-items: start; }
+.room-head .room-art-sm {
+  width: 92px;
+  height: 58px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1.5px solid rgba(102, 43, 117, .14);
+}
+
+@media (max-width: 680px) {
+  .house-stack-mini { width: 216px; }
+  .house-stack-mini .room-mini { height: 54px; }
+
+  .room-head .room-art-sm { width: 66px; height: 44px; }
+}
+
+body.calm .person-chip { animation: none !important; }

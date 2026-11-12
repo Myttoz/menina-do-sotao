@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" aria-label="Porta de fora">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFEF9"/>
+      <stop offset="1" stop-color="#F6EBD9"/>
+    </linearGradient>
+  </defs>
+  <!-- céu -->
+  <rect width="420" height="240" fill="#FDF7EC"/>
+  <!-- casa -->
+  <polygon points="30,96 210,22 390,96 390,104 30,104" fill="#C98DA6"/>
+  <polygon points="30,104 210,28 390,104" fill="none" stroke="#6B4470" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="52" y="104" width="316" height="112" fill="url(#wall)" stroke="#6B4470" stroke-width="2.5"/>
+  <!-- porta -->
+  <rect x="86" y="118" width="76" height="98" rx="6" fill="#662B75" stroke="#4A1E55" stroke-width="2.5"/>
+  <rect x="98" y="130" width="52" height="74" rx="4" fill="none" stroke="#8A5B8E" stroke-width="2"/>
+  <circle cx="150" cy="168" r="5" fill="#E8C05A" stroke="#C99A32" stroke-width="1.5"/>
+  <!-- tapinho -->
+  <ellipse cx="124" cy="224" rx="46" ry="7" fill="#E8C05A" opacity=".75"/>
+  <ellipse cx="124" cy="224" rx="46" ry="7" fill="none" stroke="#C99A32" stroke-width="1.5"/>
+  <!-- janela estilo do livro -->
+  <rect x="220" y="130" width="104" height="70" rx="6" fill="#7A5C50"/>
+  <rect x="228" y="138" width="88" height="54" rx="3" fill="#7FA8C9"/>
+  <rect x="270" y="138" width="4" height="54" fill="#EAF2F8"/>
+  <rect x="228" y="162" width="88" height="4" fill="#EAF2F8"/>
+  <path d="M232 142 L244 138 M236 190 L248 138" stroke="#A9C6E2" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  <rect x="212" y="198" width="120" height="8" rx="4" fill="#F3E3C3" stroke="#6B4470" stroke-width="1.5"/>
+  <!-- florzinhas na porta -->
+  <g stroke="#6B4470" stroke-width="1.5">
+    <path d="M74 216 q0 -16 0 -24" fill="none"/>
+    <circle cx="74" cy="188" r="5" fill="#E98AA0"/>
+    <circle cx="68" cy="194" r="4" fill="#F3B6C8"/>
+    <circle cx="80" cy="194" r="4" fill="#F3B6C8"/>
+    <rect x="66" y="210" width="16" height="12" rx="2" fill="#7FB5B5"/>
+  </g>
+  <!-- mechas de cabelo dourado -->
+  <path d="M0 226 C50 208 96 236 150 216 C204 198 246 232 300 212 C348 196 392 222 420 208 L420 240 L0 240 Z" fill="#E8C05A" opacity=".6"/>
+  <path d="M0 234 C60 222 110 240 170 226 C230 214 280 238 340 224 C378 216 402 226 420 220 L420 240 L0 240 Z" fill="#C99A32" opacity=".4"/>
+  <!-- brilhos -->
+  <g fill="#C99A32">
+    <path d="M330 52 C332 58 333 59 339 61 C333 63 332 64 330 70 C328 64 327 63 321 61 C327 59 328 58 330 52 Z"/>
+    <path d="M358 84 C359.4 88 360 88.6 364 90 C360 91.4 359.4 92 358 96 C356.6 92 356 91.4 352 90 C356 88.6 356.6 88 358 84 Z"/>
+    <path d="M52 60 C53.2 63.4 53.8 64 57 65 C53.8 66 53.2 66.6 52 70 C50.8 66.6 50.2 66 47 65 C50.2 64 50.8 63.4 52 60 Z"/>
+  </g>
+</svg>
