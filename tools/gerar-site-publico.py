@@ -89,7 +89,13 @@ def gerar(jogos_publicos, saida: Path) -> None:
         origem = ROOT / arquivo
         if origem.exists():
             shutil.copy2(origem, saida / arquivo)
-    shutil.copytree(ROOT / "assets", saida / "assets")
+    # copia as imagens MAS NAO a pasta "livro" (arte do livro, fica so no
+    # repositorio privado)
+    shutil.copytree(
+        ROOT / "assets",
+        saida / "assets",
+        ignore=shutil.ignore_patterns("livro"),
+    )
 
     # --- script.js -------------------------------------------------------
     script = (saida / "script.js").read_text(encoding="utf-8")
@@ -165,6 +171,9 @@ def gerar(jogos_publicos, saida: Path) -> None:
     for arquivo in ("index.html", "styles.css", "script.js", "config.js"):
         if not (saida / arquivo).exists():
             erros.append(f"arquivo ausente: {arquivo}")
+
+    if (saida / "assets" / "livro").exists():
+        erros.append("a pasta assets/livro (arte do livro) foi copiada para a versão pública")
 
     for ref in re.findall(r'(?:src|href)="([^"?#]+)(?:\?[^"#]*)?(?:#[^"]*)?"', html_final):
         if ref.startswith(("http://", "https://", "data:", "mailto:", "#")):

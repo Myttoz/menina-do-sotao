@@ -1,0 +1,37 @@
+BACKUP DO PROJETO "A MENINA DO SÓTÃO" — 2026-11-12
+============================================================
+
+Este arquivo tem TUDO o que é preciso para restaurar o projeto.
+
+O QUE TEM DENTRO
+----------------
+1. APPWEB-Menina-do--sotao/
+   O projeto completo (8 jogos), com o histórico do Git (.git).
+   - Para restaurar: descompacte e rode
+       python3 -m http.server 8123
+     e abra http://localhost:8123
+
+2. livro/
+   O PDF original do livro "A Menina do Sótão" (autoria de Helenice Aredes,
+   ilustrações de Lívia Ferreira e Ilvan Filho) + as ilustrações extraídas
+   (que também estão em APPWEB-Menina-do--sotao/assets/livro/).
+
+COMO LIGAR DE NOVO AO GITHUB (opcional)
+---------------------------------------
+    cd APPWEB-Menina-do--sotao
+    git remote set-url origin https://github.com/Myttoz/menina-do-sotao.git
+    git push origin main
+
+ONDE FICAM OS OUTROS REPOSITÓRIOS
+----------------------------------
+- github.com/Myttoz/menina-do-sotao        (PRIVADO: projeto completo, 8 jogos)
+- github.com/Myttoz/menina-do-sotao-site   (PUBLICO: site com os jogos 1 e 2)
+- Site no ar: https://myttoz.github.io/menina-do-sotao-site/
+
+OBSERVAÇÕES
+-----------
+- A chave de IA (Pollinations) NAO fica aqui (é secreta).
+  Se precisar gerar mais imagens, crie uma nova em
+  https://enter.pollinations.ai/keys e salve em
+  ~/.config/opencode/pollinations.key
+- O site é estático: não precisa de servidor, login ou internet.
