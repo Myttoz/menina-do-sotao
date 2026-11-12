@@ -232,6 +232,77 @@ $$('.game-card').forEach((card) => {
   });
 });
 
+/* --- Utilitários gerais (fora das seções de jogo) --- */
+$$('[data-close-game]').forEach((button) => {
+  button.addEventListener('click', () => {
+    closeGame1();
+    closeGame2();
+    closeGame3();
+    closeGame4();
+    closeGame5();
+    closeGame6();
+    closeGame7();
+    closeGame8();
+  });
+});
+
+/* --- Sincronização com o link (#jogo-N) e abertura inicial --- */
+function syncGame7FromHash() {
+  if (location.hash === '#jogo-7') openGame7();
+  else if (game7.open) closeGame7();
+}
+
+function syncGame8FromHash() {
+  if (location.hash === '#jogo-8') openGame8();
+  else if (game8.open) closeGame8();
+}
+
+function syncGame6FromHash() {
+  if (location.hash === '#jogo-6') openGame6();
+  else if (game6.open) closeGame6();
+}
+
+function syncGame1FromHash() {
+  if (location.hash === '#jogo-1') openGame1();
+  else if (game1.open) closeGame1();
+}
+
+function syncGame2FromHash() {
+  if (location.hash === '#jogo-2') openGame2();
+  else if (game2.open) closeGame2();
+}
+
+function syncGame3FromHash() {
+  if (location.hash === '#jogo-3') openGame3();
+if (location.hash === '#jogo-4') openGame4();
+if (location.hash === '#jogo-5') openGame5();
+  else if (game3.open) closeGame3();
+}
+
+function syncGame4FromHash() {
+  if (location.hash === '#jogo-4') openGame4();
+if (location.hash === '#jogo-5') openGame5();
+  else if (game4.open) closeGame4();
+}
+
+function syncGame5FromHash() {
+  if (location.hash === '#jogo-5') openGame5();
+  else if (game5.open) closeGame5();
+}
+
+function syncGamesFromHash() {
+  syncGame1FromHash();
+  syncGame2FromHash();
+  syncGame3FromHash();
+  syncGame4FromHash();
+  syncGame5FromHash();
+  syncGame6FromHash();
+  syncGame7FromHash();
+  syncGame8FromHash();
+}
+
+window.addEventListener('hashchange', syncGamesFromHash);
+
 /* --------------------------------------------------------------------------
    Jogo 6 · Quais são meus dragões?
    Dados ficam no localStorage, no aparelho. Nada é enviado para servidor.
@@ -421,18 +492,6 @@ game6.addEventListener('click', (event) => {
   if (event.target === game6) closeGame6();
 });
 
-$$('[data-close-game]').forEach((button) => {
-  button.addEventListener('click', () => {
-    closeGame1();
-    closeGame2();
-    closeGame3();
-    closeGame4();
-    closeGame5();
-    closeGame6();
-    closeGame7();
-    closeGame8();
-  });
-});
 
 $$('[data-game-back]', game6).forEach((button) => {
   button.addEventListener('click', () => setGame6Step(button.dataset.gameBack));
@@ -2534,6 +2593,7 @@ function buildGame5PrintDocument() {
     return `
       <article class="recadinho" style="--cor:${type.color}">
         <div class="recadinho-fundo"></div>
+        <div class="recadinho-padrao"></div>
         <div class="recadinho-conteudo">
           <p class="para">Para <strong>${escapeHtml(gift.para)}</strong></p>
           <p class="texto">${escapeHtml(gift.texto)}</p>
@@ -2582,10 +2642,18 @@ function buildGame5PrintDocument() {
   .recadinho-fundo {
     position: absolute;
     inset: 0;
+    background-image: url("${base}assets/capa-livro.webp");
+    background-size: cover;
+    background-position: center 22%;
+    opacity: .26;
+  }
+  .recadinho-padrao {
+    position: absolute;
+    inset: 0;
     background-image: url("${base}assets/padrao-coracoes.webp");
     background-size: cover;
     background-position: center top;
-    opacity: .38;
+    opacity: .26;
   }
   .recadinho-conteudo {
     position: relative;
@@ -3106,61 +3174,9 @@ game7PlayAgain.addEventListener('click', () => {
   game7Live.textContent = 'Toque no dado para jogar.';
 });
 
-function syncGame7FromHash() {
-  if (location.hash === '#jogo-7') openGame7();
-  else if (game7.open) closeGame7();
-}
+/* ===== FIM DAS SEÇÕES DE JOGO — não remover este bloco ===== */
 
-function syncGame8FromHash() {
-  if (location.hash === '#jogo-8') openGame8();
-  else if (game8.open) closeGame8();
-}
-
-function syncGame6FromHash() {
-  if (location.hash === '#jogo-6') openGame6();
-  else if (game6.open) closeGame6();
-}
-
-function syncGame1FromHash() {
-  if (location.hash === '#jogo-1') openGame1();
-  else if (game1.open) closeGame1();
-}
-
-function syncGame2FromHash() {
-  if (location.hash === '#jogo-2') openGame2();
-  else if (game2.open) closeGame2();
-}
-
-function syncGame3FromHash() {
-  if (location.hash === '#jogo-3') openGame3();
-if (location.hash === '#jogo-4') openGame4();
-if (location.hash === '#jogo-5') openGame5();
-  else if (game3.open) closeGame3();
-}
-
-function syncGame4FromHash() {
-  if (location.hash === '#jogo-4') openGame4();
-if (location.hash === '#jogo-5') openGame5();
-  else if (game4.open) closeGame4();
-}
-
-function syncGame5FromHash() {
-  if (location.hash === '#jogo-5') openGame5();
-  else if (game5.open) closeGame5();
-}
-
-function syncGamesFromHash() {
-  syncGame1FromHash();
-  syncGame2FromHash();
-  syncGame3FromHash();
-  syncGame4FromHash();
-  syncGame5FromHash();
-  syncGame6FromHash();
-  syncGame7FromHash();
-  syncGame8FromHash();
-}
-
-window.addEventListener('hashchange', syncGamesFromHash);
+/* --- Abertura inicial (depois das seções de jogo) --- */
 updateGame1SavedButton();
 updateGame2SavedButton();
 updateGame3SavedButton();
@@ -3172,8 +3188,10 @@ if (location.hash === '#jogo-2') openGame2();
 if (location.hash === '#jogo-3') openGame3();
 if (location.hash === '#jogo-4') openGame4();
 if (location.hash === '#jogo-5') openGame5();
+if (location.hash === '#jogo-6') openGame6();
 if (location.hash === '#jogo-7') openGame7();
 if (location.hash === '#jogo-8') openGame8();
+
 
 /* --------------------------------------------------------------------------
    Navegação inferior: destaca a seção visível

@@ -155,6 +155,24 @@ ESTADO ATUAL DO CODIGO
   Ilustracoes: assets/ai/recadinho-{carinho,admiracao,agradecimento}.webp
   (IA). IDs: #game5, #game5Card, #game5List, #game5Message;
   constantes GAME5_TYPES; deep link #jogo-5.
+  ESTRUTURA NOVA (importante para mexer no script.js):
+  - config.js: define window.LELI_CONFIG.jogosPublicos (quais jogos ficam
+    disponiveis). O script.js le essa config (playableGames).
+  - script.js: o bloco "Utilitarios gerais" (handler de fechar + funcoes
+    syncGameNFromHash + listener do hashchange) fica ANTES das secoes de
+    jogo; as CHAMADAS de inicializacao (updateGameNSavedButton e
+    openGameN pelo link) ficam DEPOIS, na area "Abertura inicial".
+    O marcador "===== FIM DAS SECOES DE JOGO =====" delimita onde as
+    secoes terminam — o build publico usa esse marcador.
+  - tools/gerar-site-publico.py: gera a pasta site-publico/ (nao entra no
+    git) com SO os jogos pedidos, removendo o codigo dos demais.
+    Uso: python3 tools/gerar-site-publico.py --jogos 1,2
+  - MIGRACAO-PARA-CASA.md: passo a passo para levar o projeto para o
+    notebook pessoal, criar o repo privado (backup) e o repo publico
+    (site no GitHub Pages).
+  - Impressao: fundo com a CAPA do livro (assets/capa-livro.webp) +
+    PADRAO DE CORACOES do livro (assets/padrao-coracoes.webp), mensagem
+    grande no centro.
   Jogo 2 "O que eu preciso agora?" implementado
   (quiz do livro, Atividade 2: 5 perguntas A-E; resultado = necessidade emocional
   dominante: A Vinculo / B Autonomia / C Limites / D Emocoes / E Lazer;

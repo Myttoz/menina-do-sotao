@@ -17,3 +17,13 @@ node_modules/
 
 # Backups locais (ficam fora do repositório)
 *.zip
+
+# Build da versão pública (gerada por tools/gerar-site-publico.py)
+site-publico/
+
+# Diagnósticos temporários
+__diag*.html
+__publico-test/
+__printpage.html
+__measure*.html
+__preview*.html
