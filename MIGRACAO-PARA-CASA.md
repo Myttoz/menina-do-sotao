@@ -261,11 +261,28 @@ O GitHub Pages publica em ~1 minuto.
 ## 5. Backup extra (sem depender do GitHub)
 
 Além do GitHub, deixe um **zip** num lugar fora dos dois notebooks (Google Drive,
-OneDrive, pendrive, etc.):
+OneDrive, pendrive, etc.).
+
+O zip completo (projeto + histórico do Git + o PDF do livro) já foi gerado e está em:
+
+```
+~/Documentos/Pessoal/menina-do-sotao-backup-completo-2026-11-12.zip
+```
+
+Dentro dele tem o `LEIA-ME-BACKUP.txt` explicando como restaurar.
+
+Para gerar um novo depois de mexer no projeto:
 
 ```bash
-cd /home/infra/Documentos/Pessoal
-zip -r ~/Desktop/menina-do-sotao-backup-$(date +%Y-%m-%d).zip APPWEB-Menina-do--sotao
+cd ~/Documentos/Pessoal
+rm -rf /tmp/backup && mkdir -p /tmp/backup/livro
+cp "~/Downloads/A menina do sotão - ebook terapêutico.pdf" /tmp/backup/livro/
+cp LEIA-ME-BACKUP.txt /tmp/backup/
+cp -a APPWEB-Menina-do--sotao /tmp/backup/
+rm -rf /tmp/backup/APPWEB-Menina-do--sotao/site-publico
+cd /tmp/backup
+zip -rq ~/Documentos/Pessoal/menina-do-sotao-backup-completo-$(date +%Y-%m-%d).zip \
+  LEIA-ME-BACKUP.txt livro APPWEB-Menina-do--sotao
 ```
 
 Ou, com tag do Git (marca um ponto no histórico):
@@ -383,6 +400,15 @@ O `index.html` carrega `styles.css?v=20261112e` e `script.js?v=20261112e`.
 Se você mexer nos arquivos e o navegador não pegar a mudança, **mude o `e` para `f`**
 (ou outra letra). É só um "cache breaker" — sem ele, o navegador pode ficar usando
 a versão antiga e você achar que o site está quebrado.
+
+### Onde estão as imagens do livro
+
+As **ilustrações originais** extraídas do PDF do livro (capa, casa no cabelo,
+sótão por dentro, Lelê fazendo o coração, cadeado com chave, padrão de corações,
+peças do tabuleiro…) estão em `assets/livro/`, dentro do repositório **privado**,
+com um README explicando a origem de cada uma. Elas **não** vão para o site
+público — o build ignora essa pasta de propósito. O PDF original fica no zip
+de backup.
 
 ### O site é 100% estático
 
