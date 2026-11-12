@@ -393,6 +393,67 @@ a versão antiga e você achar que o site está quebrado.
 
 ---
 
+## 7b. Rotina do dia a dia (o resumo que você vai usar sempre)
+
+### 🌐 Link público (para mostrar a qualquer pessoa)
+
+```
+https://myttoz.github.io/menina-do-sotao-site/
+```
+
+- Funciona no computador e no celular (é só abrir no navegador)
+- No celular dá para usar **"Adicionar à tela de início"** (Chrome: menu ⋮ → Adicionar à tela de início) — fica com ícone e abre em tela cheia, quase como um app
+- Tem **só os jogos 1 e 2**; os outros 6 ficam só com você (offline)
+- Quem quiser pode salvar/printar os recadinhos — tudo roda no navegador, sem instalar nada
+
+### 💻 Sua versão local (os 8 jogos) — no notebook pessoal
+
+```bash
+# 1. Baixar (uma vez só)
+cd ~/Documentos/Pessoal
+git clone https://github.com/Myttoz/menina-do-sotao.git
+cd menina-do-sotao
+
+# 2. Ligar o site (sempre que for usar)
+python3 -m http.server 8123
+```
+
+Depois abra **http://localhost:8123** — e os links diretos:
+
+```
+http://localhost:8123/#jogo-3    (A chave do sótão)
+http://localhost:8123/#jogo-4    (O que tem em meu sótão?)
+http://localhost:8123/#jogo-5    (Recadinho do Coração)
+http://localhost:8123/#jogo-6    (Quais são meus dragões?)
+http://localhost:8123/#jogo-7    (Como derrotar meus dragões?)
+http://localhost:8123/#jogo-8    (Caixa de ferramentas)
+```
+
+> Para parar o servidor: `Ctrl + C` no terminal.
+
+### 🔄 Atualizar (a cada trabalho)
+
+| Onde você está | Comando |
+|---|---|
+| Terminou de mexer no notebook da empresa | `git add -A` → `git commit -m "..."` → `git push origin main` |
+| Chegou no notebook pessoal | `git pull origin main` |
+| Mexeu no site público (jogos 1 e 2) | ver abaixo |
+
+### 🔄 Atualizar o site público depois de mexer nos jogos 1 ou 2
+
+```bash
+cd ~/Documentos/Pessoal/menina-do-sotao
+python3 tools/gerar-site-publico.py --jogos 1,2 --saida ../menina-do-sotao-site
+cd ../menina-do-sotao-site
+git add .
+git commit -m "Atualização do site público"
+git push origin main
+```
+
+O GitHub Pages publica em ~1 minuto. ✅
+
+---
+
 ## 8. Checklist final
 
 - [ ] Pasta do projeto copiada para o notebook pessoal (com `.git`)
