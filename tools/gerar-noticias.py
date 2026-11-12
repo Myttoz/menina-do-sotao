@@ -73,7 +73,8 @@ def gerar(saida: Path, limite: int) -> str:
 
     partes = [
         '<?xml version="1.0" encoding="UTF-8"?>',
-        '<rss version="2.0">',
+        '<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" '
+        'xmlns:atom="http://www.w3.org/2005/Atom">',
         "<channel>",
         f"  <title>{html.escape(TITULO_FEED)}</title>",
         f"  <link>{html.escape(LINK_PROJETO)}</link>",
@@ -81,6 +82,9 @@ def gerar(saida: Path, limite: int) -> str:
         f"  <language>pt-BR</language>",
         f"  <lastBuildDate>{format_datetime(agora)}</lastBuildDate>",
         "  <generator>tools/gerar-noticias.py</generator>",
+        '  <atom:link href="https://myttoz.github.io/menina-do-sotao-noticias/noticias.xml" '
+        'rel="self" type="application/rss+xml"/>',
+        "  <ttl>60</ttl>",
     ]
 
     for hash_, data, autor, assunto in itens:
@@ -95,7 +99,8 @@ def gerar(saida: Path, limite: int) -> str:
             f"    <link>{html.escape(link)}</link>",
             f"    <guid isPermaLink=\"false\">{hash_}</guid>",
             f"    <pubDate>{format_datetime(dt)}</pubDate>",
-            f"    <author>{html.escape(autor)}</author>",
+            f"    <dc:creator>{html.escape(autor)}</dc:creator>",
+            f"    <dc:date>{dt.isoformat()}</dc:date>",
             f"    <description>{html.escape(assunto)}</description>",
             "  </item>",
         ]

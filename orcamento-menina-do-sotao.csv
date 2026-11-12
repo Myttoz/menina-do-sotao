@@ -1,0 +1,23 @@
+﻿ORÇAMENTO — A Menina do Sótão — site de jogos terapêuticos
+Etapa,Horas,Valor/hora (R$),Subtotal (R$),Observação
+Levantamento — leitura do livro e das 8 atividades,8,(ver CONFIG),(ver CONFIG),"Conteúdo fiel à fonte, com cada atividade mapeada"
+Arquitetura da informação e fluxos dos 8 jogos,6,(ver CONFIG),(ver CONFIG),"Steps, guardado local, links profundos, acessibilidade"
+"Design system, CSS responsivo e tipografia",12,(ver CONFIG),(ver CONFIG),"Paleta do livro, 360px→1440px, modo calmo, fonte ampliada"
+Implementação dos 8 jogos (HTML + CSS + JS puro),34,(ver CONFIG),(ver CONFIG),Lógica de cada atividade + persistência local
+Ilustrações: curadoria do livro + geração com IA + ajustes,8,(ver CONFIG),(ver CONFIG),"12+ artes do livro e 30+ geradas, revisadas uma a uma"
+Página de impressão dos recadinhos (cartão presentável),4,(ver CONFIG),(ver CONFIG),"Aba própria, com capa do livro no fundo"
+"Testes: responsivo, acessibilidade e diagnóstico automático",10,(ver CONFIG),(ver CONFIG),"Checagem em 4 larguras, fluxo de cada jogo"
+"Publicação: GitHub Pages, domínio, HTTPS, guia de uso",4,(ver CONFIG),(ver CONFIG),Documentação de instalação e de uso pela psicóloga
+"Documentação: guia de migração, manual e material de apoio",4,(ver CONFIG),(ver CONFIG),Manual da psicóloga + treinamento de uso
+TOTAL,90,,,
+
+PACOTOS SUGERIDOS
+Piloto — jogos 1 e 2,"Os 2 jogos já prontos (Quem sou eu? + O que eu preciso agora?), publicação no ar, domínio, manual de uso",2500,À vista (5% de desconto) ou 2x,5 dias úteis
+Essencial — site completo,"Os 8 jogos prontos, publicação com domínio próprio, manual de uso, 1 mês de garantia",6500,50% na assinatura + 50% na entrega,7 dias úteis
+Completo — site + ajustes (RECOMENDADO),Tudo do Essencial + 2 rodadas de ajustes de conteúdo e texto + 3 meses de suporte + modelo de cartões de recadinho para impressão,8900,50% na assinatura + 50% na entrega,10 dias úteis
+Parceria — evolução contínua,Tudo do Completo + 1 novo jogo/material a cada trimestre + suporte prioritário + revisão anual do conteúdo,12900,50% + 50% + mensalidade,15 dias úteis
+
+PLANOS DE MANUTENÇÃO
+Essencial,"Backup, monitoramento do site, 1 alteração por mês, resposta em 48h",R$ 89/mês,,
+Profissional,"3 alterações por mês, novo conteúdo a cada 2 meses, relatório mensal, resposta em 24h",R$ 149/mês,,
+Sob demanda,Sem mensalidade: ajustes avulsos,R$ 0/mês,,
