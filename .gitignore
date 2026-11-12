@@ -27,3 +27,5 @@ __publico-test/
 __printpage.html
 __measure*.html
 __preview*.html
+__pycache__/
+*.pyc
