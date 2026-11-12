@@ -1,5 +1,5 @@
 =====================================================================
-CONTINUA EM CASA — passos + prompt para o próximo chat
+CONTINUA EM CASA — passos + prompt para o proximo chat
 =====================================================================
 
 --- PARTE 1: PASSOS CORRETOS PARA VOCÊ (em casa, no seu notebook) ---
@@ -25,14 +25,14 @@ CONTINUA EM CASA — passos + prompt para o próximo chat
       http://localhost:8123/#jogo-8   -> Jogo 8 "Caixa de ferramentas"
       http://localhost:8123/#jogos   -> Lista de jogos (cards)
 
-6. Para rodar o diagnóstico automatizado (opcional, no computador):
+6. Para rodar o diagnostico automatizado (opcional, no computador):
       python3 /tmp/opencode/diagserver.py   (porta 8124)
       abrir http://localhost:8124/__diag-game.html
       resultado sai em /tmp/opencode/diag-result.txt
 
 7. Quando terminar de testar, commits ficam no branch:
       carta-na-manga
-   (não faça push sem pedir/confirmar com o dono do projeto).
+   (nao faça push sem pedir/confirmar com o dono do projeto).
 
 =====================================================================
 --- PARTE 2: PROMPT DETALHADO PARA OUTRO CHAT CONTINUAR ---
@@ -49,37 +49,37 @@ Somos criando/enhancando um site web de jogos terapêuticos estáticos
 "A Menina do Sótão" de Helenice Aredes, com foco nas crianças/adolescentes
 com TDAH, autismo e dificuldades de aprendizagem/intellectual.
 
-REQUISITOS IMPORTANTES (não negociáveis)
---------------------------------------
+REQUISITOS IMPORTANTES (nao negociaveis)
+----------------------------------------
 - Paleta, ilustrações e tom do livro originais devem ser preservados.
 - PROIBIDO arte gerada por IA: usar SOMENTE imagens originais em
   /assets/*.webp (dragons, knights, pawns, capas, etc.).
 - Tom: suave, acolhedor, sem culpa, sem julgamento; linguagem simples.
-- Público: crianças/adolescentes; acessível (contraste, foco visível,
-  reduced motion/calm mode, fonte ampliável, áudio opcional, sem pop-ups
-  invasivos, sem leitura obrigatória longa).
+- Publico: criancas/adolescentes; acessivel (contraste, foco visivel,
+  reduced motion/calm mode, fonte ampliavel, audio opcional, sem pop-ups
+  invasivos, sem leitura obrigatoria longa).
 - Responsivo (360/390/768/1440 px, 125% de texto), Android/iOS/desktop.
-- Sem backend/login; persistência apenas local (localStorage).
+- Sem backend/login; persistencia apenas local (localStorage).
 
-ESTADO ATUAL DO CÓDIGO
+ESTADO ATUAL DO CODIGO
 ----------------------
 - Repo: /home/infra/Documentos/Pessoal/APPWEB-Menina-do--sotao
-- Branch atual: carta-na-manga  (HEAD: 933cb44 "Jogo 8: respiração com chama na boca e contagem automática do exército")
-- main está em 914d139 (correção de imagens). NÃO sobrescrever o que já está pronto no GitHub.
+- Branch atual: carta-na-manga  (HEAD: c3cbd78 "Jogo 8: nova animacao de respiracao — bola de fogo + boca abrindo/fechando")
+- main esta em 914d139 (correcao de imagens). NAO sobrescrever o que ja esta pronto no GitHub.
 - Branch carta-na-manga = jogos 1 e 7 + melhorias recentes; main = jogos 6 e 8.
 
-JOGOS JÁ IMPLEMENTADOS (com mecânicas e IDs-chave)
+JOGOS JA IMPLEMENTADOS (com mecanicas e IDs-chave)
 ------------------------------------------------
 1) "Quem sou eu?" (#jogo-1, dialog id game1)
    - Passos: intro -> gostos/emocoes/qualidades/medos/sonhos -> retrato -> finish
    - Tags por grupo; storage: lele:v1:autorretrato.
    - Footer: Continuar / Guardar.
 
-6) "Quais são meus dragões?" (#jogo-6, dialog id game6)
-   - Nomes/emocoes como dragões; classificar tamanho (grande/media/pequeno).
+6) "Quais sao meus dragoes?" (#jogo-6, dialog id game6)
+   - Nomes/emocoes como dragoes; classificar tamanho (grande/media/pequeno).
    - Storage: lele:v1:dragons.
 
-7) "Como derrotar meus dragões?" (#jogo-7, dialog id game7)
+7) "Como derrotar meus dragoes?" (#jogo-7, dialog id game7)
    - Tabuleiro de batalha; desafio no x0; die; cards; journey bar;
      card veil/back (#game7CardVeil, #game7CardBackImg, #game7CardPanel);
      stats, position, board, die, live. Storage: lele:v1:batalha.
@@ -88,16 +88,16 @@ JOGOS JÁ IMPLEMENTADOS (com mecânicas e IDs-chave)
    - Passos: intro -> choose -> box -> (breathing|counting|bloquinho) -> finish
    - Ferramentas (TOOL8_TOOLS): breath, count, talk, music, pause, write + custom.
    - Caixa: sockets (#game8Crate, #game8CrateCount "N de 6", #game8CrateSockets, #game8CrateCustoms), footer #game8Save.
-   - Prática (botões aparecem só se a ferramenta estiver na caixa):
-     - #game8Breathe: respiração com dragão (#game8BreathStage phase-in/phase-out,
+   - Pratica (botoes aparecem so se a ferramenta estiver na caixa):
+     - #game8Breathe: respiracao com dragao (#game8BreathStage phase-in/phase-out,
        #game8BreathCue, #game8BreathRound "Rodada X de 2").
-       Fases: inspire 3s (phase-in: dragão escala 1.09 + brilho na barriga),
-       segure 2s, solte 4s (phase-out: brilho some, FOGO ESCALA 1 com origin na base
-       = chama que sobe da boca; sfx growl). 2 rodadas.
-     - #game8Count: CONTAGEM AUTOMÁTICA (última mudança, commit 933cb44):
+       Fases: inspire 3s (phase-in: dragao escala 1.09 + brilho na barriga + boca abre levemente + fireball sobe),
+       segure 2s, solte 4s (phase-out: brilho some, fireball desce e escala 1.3 = bola de fogo pulando,
+       boca fecha levemente; sfx growl). 2 rodadas.
+     - #game8Count: CONTAGEM AUTOMATICA (ultima mudança, commit c3cbd78):
        sem tambor/clique. setInterval 1000ms; a cada segundo um guerreiro
        aparece (cumulativo: 1 no 1º, 2 no 2º... 10 no 10º; slots #game8ArmySlots;
-       #game8ArmyNumber live). No fim: "EXÉRCIO COMPLETO!" + volta sozinho p/ caixa.
+       #game8ArmyNumber live). No fim: "EXERCIO COMPLETO!" + volta sozinho p/ caixa.
      - #game8Music: link <a id="game8Music" href="https://www.youtube.com/results?search_query="
        target="_blank" rel="noopener">; nota #game8MusicNote ("Veja junto de um adulto").
      - #game8Write: bloquinho (#game8Notebook, #game8NotebookDate, #game8NotebookSave,
@@ -109,13 +109,13 @@ JOGOS JÁ IMPLEMENTADOS (com mecânicas e IDs-chave)
      #game8CrateCustoms, #game8BreathRound, #game8Breathe, #game8BreathSkip, #game8ConfettiStage,
      #game8BreathStage, #game8BreathCue, #game8Count, #game8ArmySlots, #game8ArmyNumber.
 
-FLUXO DE TRABALHO (já combinado com o dono)
+FLUXO DE TRABALHO (ja combinado com o dono)
 ----------------------------------------
 - Um jogo por vez: implementar -> testar (Firefox headless, diag) -> commit ->
-  enviar link local pro dono -> feedback -> próximo jogo.
-- Último ciclo: jogos 6, 7, 8 e 1 melhorados (4º ciclo encerrado; commits
-  cf18071, 0296dc3, 10154c7, 8c51b3d / 933cb44).
-- Não alterar o que já está funcionando/aceito no GitHub sem novo feedback.
+  enviar link local pro dono -> feedback -> proximo jogo.
+- Ultimo ciclo: jogos 6, 7, 8 e 1 melhorados (4º ciclo encerrado; commits
+  cf18071, 0296dc3, 10154c7, 8c51b3d / c3cbd78).
+- Nao alterar o que ja esta funcionando/aceito no GitHub sem novo feedback.
 
 COMO TESTAR LOCALLY
 -------------------
@@ -125,9 +125,9 @@ COMO TESTAR LOCALLY
 O QUE FALTA
 -----------
 - Jogo 2 "O que eu preciso agora?" (card #game2, draft): quiz gentil para
-  descobrir o que o coração pede hoje; art: assets/lele-bed.webp.
+  descobrir o que o coracao pede hoje; art: assets/lele-bed.webp.
 
 ---------------------------------------------------------------------
-ANTES DE CONTINUAR: responder ao dono se a mudança pedida é possível;
+ANTES DE CONTINUAR: responder ao dono se a mudança pedida e possivel;
 se sim, implementar, testar, commitar e avisar.
 ---------------------------------------------------------------------
