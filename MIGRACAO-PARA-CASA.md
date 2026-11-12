@@ -67,7 +67,7 @@ APPWEB-Menina-do--sotao/
 │   ├── gerar-imagens.py        ← gera imagens com IA (Pollinations)
 │   ├── gerar-site-publico.py   ← monta a versão pública (só 1 e 2)
 │   └── refs/                   ← imagens do livro usadas como referência
-├── site-publico/       ← o que você publica no GitHub Pages (gerado)
+├── ../menina-do-sotao-site/  ← versão pública (gerada, fora do projeto)
 ├── CONTINUA-EM-CASA.txt    ← instruções para continuar o projeto
 ├── GUIA-GITHUB-RAPIDO.md
 └── .git/               ← histórico do Git (backup)
@@ -185,16 +185,20 @@ No notebook (em qualquer um dos dois):
 
 ```bash
 cd ~/Documentos/Pessoal/APPWEB-Menina-do--sotao
-python3 tools/gerar-site-publico.py --jogos 1,2
+python3 tools/gerar-site-publico.py --jogos 1,2 --saida ../menina-do-sotao-site
 ```
 
-Isso cria a pasta **`site-publico/`** com:
+Isso cria a pasta **`../menina-do-sotao-site`** (irmã do projeto) com:
 - só os jogos **1** e **2** (o código dos outros é removido de verdade)
 - os cartões dos outros jogos escondidos, com a nota *"Mais jogos em breve"*
 - `config.js` já configurado com `jogosPublicos: ['1', '2']`
 
+> O `--saida` é importante: o site público é gerado **fora** da pasta do
+> projeto, para não criar um repositório Git aninhado nem mexer no que já
+> está funcionando.
+>
 > Se um dia quiser publicar mais jogos (ex.: 1, 2 e 5), é só:
-> `python3 tools/gerar-site-publico.py --jogos 1,2,5`
+> `python3 tools/gerar-site-publico.py --jogos 1,2,5 --saida ../menina-do-sotao-site`
 
 ### 4.2 Criar o repositório público no GitHub
 
@@ -210,7 +214,7 @@ Isso cria a pasta **`site-publico/`** com:
 
 1. Abra o repositório novo no GitHub
 2. Clique **uploading an existing file**
-3. **Arraste a pasta `site-publico/` inteira** (ou o conteúdo dela) para a janela
+3. **Arraste o conteúdo da pasta `../menina-do-sotao-site`** (ou o conteúdo dela) para a janela
 4. Commit em **"Site público — jogos 1 e 2"**
 
 > O GitHub não aceita arrastar uma pasta com subpastas em alguns navegadores. Se
@@ -243,8 +247,8 @@ Esse é o **link para apresentar o projeto**. ✅
 
 ```bash
 cd ~/Documentos/Pessoal/APPWEB-Menina-do-sotao
-python3 tools/gerar-site-publico.py --jogos 1,2
-cd site-publico
+python3 tools/gerar-site-publico.py --jogos 1,2 --saida ../menina-do-sotao-site
+cd ../menina-do-sotao-site
 git add .
 git commit -m "Atualização do site público"
 git push
@@ -395,7 +399,7 @@ a versão antiga e você achar que o site está quebrado.
 - [ ] `git log` funciona no notebook pessoal
 - [ ] `python3 -m http.server 8123` abre o site localmente
 - [ ] Repositório **privado** no GitHub com o projeto completo (backup)
-- [ ] `python3 tools/gerar-site-publico.py --jogos 1,2` gera o `site-publico/`
+- [ ] `python3 tools/gerar-site-publico.py --jogos 1,2 --saida ../menina-do-sotao-site`
 - [ ] Repositório **público** no GitHub com o conteúdo do `site-publico/`
 - [ ] GitHub Pages ligado → link `https://SEU_USUARIO.github.io/menina-do-sotao-site/`
 - [ ] Link testado no celular (Android/iOS)
