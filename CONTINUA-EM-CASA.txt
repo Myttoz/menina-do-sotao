@@ -23,6 +23,7 @@ CONTINUA EM CASA — passos + prompt para o proximo chat
       http://localhost:8123/#jogo-2   -> Jogo 2 "O que eu preciso agora?" (quiz)
       http://localhost:8123/#jogo-3   -> Jogo 3 "A chave do sotao" (casa da confianca)
       http://localhost:8123/#jogo-4   -> Jogo 4 "O que tem em meu sotao?" (caixinha)
+      http://localhost:8123/#jogo-5   -> Jogo 5 "Recadinho do Coracao" (cartas)
       http://localhost:8123/#jogo-6   -> Jogo 6 "Quais são meus dragões?"
       http://localhost:8123/#jogo-7   -> Jogo 7 "Como derrotar meus dragões?"
       http://localhost:8123/#jogo-8   -> Jogo 8 "Caixa de ferramentas"
@@ -105,6 +106,22 @@ ESTADO ATUAL DO CODIGO
   (com `word` para a frase) e GAME4_CORES; deep link #jogo-4.
   DICA DE DIAG: um <dialog> modal aberto num iframe bloqueia os outros
   frames da pagina de teste — rode uma largura por execucao.
+  Jogo 5 "Recadinho do Coracao" implementado (Atividade 5 do livro):
+  intro com a ILUSTRACAO ORIGINAL do livro (assets/recadinho-livro.webp,
+  a Lele fazendo um coracao com as maos, pagina 15) + a frase do livro;
+  passo 1 "para quem e?" (digita o nome ou toca em chips: Mãe, Pai, Vovo,
+  Avo, Tia, Tio, Amiga, Amigo, Professora, Colega); passo 2 tipo
+  (Carinho / Admiracao / Agradecimento, cada um com 4 frases sugeridas);
+  passo 3 escreve o recadinho (ate 180 caracteres, contador) -> o
+  cartao aparece em formato de coracao com "Para X", a mensagem e
+  "De <nome do perfil>"; "Entregar" guarda em lele:v1:recadinhos
+  (= array [{id, para, tipo, texto, criadoEm}]) e mostra a colecao.
+  Botao "Imprimir recadinhos" usa window.print() com CSS de impressao
+  (body.printing-gifts) para a familia imprimir e entregar. Itens da
+  colecao podem ser apagados com confirmacao em 2 cliques.
+  Ilustracoes: assets/ai/recadinho-{carinho,admiracao,agradecimento}.webp
+  (IA). IDs: #game5, #game5Card, #game5List, #game5Message;
+  constantes GAME5_TYPES; deep link #jogo-5.
   Jogo 2 "O que eu preciso agora?" implementado
   (quiz do livro, Atividade 2: 5 perguntas A-E; resultado = necessidade emocional
   dominante: A Vinculo / B Autonomia / C Limites / D Emocoes / E Lazer;

@@ -3381,3 +3381,189 @@ body.calm .person-chip { animation: none !important; }
 }
 
 body.calm .attic-box-item { animation: none !important; }
+
+/* Jogo 5 · Recadinho do Coração */
+.chips-wrap { flex-wrap: wrap; }
+.gift-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin: 14px 0 10px;
+}
+.gift-type {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  padding: 12px 10px 14px;
+  border: 1.5px solid rgba(102, 43, 117, .16);
+  border-radius: 18px;
+  background: var(--cream-2);
+  color: var(--plum);
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform .15s, border-color .15s, box-shadow .15s, background .15s;
+}
+.gift-type img {
+  width: 100%;
+  max-width: 128px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1.5px solid rgba(102, 43, 117, .1);
+}
+.gift-type strong {
+  font-family: 'Baloo 2', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+.gift-type-desc {
+  font-size: .8rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--plum-soft);
+  text-align: center;
+}
+.gift-type:hover,
+.gift-type:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--gift-color, var(--gold-deep));
+  box-shadow: 0 6px 14px rgba(102, 43, 117, .16);
+}
+.gift-type:focus-visible { outline: 3px solid var(--teal-bright); outline-offset: 2px; }
+.gift-type[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--gift-color) 18%, var(--cream-2));
+  border-color: var(--gift-color);
+  box-shadow: 0 0 0 2px var(--gift-color) inset;
+}
+
+.gift-card {
+  position: relative;
+  margin: 16px 0 12px;
+  padding: 18px;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--gift-color, #C082A9) 16%, var(--cream-2));
+  border: 2px solid var(--gift-color, #C082A9);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.gift-card::before {
+  content: '♥';
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2.4rem;
+  color: var(--gift-color, #C082A9);
+  text-shadow: 0 3px 6px rgba(102, 43, 117, .2);
+}
+.gift-card-art {
+  width: 116px;
+  height: 116px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 2px solid rgba(255, 255, 255, .8);
+  box-shadow: 0 4px 12px rgba(102, 43, 117, .18);
+  margin-bottom: 8px;
+}
+.gift-card-body { display: grid; gap: 6px; }
+.gift-card-to { margin: 0; font-size: .9rem; font-weight: 700; color: var(--plum-soft); }
+.gift-card-to strong { color: var(--plum); }
+.gift-card-text {
+  margin: 0;
+  font-family: 'Baloo 2', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--plum);
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .72);
+}
+.gift-card-from { margin: 0; font-size: .84rem; font-weight: 700; color: var(--plum-soft); }
+.gift-card-from strong { color: var(--plum); }
+
+.gift-list { display: grid; gap: 12px; margin: 14px 0 10px; }
+.gift-item {
+  display: grid;
+  grid-template-columns: 62px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 18px;
+  border: 1.5px solid var(--gift-color, rgba(102, 43, 117, .16));
+  background: color-mix(in srgb, var(--gift-color, #C082A9) 10%, var(--cream-2));
+  animation: chipIn .3s ease backwards;
+}
+.gift-item img {
+  width: 62px;
+  height: 62px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1.5px solid rgba(102, 43, 117, .12);
+}
+.gift-item-body { display: grid; gap: 2px; min-width: 0; }
+.gift-item-to { margin: 0; font-size: .8rem; font-weight: 700; color: var(--plum-soft); }
+.gift-item-text {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--plum);
+  overflow-wrap: anywhere;
+}
+.gift-item-kind {
+  justify-self: start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--gift-color, #C082A9);
+  color: #fff;
+  font-size: .68rem;
+  font-weight: 700;
+}
+.gift-remove {
+  border: none;
+  background: rgba(102, 43, 117, .1);
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: .74rem;
+  font-weight: 700;
+  color: var(--plum-soft);
+  cursor: pointer;
+}
+.gift-remove.confirm { background: #B94A48; color: #fff; }
+.gift-remove:focus-visible { outline: 2px solid var(--teal-bright); outline-offset: 1px; }
+
+#game5Message {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid rgba(102, 43, 117, .3);
+  border-radius: 14px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--plum);
+  resize: vertical;
+}
+#game5Message:focus-visible { outline: 3px solid var(--teal-bright); outline-offset: 2px; }
+
+/* Impressão dos recadinhos: só os cartões saem na impressora */
+@media print {
+  body.printing-gifts * { visibility: hidden !important; }
+  body.printing-gifts #game5 .game-step[data-step="colecao"],
+  body.printing-gifts #game5 .gift-list,
+  body.printing-gifts #game5 .gift-list * { visibility: visible !important; }
+  body.printing-gifts #game5 .game-shell,
+  body.printing-gifts #game5 .game-body { position: static !important; overflow: visible !important; }
+  body.printing-gifts #game5 .gift-list { display: block !important; }
+  body.printing-gifts #game5 .gift-item { break-inside: avoid; page-break-inside: avoid; }
+  body.printing-gifts #game5 .gift-remove { display: none !important; }
+}
+
+@media (max-width: 680px) {
+  .gift-type img { max-width: 104px; }
+  .gift-item { grid-template-columns: 50px 1fr; grid-template-areas: "art body" "remove remove"; }
+  .gift-item img { width: 50px; height: 50px; }
+  .gift-remove { justify-self: start; }
+}

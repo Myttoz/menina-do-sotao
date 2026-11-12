@@ -221,7 +221,7 @@ $$('input[name="avatar"]').forEach((input) => {
    Quando um jogo for implementado, basta adicionar o número em playableGames.
    -------------------------------------------------------------------------- */
 
-const playableGames = new Set(['1', '2', '3', '4', '6', '7', '8']);
+const playableGames = new Set(['1', '2', '3', '4', '5', '6', '7', '8']);
 
 $$('.game-card').forEach((card) => {
   card.addEventListener('click', (event) => {
@@ -427,6 +427,7 @@ $$('[data-close-game]').forEach((button) => {
     closeGame2();
     closeGame3();
     closeGame4();
+    closeGame5();
     closeGame6();
     closeGame7();
     closeGame8();
@@ -2112,6 +2113,375 @@ game4SavedBtn.addEventListener('click', () => {
 });
 
 /* --------------------------------------------------------------------------
+   Jogo 5 · Recadinho do Coração
+   Atividade 5 do livro: escrever recadinhos de carinho, admiração ou
+   agradecimento para pessoas importantes. Guardado só no aparelho.
+   -------------------------------------------------------------------------- */
+
+const game5 = $('#game5');
+const game5Body = $('#game5Body');
+const game5Steps = $$('.game-step', game5);
+const game5Progress = $('#game5Progress');
+const game5Status = $('#game5Status');
+const game5SavedBtn = $('#game5SavedBtn');
+const game5SavedCount = $('#game5SavedCount');
+const game5NameInput = $('#game5NameInput');
+const game5NameError = $('#game5NameError');
+const game5Types = $('#game5Types');
+const game5Suggestions = $('#game5Suggestions');
+const game5Message = $('#game5Message');
+const game5Counter = $('#game5Counter');
+const game5TextError = $('#game5TextError');
+const game5CardArt = $('#game5CardArt');
+const game5CardPara = $('#game5CardPara');
+const game5CardText = $('#game5CardText');
+const game5CardFrom = $('#game5CardFrom');
+const game5List = $('#game5List');
+const game5CollectionLead = $('#game5CollectionLead');
+const game5ConfettiStage = $('#game5ConfettiStage');
+
+const GAME5_TYPES = {
+  carinho: {
+    label: 'Carinho',
+    art: 'recadinho-carinho',
+    color: '#C082A9',
+    desc: 'Dizer o que você sente por essa pessoa.',
+    suggestions: [
+      'Obrigado(a) por estar comigo.',
+      'Você me faz sorrir.',
+      'Gosto muito de você.',
+      'Adoro estar com você.'
+    ]
+  },
+  admiracao: {
+    label: 'Admiração',
+    art: 'recadinho-admiracao',
+    color: '#8A5B8E',
+    desc: 'Dizer o que você admira nessa pessoa.',
+    suggestions: [
+      'Você é muito especial para mim.',
+      'Admiro muito a sua força.',
+      'Você me faz querer ser melhor.',
+      'Gosto de como você é.'
+    ]
+  },
+  agradecimento: {
+    label: 'Agradecimento',
+    art: 'recadinho-agradecimento',
+    color: '#7FB5B5',
+    desc: 'Agradecer por algo que essa pessoa fez.',
+    suggestions: [
+      'Obrigado(a) por me ajudar.',
+      'Obrigado(a) por ouvir quando eu precisei.',
+      'Valeu por ficar comigo.',
+      'Obrigado(a) por cuidar de mim.'
+    ]
+  }
+};
+
+let recadinhos = store.get('recadinhos', []);
+if (!Array.isArray(recadinhos)) recadinhos = [];
+let game5Para = '';
+let game5Tipo = '';
+let game5RemoveTimer;
+
+function setGame5Step(step) {
+  game5Steps.forEach((section) => {
+    section.hidden = section.dataset.step !== step;
+  });
+
+  const showProgress = step === 'para' || step === 'tipo' || step === 'texto';
+  game5Progress.hidden = !showProgress;
+  if (showProgress) {
+    const active = step === 'para' ? 1 : step === 'tipo' ? 2 : 3;
+    $$('span', game5Progress).forEach((bar, index) => {
+      bar.classList.toggle('on', index < active);
+    });
+  }
+
+  game5Body.scrollTop = 0;
+  const heading = $('.game-step:not([hidden]) h2', game5);
+  if (heading) heading.focus({ preventScroll: true });
+  if (step === 'para') setTimeout(() => game5NameInput.focus({ preventScroll: true }), 60);
+}
+
+function updateGame5SavedButton() {
+  game5SavedBtn.hidden = recadinhos.length === 0;
+  game5SavedCount.textContent = recadinhos.length ? `(${recadinhos.length})` : '';
+}
+
+function renderGame5Types() {
+  game5Types.innerHTML = '';
+  Object.keys(GAME5_TYPES).forEach((id) => {
+    const type = GAME5_TYPES[id];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'gift-type';
+    button.dataset.type = id;
+    button.setAttribute('aria-pressed', game5Tipo === id ? 'true' : 'false');
+    button.style.setProperty('--gift-color', type.color);
+
+    const art = document.createElement('img');
+    art.src = `assets/ai/${type.art}.webp`;
+    art.alt = '';
+    art.loading = 'lazy';
+
+    const title = document.createElement('strong');
+    title.textContent = type.label;
+    const desc = document.createElement('span');
+    desc.className = 'gift-type-desc';
+    desc.textContent = type.desc;
+
+    button.append(art, title, desc);
+    button.addEventListener('click', () => {
+      game5Tipo = id;
+      sfx('choose');
+      renderGame5Types();
+    });
+    game5Types.appendChild(button);
+  });
+}
+
+function renderGame5Suggestions() {
+  game5Suggestions.innerHTML = '';
+  if (!game5Tipo) return;
+  GAME5_TYPES[game5Tipo].suggestions.forEach((phrase) => {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'chip';
+    chip.textContent = phrase;
+    chip.addEventListener('click', () => {
+      game5Message.value = phrase;
+      game5TextError.hidden = true;
+      updateGame5Counter();
+      game5Message.focus();
+      sfx('choose');
+    });
+    game5Suggestions.appendChild(chip);
+  });
+}
+
+function updateGame5Counter() {
+  game5Counter.textContent = `${game5Message.value.length} de 180`;
+}
+
+function senderName() {
+  const profile = store.get('profile', null);
+  if (profile && profile.name) return profile.name;
+  return 'Você';
+}
+
+function renderGame5Card() {
+  const type = GAME5_TYPES[game5Tipo];
+  game5CardArt.src = `assets/ai/${type.art}.webp`;
+  game5CardArt.alt = `Ilustração de ${type.label.toLowerCase()}`;
+  game5CardPara.textContent = game5Para;
+  game5CardText.textContent = game5Message.value;
+  game5CardFrom.textContent = senderName();
+  const card = $('#game5Card');
+  card.style.setProperty('--gift-color', type.color);
+}
+
+function renderGame5List() {
+  game5List.innerHTML = '';
+  updateGame5SavedButton();
+
+  if (!recadinhos.length) {
+    game5CollectionLead.textContent = 'Nenhum recadinho por aqui ainda. Que tal escrever o primeiro?';
+    return;
+  }
+  game5CollectionLead.textContent = recadinhos.length === 1
+    ? 'Você entregou 1 recadinho. Que alegria!'
+    : `Você entregou ${recadinhos.length} recadinhos. Cada um com uma mensagem boa!`;
+
+  recadinhos.forEach((gift, index) => {
+    const type = GAME5_TYPES[gift.tipo] || GAME5_TYPES.carinho;
+    const item = document.createElement('article');
+    item.className = 'gift-item';
+    item.style.animationDelay = `${index * 70}ms`;
+    item.style.setProperty('--gift-color', type.color);
+
+    const art = document.createElement('img');
+    art.src = `assets/ai/${type.art}.webp`;
+    art.alt = '';
+    art.loading = 'lazy';
+
+    const body = document.createElement('div');
+    body.className = 'gift-item-body';
+    const to = document.createElement('p');
+    to.className = 'gift-item-to';
+    to.textContent = `Para ${gift.para}`;
+    const text = document.createElement('p');
+    text.className = 'gift-item-text';
+    text.textContent = gift.texto;
+    const kind = document.createElement('span');
+    kind.className = 'gift-item-kind';
+    kind.textContent = type.label;
+    body.append(to, text, kind);
+
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'gift-remove';
+    remove.textContent = 'Apagar';
+    remove.setAttribute('aria-label', `Apagar recadinho para ${gift.para}`);
+    remove.addEventListener('click', () => handleGame5Remove(gift.id, remove));
+
+    item.append(art, body, remove);
+    game5List.appendChild(item);
+  });
+}
+
+function handleGame5Remove(id, button) {
+  if (!button.classList.contains('confirm')) {
+    button.classList.add('confirm');
+    button.textContent = 'Confirmar?';
+    clearTimeout(game5RemoveTimer);
+    game5RemoveTimer = setTimeout(() => {
+      button.classList.remove('confirm');
+      button.textContent = 'Apagar';
+    }, 4000);
+    return;
+  }
+  recadinhos = recadinhos.filter((gift) => gift.id !== id);
+  store.set('recadinhos', recadinhos);
+  renderGame5List();
+  game5Status.textContent = 'Recadinho apagado.';
+}
+
+function startGame5() {
+  game5Para = '';
+  game5Tipo = '';
+  game5Message.value = '';
+  game5NameInput.value = '';
+  game5NameError.hidden = true;
+  game5TextError.hidden = true;
+  updateGame5Counter();
+  renderGame5Types();
+  renderGame5Suggestions();
+  setGame5Step('para');
+}
+
+function openGame5() {
+  if (!game5 || game5.open) return;
+  game5ReturnFocus = document.activeElement;
+  updateGame5SavedButton();
+  game5.showModal();
+  document.body.classList.add('game-open');
+  setGame5Step('intro');
+}
+
+function closeGame5() {
+  if (game5 && game5.open) game5.close();
+}
+
+game5.addEventListener('close', () => {
+  document.body.classList.remove('game-open');
+  document.body.classList.remove('printing-gifts');
+  if (location.hash === '#jogo-5') {
+    history.replaceState(null, '', `${location.pathname}${location.search}#jogos`);
+  }
+  if (game5ReturnFocus && typeof game5ReturnFocus.focus === 'function') {
+    game5ReturnFocus.focus({ preventScroll: true });
+  }
+});
+
+game5.addEventListener('click', (event) => {
+  if (event.target === game5) closeGame5();
+});
+
+$('[data-game5-start]', game5).addEventListener('click', startGame5);
+
+$$('#game5 .chip[data-name]').forEach((chip) => {
+  chip.addEventListener('click', () => {
+    game5NameInput.value = chip.dataset.name;
+    game5NameError.hidden = true;
+    sfx('choose');
+  });
+});
+
+game5NameInput.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    $('#game5ParaNext').click();
+  }
+});
+
+$('#game5ParaNext').addEventListener('click', () => {
+  const name = game5NameInput.value.trim().slice(0, 24);
+  if (!name) {
+    game5NameError.hidden = false;
+    game5NameInput.focus();
+    return;
+  }
+  game5NameError.hidden = true;
+  game5Para = name;
+  renderGame5Types();
+  setGame5Step('tipo');
+});
+
+$('#game5TipoNext').addEventListener('click', () => {
+  if (!game5Tipo) {
+    game5Status.textContent = 'Escolha um tipo de recadinho.';
+    return;
+  }
+  renderGame5Suggestions();
+  updateGame5Counter();
+  setGame5Step('texto');
+});
+
+game5Message.addEventListener('input', () => {
+  updateGame5Counter();
+  if (game5Message.value.trim()) game5TextError.hidden = true;
+});
+
+$('#game5TextNext').addEventListener('click', () => {
+  const text = game5Message.value.trim().slice(0, 180);
+  if (!text) {
+    game5TextError.hidden = false;
+    game5Message.focus();
+    return;
+  }
+  game5TextError.hidden = true;
+  game5Message.value = text;
+  renderGame5Card();
+  setGame5Step('cartao');
+});
+
+$('#game5Deliver').addEventListener('click', () => {
+  recadinhos.unshift({
+    id: `g${Date.now()}`,
+    para: game5Para,
+    tipo: game5Tipo,
+    texto: game5Message.value,
+    criadoEm: new Date().toISOString()
+  });
+  store.set('recadinhos', recadinhos);
+  updateGame5SavedButton();
+  setGame5Step('finish');
+  sfx('win');
+  spawnConfetti('game5ConfettiStage', ['#E98AA0', '#C082A9', '#8A5B8E', '#E8C05A', '#F3B6C8']);
+});
+
+$('#game5CardNew').addEventListener('click', startGame5);
+$('#game5NewCard').addEventListener('click', startGame5);
+
+$('#game5SeeCollection').addEventListener('click', () => {
+  renderGame5List();
+  setGame5Step('colecao');
+});
+
+$('#game5Print').addEventListener('click', () => {
+  renderGame5List();
+  document.body.classList.add('printing-gifts');
+  setTimeout(() => window.print(), 120);
+});
+
+game5SavedBtn.addEventListener('click', () => {
+  renderGame5List();
+  setGame5Step('colecao');
+});
+
+/* --------------------------------------------------------------------------
    Jogo 7 · Como derrotar meus dragões?
    Tabuleiro de 60 casas, dado e cartas (Atividade 7 do livro).
    Regra do livro: PAR -> carta Identificando; ÍMPAR -> Derrotando;
@@ -2531,12 +2901,19 @@ function syncGame2FromHash() {
 function syncGame3FromHash() {
   if (location.hash === '#jogo-3') openGame3();
 if (location.hash === '#jogo-4') openGame4();
+if (location.hash === '#jogo-5') openGame5();
   else if (game3.open) closeGame3();
 }
 
 function syncGame4FromHash() {
   if (location.hash === '#jogo-4') openGame4();
+if (location.hash === '#jogo-5') openGame5();
   else if (game4.open) closeGame4();
+}
+
+function syncGame5FromHash() {
+  if (location.hash === '#jogo-5') openGame5();
+  else if (game5.open) closeGame5();
 }
 
 function syncGamesFromHash() {
@@ -2544,6 +2921,7 @@ function syncGamesFromHash() {
   syncGame2FromHash();
   syncGame3FromHash();
   syncGame4FromHash();
+  syncGame5FromHash();
   syncGame6FromHash();
   syncGame7FromHash();
   syncGame8FromHash();
@@ -2554,11 +2932,13 @@ updateGame1SavedButton();
 updateGame2SavedButton();
 updateGame3SavedButton();
 updateGame4SavedButton();
+updateGame5SavedButton();
 updateGame8SavedButton();
 if (location.hash === '#jogo-1') openGame1();
 if (location.hash === '#jogo-2') openGame2();
 if (location.hash === '#jogo-3') openGame3();
 if (location.hash === '#jogo-4') openGame4();
+if (location.hash === '#jogo-5') openGame5();
 if (location.hash === '#jogo-7') openGame7();
 if (location.hash === '#jogo-8') openGame8();
 

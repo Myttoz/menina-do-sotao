@@ -174,7 +174,7 @@
           </div>
         </a>
 
-        <a class="game-card tint-pink" data-game="5" href="#jogos">
+        <a class="game-card tint-pink" data-game="5" href="#jogo-5">
           <div class="card-inner">
             <div class="card-art">
               <span class="card-num">5</span>
@@ -1261,6 +1261,140 @@
         </section>
 
         <p class="sr-only" id="game4Status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="game-dialog" id="game5" aria-labelledby="game5Title">
+    <div class="game-shell">
+      <div class="game-top">
+        <div class="game-top-row">
+          <span class="game-kicker">Jogo 5 · Atividade do livro</span>
+          <button class="game-close" type="button" data-close-game aria-label="Fechar o jogo">
+            <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+          </button>
+        </div>
+        <div class="game-progress" id="game5Progress" aria-hidden="true" hidden>
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div class="game-body" id="game5Body">
+        <section class="game-step" data-step="intro">
+          <figure class="storybook-frame" aria-hidden="true">
+            <img src="assets/recadinho-livro.webp" alt="">
+            <figcaption>Do livro “A Menina do Sótão”</figcaption>
+          </figure>
+          <p class="game-eyebrow">Mensagens especiais</p>
+          <h2 id="game5Title" tabindex="-1">Recadinho do Coração</h2>
+          <p class="game-lead">Os corações e cartões em branco servem para enviar mensagens especiais a pessoas importantes.</p>
+          <p class="game-lead quote-book">“Escreva o que você sente e deixe o recadinho em um lugar onde a pessoa possa encontrar.”</p>
+          <div class="game-actions">
+            <button class="btn btn-primary" type="button" data-game5-start>Escrever um recadinho</button>
+            <button class="btn btn-secondary" type="button" id="game5SavedBtn" data-game5-saved hidden>Ver meus recadinhos <span id="game5SavedCount"></span></button>
+            <button class="btn btn-ghost" type="button" data-close-game>Agora não</button>
+          </div>
+          <p class="game-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg> Seus recadinhos ficam guardados só neste aparelho.</p>
+        </section>
+
+        <section class="game-step" data-step="para" hidden>
+          <button class="game-back" type="button" data-game5-back="intro">← Voltar</button>
+          <p class="game-eyebrow">Passo 1 de 3</p>
+          <h2 tabindex="-1">Para quem é o recadinho?</h2>
+          <p class="game-lead">Escolha o nome de uma pessoa importante para você.</p>
+          <div class="game-form">
+            <label class="field-label" for="game5NameInput">Nome (ou como você chama essa pessoa)</label>
+            <input type="text" id="game5NameInput" maxlength="24" autocomplete="off" placeholder="Ex.: Mãe, Vovó, Miguel…">
+            <p class="game-error" id="game5NameError" role="alert" hidden>Escreva um nome para continuar.</p>
+          </div>
+          <p class="group-label">Ou toque em um nome</p>
+          <div class="chips" id="game5QuickNames">
+            <button type="button" class="chip" data-name="Mãe">Mãe</button>
+            <button type="button" class="chip" data-name="Pai">Pai</button>
+            <button type="button" class="chip" data-name="Vovó">Vovó</button>
+            <button type="button" class="chip" data-name="Avô">Avô</button>
+            <button type="button" class="chip" data-name="Tia">Tia</button>
+            <button type="button" class="chip" data-name="Tio">Tio</button>
+            <button type="button" class="chip" data-name="Amiga">Amiga</button>
+            <button type="button" class="chip" data-name="Amigo">Amigo</button>
+            <button type="button" class="chip" data-name="Professora">Professora</button>
+            <button type="button" class="chip" data-name="Colega">Colega</button>
+          </div>
+          <div class="game-actions">
+            <button class="btn btn-primary" type="button" id="game5ParaNext">Continuar</button>
+          </div>
+        </section>
+
+        <section class="game-step" data-step="tipo" hidden>
+          <button class="game-back" type="button" data-game5-back="para">← Voltar</button>
+          <p class="game-eyebrow">Passo 2 de 3</p>
+          <h2 tabindex="-1">Que tipo de recadinho?</h2>
+          <p class="game-lead">Escolha o que você quer dizer com o coração.</p>
+          <div class="gift-options" id="game5Types"></div>
+          <div class="game-actions">
+            <button class="btn btn-primary" type="button" id="game5TipoNext">Continuar</button>
+          </div>
+        </section>
+
+        <section class="game-step" data-step="texto" hidden>
+          <button class="game-back" type="button" data-game5-back="tipo">← Voltar</button>
+          <p class="game-eyebrow">Passo 3 de 3</p>
+          <h2 tabindex="-1">O que você quer escrever?</h2>
+          <p class="game-lead">Você pode escrever com as suas palavras ou tocar em uma sugestão para começar.</p>
+          <div class="chips chips-wrap" id="game5Suggestions"></div>
+          <div class="game-form">
+            <label class="field-label" for="game5Message">Seu recadinho</label>
+            <textarea id="game5Message" rows="3" maxlength="180" placeholder="Escreva aqui…"></textarea>
+            <p class="game-hint" id="game5Counter">0 de 180</p>
+            <p class="game-error" id="game5TextError" role="alert" hidden>Escreva alguma coisa antes de entregar.</p>
+          </div>
+          <div class="game-actions">
+            <button class="btn btn-primary" type="button" id="game5TextNext">Ver meu recadinho</button>
+          </div>
+        </section>
+
+        <section class="game-step" data-step="cartao" hidden>
+          <p class="game-eyebrow">Seu recadinho</p>
+          <h2 tabindex="-1">Pronto para entregar!</h2>
+          <div class="gift-card" id="game5Card">
+            <img class="gift-card-art" id="game5CardArt" src="assets/ai/recadinho-carinho.webp" alt="">
+            <div class="gift-card-body">
+              <p class="gift-card-to">Para <strong id="game5CardPara">…</strong></p>
+              <p class="gift-card-text" id="game5CardText">…</p>
+              <p class="gift-card-from">De <strong id="game5CardFrom">…</strong></p>
+            </div>
+          </div>
+          <p class="game-hint" id="game5WhereHint">Depois de entregar, você pode imprimir os recadinhos e deixar cada um onde a pessoa possa encontrar.</p>
+          <div class="game-actions">
+            <button class="btn btn-primary" type="button" id="game5Deliver">Entregar o recadinho</button>
+            <button class="btn btn-secondary" type="button" id="game5CardNew">Escrever outro</button>
+          </div>
+        </section>
+
+        <section class="game-step" data-step="colecao" hidden>
+          <p class="game-eyebrow">Meus recadinhos</p>
+          <h2 tabindex="-1">Recadinhos entregues</h2>
+          <p class="game-lead" id="game5CollectionLead">…</p>
+          <div class="gift-list" id="game5List"></div>
+          <div class="game-actions">
+            <button class="btn btn-primary" type="button" id="game5Print">Imprimir recadinhos</button>
+            <button class="btn btn-secondary" type="button" id="game5NewCard">Escrever outro</button>
+          </div>
+        </section>
+
+        <section class="game-step" data-step="finish" hidden>
+          <div class="game-finish confetti-stage" id="game5ConfettiStage">
+            <span class="finish-badge" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+            <h2 tabindex="-1">Um recadinho entregue!</h2>
+            <p class="game-lead">Escrever o que você sente também é um jeito de cuidar de quem você ama.</p>
+            <div class="game-actions">
+              <button class="btn btn-primary" type="button" data-close-game>Voltar aos jogos</button>
+              <button class="btn btn-secondary" type="button" id="game5SeeCollection">Ver meus recadinhos</button>
+            </div>
+          </div>
+        </section>
+
+        <p class="sr-only" id="game5Status" role="status" aria-live="polite"></p>
       </div>
     </div>
   </dialog>

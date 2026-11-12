@@ -327,6 +327,43 @@ JOBS = [
         ),
     ),
 
+    # --- Jogo 5: recadinhos do coracao --------------------------------------
+    dict(
+        name="recadinho-carinho",
+        size="1024x1024",
+        refs=[],
+        prompt=(
+            "A warm children's book illustration: a plump pink heart with a small golden "
+            "ribbon bow on top and tiny sparkles around it, on a cream background. "
+            "Watercolour gouache with visible paper grain and crosshatching, palette of dusty "
+            "rose, plum purple, golden yellow and muted teal. Simple centred object, no people."
+        ),
+    ),
+    dict(
+        name="recadinho-admiracao",
+        size="1024x1024",
+        refs=[],
+        prompt=(
+            "A warm children's book illustration: a big open eye shape like a starry window "
+            "inside a soft pink heart, with golden sparkles and a small crown of leaves above, "
+            "on a cream background. Watercolour gouache with visible paper grain and "
+            "crosshatching, palette of dusty rose, plum purple, golden yellow and muted teal. "
+            "Simple centred object, no people, no faces."
+        ),
+    ),
+    dict(
+        name="recadinho-agradecimento",
+        size="1024x1024",
+        refs=[],
+        prompt=(
+            "A warm children's book illustration: a pink heart standing next to a small "
+            "bouquet of flowers and a golden star, with tiny hearts floating around, on a "
+            "cream background. Watercolour gouache with visible paper grain and crosshatching, "
+            "palette of dusty rose, plum purple, golden yellow and muted teal. Simple centred "
+            "object, no people."
+        ),
+    ),
+
     # --- Jogo 8: poses do dragão respirando ---------------------------------
     dict(
         name="dragao-boca-fechada",
