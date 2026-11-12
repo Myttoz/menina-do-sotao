@@ -2559,7 +2559,7 @@ body.calm .socket.filled { animation: none !important; }
   color: var(--plum-soft);
 }
 
-.dragon-breath-stage {
+.breath-dragon-stage {
   display: grid;
   justify-items: center;
   gap: 8px;
@@ -2570,85 +2570,79 @@ body.calm .socket.filled { animation: none !important; }
   display: grid;
   place-items: center;
   height: 240px;
-  transform-origin: 50% 62%;
 }
 .breath-dragon img {
   position: relative;
   z-index: 1;
   height: 230px;
   width: auto;
-  transition: transform 3s ease-in-out;
+  transform-origin: 50% 28%;
 }
-.breath-dragon-stage.phase-in .breath-dragon img { transform: scale(1.09); transition: transform 3s ease-in-out; }
-.breath-dragon-stage.phase-out .breath-dragon img { transform: scale(1); transition: transform 4s ease-in-out; }
-.belly-glow {
+/* Boca do dragão abrindo e fechando devagar */
+@keyframes dragonJaw {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(2px) scaleY(1.03); }
+}
+.breath-dragon-stage.phase-in .breath-dragon img,
+.breath-dragon-stage.phase-out .breath-dragon img {
+  animation: dragonJaw 1.3s ease-in-out infinite;
+}
+
+/* Vento saindo na frente da boca (lado direito do dragão) */
+.breath-wind {
   position: absolute;
   z-index: 2;
-  top: 46%;
-  left: 50%;
-  width: 58%;
-  height: 46%;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(255, 246, 205, .95) 0%, rgba(255, 236, 160, .5) 52%, transparent 76%);
-  opacity: .15;
-  transform: translate(-50%, -50%) scale(.6);
-  transition: opacity 3s ease-in-out, transform 3s ease-in-out;
-}
-.breath-dragon-stage.phase-in .belly-glow {
-  opacity: .95;
-  transform: translate(-50%, -50%) scale(1.25);
-  transition: opacity 3s ease-in-out, transform 3s ease-in-out;
-}
-.breath-dragon-stage.phase-out .belly-glow {
-  opacity: .2;
-  transform: translate(-50%, -50%) scale(.6);
-  transition: opacity 4s ease-in-out, transform 4s ease-in-out;
-}
-.breath-fire {
-  position: absolute;
-  z-index: 3;
-  top: 30%;
-  left: 50%;
-  width: 96px;
-  height: 96px;
-  margin: -48px 0 0 -48px;
-  background: radial-gradient(circle at 30% 30%, #FFE0B2 0%, #FFA505 25%, #FF6B35 50%, #E83E2C 75%, rgba(232, 62, 44, 0) 100%);
-  clip-path: inset(0 60px 0 0);
-  transform: scale(0) translateY(20px);
-  transform-origin: 50% 0%;
+  top: 7%;
+  left: 76%;
+  width: 88px;
+  height: auto;
+  color: #3E7C71;
   opacity: 0;
-  transition: transform .4s ease, opacity .3s ease;
+  transform: translateX(6px);
+  transition: opacity .45s ease, transform .45s ease;
   pointer-events: none;
 }
-.breath-dragon-stage.phase-in .breath-fire {
-  transform: scale(1) translateY(0px);
-  opacity: .8;
-  transition: transform .4s ease, opacity .3s ease;
+.breath-dragon-stage.phase-in .breath-wind {
+  opacity: .95;
+  transform: translateX(-8px);
 }
-.breath-dragon-stage.phase-out .breath-fire {
-  transform: scale(1.3) translateY(-20px);
-  opacity: 0;
-  transition: transform .4s ease-out, opacity .3s ease;
+.breath-dragon-stage.phase-out .breath-wind {
+  opacity: .95;
+  transform: translateX(18px);
 }
-@keyframes fireFlicker {
-  0%, 100% { filter: blur(.4px) brightness(1); }
-  30% { filter: blur(.4px) brightness(1.25); }
-  60% { filter: blur(.4px) brightness(.92); }
+.wind-lines path {
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
 }
-.breath-dragon-stage.phase-out .breath-fire { animation: fireFlicker .5s linear infinite; }
+.breath-dragon-stage.phase-in .wind-lines .w1 { animation: windDraw 1.9s ease-in-out infinite alternate; }
+.breath-dragon-stage.phase-in .wind-lines .w2 { animation: windDraw 1.9s ease-in-out .25s infinite alternate; }
+.breath-dragon-stage.phase-in .wind-lines .w3 { animation: windDraw 1.9s ease-in-out .5s infinite alternate; }
+.breath-dragon-stage.phase-out .wind-lines .w1 { animation: windBlow 1.9s ease-in-out infinite alternate; }
+.breath-dragon-stage.phase-out .wind-lines .w2 { animation: windBlow 1.9s ease-in-out .25s infinite alternate; }
+.breath-dragon-stage.phase-out .wind-lines .w3 { animation: windBlow 1.9s ease-in-out .5s infinite alternate; }
+@keyframes windDraw {
+  from { stroke-dashoffset: 30; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes windBlow {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: 30; }
+}
+.wind-leaves path {
+  stroke-dasharray: none;
+  stroke-dashoffset: 0;
+}
+.wind-leaves .leaf1 { transform-origin: 21.5px 3px; }
+.wind-leaves .leaf2 { transform-origin: 22.5px 15.5px; }
+.breath-dragon-stage.phase-in .wind-leaves .leaf1,
+.breath-dragon-stage.phase-out .wind-leaves .leaf1 { animation: leafSway 1.6s ease-in-out infinite alternate; }
+.breath-dragon-stage.phase-in .wind-leaves .leaf2,
+.breath-dragon-stage.phase-out .wind-leaves .leaf2 { animation: leafSway 1.6s ease-in-out .3s infinite alternate; }
+@keyframes leafSway {
+  from { transform: rotate(-9deg); }
+  to { transform: rotate(11deg); }
+}
 
-/* Animação da boca abrindo/fechando */
-.breath-dragon {
-  transition: transform .3s ease;
-}
-.breath-dragon-stage.phase-in .breath-dragon {
-  transform: translateY(-8px) scale(1.01);
-  /* boca "abrindo" levemente + corpo subindo */
-}
-.breath-dragon-stage.phase-out .breath-dragon {
-  transform: translateY(6px) scale(1);
-  /* boca "fechando" + corpo descendo */
-}
 .breath-cue {
   margin: 0;
   min-height: 1.4em;
@@ -2792,7 +2786,7 @@ body.calm .socket.filled { animation: none !important; }
   .army-slot { width: 48px; height: 60px; }
 }
 
-body.calm .breath-dragon,
-body.calm .belly-glow,
-body.calm .breath-fire,
+body.calm .breath-dragon img,
+body.calm .breath-wind path,
 body.calm .army-slot.filled { animation: none !important; }
+body.calm .wind-lines path { stroke-dashoffset: 0; }

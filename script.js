@@ -853,9 +853,9 @@ $('#game8Save').addEventListener('click', () => {
 });
 
 const GAME8_DRAGON_PHASES = [
-  { cue: 'Inspire pelo nariz…', act: 'in', duration: 3000 },
-  { cue: 'Segure a barriga…', act: 'hold', duration: 2000 },
-  { cue: 'Solte o fogo devagar…', act: 'out', duration: 4000 }
+  { cue: 'Inspire fundo…', act: 'in', duration: 3000 },
+  { cue: 'Segure o ar…', act: 'hold', duration: 2000 },
+  { cue: 'Solte devagar…', act: 'out', duration: 4000 }
 ];
 let game8BreathTimers = [];
 

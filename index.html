@@ -591,12 +591,21 @@
         <section class="game-step" data-step="breathing" hidden>
           <p class="game-eyebrow">Praticando agora</p>
           <h2 tabindex="-1">Respire com o dragão</h2>
-          <p class="game-lead">O dragão enche a barriga para soltar fogo. Respire fundo junto com ele… e solte devagar para o fogo sair.</p>
+          <p class="game-lead">O dragão abre a boca, puxa o ar e solta devagar. Respire junto com ele — acompanhe o ventinho!</p>
           <div class="breath-dragon-stage" id="game8BreathStage">
             <div class="breath-dragon" id="game8BreathDragon">
-              <span class="belly-glow" aria-hidden="true"></span>
               <img src="assets/dragon-green.webp" alt="Dragão verde">
-              <span class="breath-fire" id="game8BreathFire" aria-hidden="true"></span>
+              <svg class="breath-wind" id="game8BreathWind" viewBox="0 0 24 24" aria-hidden="true">
+                <g class="wind-lines" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                  <path class="w1" d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/>
+                  <path class="w2" d="M9.6 4.6A2 2 0 1 1 11 8H2"/>
+                  <path class="w3" d="M12.6 19.4A2 2 0 1 0 14 16H2"/>
+                </g>
+                <g class="wind-leaves" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path class="leaf1" d="M20 4.5q.5-2 2.3-2.1.1 1.9-2.3 2.1Z"/>
+                  <path class="leaf2" d="M21 16.8q.5-1.8 2.2-1.9.1 1.7-2.2 1.9Z"/>
+                </g>
+              </svg>
             </div>
             <p class="breath-cue" id="game8BreathCue" role="status" aria-live="polite">Prepare-se…</p>
             <p class="breath-round" id="game8BreathRound">Rodada 1 de 2</p>
