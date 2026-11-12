@@ -410,6 +410,33 @@ com um README explicando a origem de cada uma. Elas **não** vão para o site
 público — o build ignora essa pasta de propósito. O PDF original fica no zip
 de backup.
 
+### Feed RSS das novidades (widget no start.me)
+
+O feed oficial do GitHub de um repositório **privado** não funciona sem login
+(`…/commits/main.atom` responde 404), e o widget de RSS do start.me não faz
+autenticação. Por isso o projeto gera o **próprio feed**, a partir do histórico
+do Git:
+
+```bash
+cd ~/Documentos/Pessoal/APPWEB-Menina-do--sotao
+python3 tools/gerar-noticias.py --saida ../menina-do-sotao-noticias/noticias.xml
+
+cd ../menina-do-sotao-noticias
+git add .
+git commit -m "Atualiza as novidades"
+git push origin main
+```
+
+O feed fica no repositório público `menina-do-sotao-noticias` e o start.me
+aponta para:
+
+```
+https://myttoz.github.io/menina-do-sotao-noticias/noticias.xml
+```
+
+O script ignora commits cujo título contenha "chave", "token", "secret" ou
+"senha" — mas sempre revise as mensagens antes de publicar.
+
 ### O site é 100% estático
 
 - Sem servidor, sem banco de dados, sem login
