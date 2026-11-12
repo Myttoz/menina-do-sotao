@@ -3552,6 +3552,14 @@ body.calm .attic-box-item { animation: none !important; }
 .print-area { display: none; }
 
 @media print {
+  /* o dialog fica no top layer e nao e impresso: por isso os cartoes
+     sao clonados para #printArea, que vive fora do dialog */
+  html, body {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
   body.printing-gifts > *:not(#printArea) { display: none !important; }
   body.printing-gifts #printArea {
     display: block !important;
