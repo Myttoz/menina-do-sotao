@@ -2285,6 +2285,7 @@ function renderGame5Card() {
 function renderGame5List() {
   game5List.innerHTML = '';
   updateGame5SavedButton();
+  buildGame5PrintArea();
 
   if (!recadinhos.length) {
     game5CollectionLead.textContent = 'Nenhum recadinho por aqui ainda. Que tal escrever o primeiro?';
@@ -2367,6 +2368,8 @@ function openGame5() {
   updateGame5SavedButton();
   game5.showModal();
   document.body.classList.add('game-open');
+  document.body.classList.add('game5-open');
+  buildGame5PrintArea();
   setGame5Step('intro');
 }
 
@@ -2376,6 +2379,7 @@ function closeGame5() {
 
 game5.addEventListener('close', () => {
   document.body.classList.remove('game-open');
+  document.body.classList.remove('game5-open');
   document.body.classList.remove('printing-gifts');
   if (location.hash === '#jogo-5') {
     history.replaceState(null, '', `${location.pathname}${location.search}#jogos`);
@@ -2457,6 +2461,7 @@ $('#game5Deliver').addEventListener('click', () => {
   });
   store.set('recadinhos', recadinhos);
   updateGame5SavedButton();
+  buildGame5PrintArea();
   setGame5Step('finish');
   sfx('win');
   spawnConfetti('game5ConfettiStage', ['#E98AA0', '#C082A9', '#8A5B8E', '#E8C05A', '#F3B6C8']);
@@ -2523,11 +2528,9 @@ $('#game5Print').addEventListener('click', () => {
   renderGame5List();
   buildGame5PrintArea();
   document.body.classList.add('printing-gifts');
-  const cleanup = () => {
+  window.addEventListener('afterprint', () => {
     document.body.classList.remove('printing-gifts');
-    $('#printArea').innerHTML = '';
-  };
-  window.addEventListener('afterprint', cleanup, { once: true });
+  }, { once: true });
   setTimeout(() => window.print(), 150);
 });
 

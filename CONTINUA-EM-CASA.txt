@@ -125,6 +125,11 @@ ESTADO ATUAL DO CODIGO
   evento afterprint. Itens da
   IMPORTANTE: index.html carrega styles.css e script.js com
   ?v=20261112b (quebra de cache). SEMPRE que mexer no CSS ou no JS,
+  A impressao tambem funciona pelo Ctrl+P: enquanto o jogo 5 esta
+  aberto, o body ganha a classe game5-open e o @media print mostra
+  SO a #printArea (a area fica sempre preenchida, atualizada a cada
+  recadinho criado/apagado). Com o jogo fechado, a impressao normal
+  do site volta a funcionar.
   BUMPAR essa versao (ex.: ?v=20261112c) senao o navegador do dono
   usa a versao antiga e da erro (a impressao saia em branco por
   causa do cache).
