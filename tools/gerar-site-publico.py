@@ -81,9 +81,18 @@ def gerar(jogos_publicos, saida: Path) -> None:
     jogos_publicos = [str(j).strip() for j in jogos_publicos if str(j).strip()]
     publicos = set(jogos_publicos)
 
+    # Se a pasta de destino ja existe, NAO apaga o .git (histórico do
+    # repositório público). Só limpa os arquivos que o build gerencia.
     if saida.exists():
-        shutil.rmtree(saida)
-    saida.mkdir(parents=True)
+        gerenciados = ["index.html", "styles.css", "script.js", "config.js", "assets"]
+        for nome in gerenciados:
+            alvo = saida / nome
+            if alvo.is_dir():
+                shutil.rmtree(alvo)
+            elif alvo.exists():
+                alvo.unlink()
+        (saida / ".git").mkdir(exist_ok=True)
+    saida.mkdir(parents=True, exist_ok=True)
 
     for arquivo in ARQUIVOS:
         origem = ROOT / arquivo
