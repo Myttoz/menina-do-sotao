@@ -2470,10 +2470,65 @@ $('#game5SeeCollection').addEventListener('click', () => {
   setGame5Step('colecao');
 });
 
+function buildGame5PrintArea() {
+  const area = $('#printArea');
+  area.innerHTML = '';
+  if (!recadinhos.length) {
+    const aviso = document.createElement('p');
+    aviso.className = 'print-empty';
+    aviso.textContent = 'Nenhum recadinho para imprimir ainda.';
+    area.appendChild(aviso);
+    return;
+  }
+
+  const titulo = document.createElement('h1');
+  titulo.className = 'print-title';
+  titulo.textContent = 'Recadinhos do Coração';
+  area.appendChild(titulo);
+
+  const dica = document.createElement('p');
+  dica.className = 'print-hint';
+  dica.textContent = 'Recorte e entregue cada recadinho para a pessoa.';
+  area.appendChild(dica);
+
+  recadinhos.forEach((gift) => {
+    const type = GAME5_TYPES[gift.tipo] || GAME5_TYPES.carinho;
+    const card = document.createElement('article');
+    card.className = 'print-card';
+    card.style.setProperty('--gift-color', type.color);
+
+    const art = document.createElement('img');
+    art.src = `assets/ai/${type.art}.webp`;
+    art.alt = '';
+
+    const body = document.createElement('div');
+    body.className = 'print-card-body';
+    const to = document.createElement('p');
+    to.className = 'print-card-to';
+    to.textContent = `Para ${gift.para}`;
+    const text = document.createElement('p');
+    text.className = 'print-card-text';
+    text.textContent = gift.texto;
+    const from = document.createElement('p');
+    from.className = 'print-card-from';
+    from.textContent = `De ${senderName()}`;
+    body.append(to, text, from);
+
+    card.append(art, body);
+    area.appendChild(card);
+  });
+}
+
 $('#game5Print').addEventListener('click', () => {
   renderGame5List();
+  buildGame5PrintArea();
   document.body.classList.add('printing-gifts');
-  setTimeout(() => window.print(), 120);
+  const cleanup = () => {
+    document.body.classList.remove('printing-gifts');
+    $('#printArea').innerHTML = '';
+  };
+  window.addEventListener('afterprint', cleanup, { once: true });
+  setTimeout(() => window.print(), 150);
 });
 
 game5SavedBtn.addEventListener('click', () => {

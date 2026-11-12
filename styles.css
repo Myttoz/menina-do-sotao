@@ -3548,17 +3548,61 @@ body.calm .attic-box-item { animation: none !important; }
 }
 #game5Message:focus-visible { outline: 3px solid var(--teal-bright); outline-offset: 2px; }
 
-/* Impressão dos recadinhos: só os cartões saem na impressora */
+/* Área de impressão dos recadinhos (fora do dialog) */
+.print-area { display: none; }
+
 @media print {
-  body.printing-gifts * { visibility: hidden !important; }
-  body.printing-gifts #game5 .game-step[data-step="colecao"],
-  body.printing-gifts #game5 .gift-list,
-  body.printing-gifts #game5 .gift-list * { visibility: visible !important; }
-  body.printing-gifts #game5 .game-shell,
-  body.printing-gifts #game5 .game-body { position: static !important; overflow: visible !important; }
-  body.printing-gifts #game5 .gift-list { display: block !important; }
-  body.printing-gifts #game5 .gift-item { break-inside: avoid; page-break-inside: avoid; }
-  body.printing-gifts #game5 .gift-remove { display: none !important; }
+  body.printing-gifts > *:not(#printArea) { display: none !important; }
+  body.printing-gifts #printArea {
+    display: block !important;
+    padding: 0;
+    margin: 0;
+    background: #fff;
+    color: #2b1440;
+  }
+  .print-title {
+    margin: 0 0 4px;
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    text-align: center;
+  }
+  .print-hint {
+    margin: 0 0 14px;
+    font-size: .8rem;
+    text-align: center;
+    color: #6b4470;
+  }
+  .print-empty { text-align: center; font-weight: 700; color: #6b4470; }
+  .print-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    border: 2px dashed var(--gift-color, #C082A9);
+    border-radius: 18px;
+    background: #fff;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .print-card img {
+    width: 84px;
+    height: 84px;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+  .print-card-body { display: grid; gap: 4px; }
+  .print-card-to { margin: 0; font-size: .85rem; font-weight: 700; color: #6b4470; }
+  .print-card-text {
+    margin: 0;
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #2b1440;
+  }
+  .print-card-from { margin: 0; font-size: .82rem; font-weight: 700; color: #6b4470; }
 }
 
 @media (max-width: 680px) {

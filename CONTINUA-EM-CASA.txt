@@ -116,8 +116,13 @@ ESTADO ATUAL DO CODIGO
   cartao aparece em formato de coracao com "Para X", a mensagem e
   "De <nome do perfil>"; "Entregar" guarda em lele:v1:recadinhos
   (= array [{id, para, tipo, texto, criadoEm}]) e mostra a colecao.
-  Botao "Imprimir recadinhos" usa window.print() com CSS de impressao
-  (body.printing-gifts) para a familia imprimir e entregar. Itens da
+  Botao "Imprimir recadinhos": NAO usa o dialog para imprimir (dialog
+  fica no top layer e o Firefox nao o imprime -> folha em branco).
+  O fluxo clona os cartoes para #printArea (div FORA do dialog, no fim
+  do body) e chama window.print(); o CSS @media print esconde
+  body > *:not(#printArea) e mostra so a area de impressao, com borda
+  tracejada em cada cartao para recorte. A limpeza acontece no
+  evento afterprint. Itens da
   colecao podem ser apagados com confirmacao em 2 cliques.
   Ilustracoes: assets/ai/recadinho-{carinho,admiracao,agradecimento}.webp
   (IA). IDs: #game5, #game5Card, #game5List, #game5Message;
