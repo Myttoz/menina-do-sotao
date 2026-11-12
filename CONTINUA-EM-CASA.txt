@@ -91,9 +91,10 @@ JOGOS JA IMPLEMENTADOS (com mecanicas e IDs-chave)
    - Pratica (botoes aparecem so se a ferramenta estiver na caixa):
      - #game8Breathe: respiracao com dragao (#game8BreathStage phase-in/phase-out,
        #game8BreathCue, #game8BreathRound "Rodada X de 2").
-       Fases: inspire 3s (phase-in: dragao escala 1.09 + brilho na barriga + boca abre levemente + fireball sobe),
-       segure 2s, solte 4s (phase-out: brilho some, fireball desce e escala 1.3 = bola de fogo pulando,
-       boca fecha levemente; sfx growl). 2 rodadas.
+  Fases: inspire 3s (phase-in: boca do dragao mexe de leve + VENTO aparece na frente
+  da boca, lado direito, linhas se desenhando puxando o ar), segure 2s, solte 4s
+  (phase-out: vento sopra para a direita com folhinhas balancando; sfx growl).
+  2 rodadas. Sem brilho amarelo, sem bola de fogo (removidos a pedido do dono).
      - #game8Count: CONTAGEM AUTOMATICA (ultima mudança, commit c3cbd78):
        sem tambor/clique. setInterval 1000ms; a cada segundo um guerreiro
        aparece (cumulativo: 1 no 1º, 2 no 2º... 10 no 10º; slots #game8ArmySlots;
