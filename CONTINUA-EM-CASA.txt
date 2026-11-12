@@ -132,6 +132,17 @@ ESTADO ATUAL DO CODIGO
   Se o navegador bloquear o popup, aparece um link "Abrir a pagina
   de impressao" (mesma Blob URL). O #printArea no site continua
   existindo para quem imprimir com Ctrl+P.
+  DESIGN da pagina de impressao: fundo com o PADRAO DE CORACOES
+  ORIGINAL do livro (assets/padrao-coracoes.webp, extraido da pagina
+  15 do PDF), a Lele original num circulo no topo, a mensagem da
+  crianca GRANDE no centro (fonte Baloo 2), "Para X" em cima, "De Y"
+  embaixo e a ilustracao do tipo (carinho/admiracao/agradecimento)
+  inclinada no canto inferior direito. As imagens da pagina usam URL
+  ABSOLUTA (location.origin) porque a pagina e um blob: URL (antes
+  elas nao carregavam e o quadradinho da imagem saia em branco).
+  Bug visto no caminho: a imagem da ilustracao estava DENTRO do bloco
+  de texto (que e o ancora posicionado) e cobria a mensagem — ela tem
+  que ser filha direta do cartao.
   A impressao tambem funciona pelo Ctrl+P: enquanto o jogo 5 esta
   aberto, o body ganha a classe game5-open e o @media print mostra
   SO a #printArea (a area fica sempre preenchida, atualizada a cada
