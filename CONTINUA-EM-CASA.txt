@@ -79,7 +79,11 @@ ESTADO ATUAL DO CODIGO
   room-quarto.svg, room-sotao.svg — SVG desenhado a mao (NAO e arte de
   IA) recriando o tema/cores do livro: telhado rosa, janelas azuis com
   moldura marrom, mechas douradas, brilhos, ursinho, arco-iris e notas
-  musicais (inspirado no sotao da pagina 13 do livro). Usadas em 3
+  musicais (inspirado no sotao da pagina 13 do livro). 2a versao com
+  textura tipo livro: filtro de deslocamento por ruido (borda tremida
+  de desenho a mao), hachura diagonal nos telhados/colcha/bau/cabelo,
+  sangra de aquarela (halo borrado atras das formas), striations nas
+  paredes e grao de papel (feTurbulence + mix-blend multiply). Usadas em 3
   lugares: mini-casa da intro (grade 2x2), cartoes de comodo (imagem
   inteira) e thumbs pequenos na casa montada.
   Jogo 2 "O que eu preciso agora?" implementado
