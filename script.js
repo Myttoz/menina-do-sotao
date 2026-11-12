@@ -2527,17 +2527,19 @@ function buildGame5PrintArea() {
 }
 
 function buildGame5PrintDocument() {
+  const base = window.location.origin + '/';
   const cards = recadinhos.map((gift) => {
     const type = GAME5_TYPES[gift.tipo] || GAME5_TYPES.carinho;
-    const img = `assets/ai/${type.art}.webp`;
+    const img = base + 'assets/ai/' + type.art + '.webp';
     return `
-      <article class="card" style="--cor:${type.color}">
-        <img src="${img}" alt="">
-        <div>
-          <p class="para">Para ${escapeHtml(gift.para)}</p>
+      <article class="recadinho" style="--cor:${type.color}">
+        <div class="recadinho-fundo"></div>
+        <div class="recadinho-conteudo">
+          <p class="para">Para <strong>${escapeHtml(gift.para)}</strong></p>
           <p class="texto">${escapeHtml(gift.texto)}</p>
-          <p class="de">De ${escapeHtml(senderName())}</p>
+          <p class="de">De <strong>${escapeHtml(senderName())}</strong></p>
         </div>
+        <img class="brilho" src="${img}" alt="">
       </article>`;
   }).join('');
 
@@ -2547,55 +2549,122 @@ function buildGame5PrintDocument() {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Recadinhos do Coração</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    padding: 24px;
-    background: #fff;
-    color: #2b1440;
+    padding: 26px;
+    background: #FDF7EC;
+    color: #4A1E55;
     font-family: 'Baloo 2', 'Trebuchet MS', system-ui, sans-serif;
   }
-  h1 { margin: 0 0 4px; font-size: 1.6rem; text-align: center; }
-  .dica { margin: 0 0 20px; font-size: .9rem; text-align: center; color: #6b4470; }
-  .card {
-    display: flex; align-items: center; gap: 16px;
-    margin: 0 0 18px; padding: 14px 16px;
-    border: 2px dashed var(--cor, #C082A9); border-radius: 18px;
-    break-inside: avoid; page-break-inside: avoid;
+  .topo { text-align: center; margin-bottom: 18px; }
+  .topo img { width: 96px; height: 96px; object-fit: cover; border-radius: 50%; border: 3px solid #E8C05A; }
+  h1 { margin: 6px 0 2px; font-size: 1.9rem; font-weight: 800; color: #662B75; }
+  .dica { margin: 0 0 22px; font-size: .95rem; font-weight: 600; color: #8A5B8E; }
+
+  .recadinho {
+    position: relative;
+    overflow: hidden;
+    margin: 0 auto 22px;
+    max-width: 660px;
+    min-height: 300px;
+    display: block;
+    padding: 30px 34px 74px;
+    border: 2.5px dashed var(--cor, #C082A9);
+    border-radius: 26px;
+    background: #FDF7EC;
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
-  .card img { width: 92px; height: 92px; object-fit: cover; border-radius: 12px; }
-  .para { margin: 0 0 4px; font-size: .9rem; font-weight: 700; color: #6b4470; }
-  .texto { margin: 0 0 6px; font-size: 1.25rem; font-weight: 700; line-height: 1.35; }
-  .de { margin: 0; font-size: .85rem; font-weight: 700; color: #6b4470; }
-  .sem { text-align: center; font-weight: 700; color: #6b4470; }
+  .recadinho-fundo {
+    position: absolute;
+    inset: 0;
+    background-image: url("${base}assets/padrao-coracoes.webp");
+    background-size: cover;
+    background-position: center top;
+    opacity: .38;
+  }
+  .recadinho-conteudo {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .para {
+    margin: 0 0 10px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #8A5B8E;
+  }
+  .para strong { color: #662B75; }
+  .texto {
+    margin: 0 0 14px;
+    padding: 16px 18px;
+    border-radius: 18px;
+    background: rgba(253, 247, 236, .9);
+    font-size: 1.7rem;
+    font-weight: 800;
+    line-height: 1.32;
+    color: #4A1E55;
+    overflow-wrap: anywhere;
+    box-shadow: 0 3px 0 rgba(102, 43, 117, .08);
+  }
+  .de { margin: 0; font-size: 1rem; font-weight: 700; color: #8A5B8E; }
+  .de strong { color: #662B75; }
+  .brilho {
+    position: absolute;
+    right: 18px;
+    bottom: 16px;
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 2px solid rgba(255, 255, 255, .85);
+    transform: rotate(6deg);
+    box-shadow: 0 4px 10px rgba(74, 30, 85, .18);
+  }
+  .sem { text-align: center; font-weight: 700; color: #8A5B8E; }
+  .aviso-impressao {
+    max-width: 660px; margin: 0 auto 18px; padding: 12px 14px;
+    border-radius: 14px; background: #F6E8DD; color: #4A1E55;
+    font-size: .95rem; text-align: center;
+  }
+  .acoes { max-width: 660px; margin: 0 auto; text-align: center; }
+  .acoes button {
+    font: inherit; font-weight: 800; cursor: pointer;
+    padding: 11px 22px; border-radius: 999px; border: none;
+    background: #662B75; color: #fff;
+    box-shadow: 0 4px 0 #4A1E55;
+  }
   @media print {
-    body { padding: 0; }
-    .aviso-impressao { display: none !important; }
+    body { padding: 0; background: #FDF7EC; }
+    .aviso-impressao, .acoes { display: none !important; }
+    .topo { margin-bottom: 10px; }
+    .topo img { width: 70px; height: 70px; }
+    h1 { font-size: 1.5rem; }
+    .recadinho { min-height: 250px; padding: 24px 28px 62px; }
+    .texto { font-size: 1.5rem; }
   }
   @media screen {
-    .aviso-impressao {
-      max-width: 620px; margin: 0 auto 18px; padding: 12px 14px;
-      border-radius: 12px; background: #F6E8DD; color: #4A1E55;
-      font-size: .9rem; text-align: center;
-    }
-    .acoes { max-width: 620px; margin: 0 auto; text-align: center; }
-    .acoes button {
-      font: inherit; font-weight: 700; cursor: pointer;
-      padding: 10px 18px; border-radius: 999px; border: none;
-      background: #662B75; color: #fff;
-    }
+    body { max-width: 760px; margin: 0 auto; }
   }
 </style>
 </head>
 <body>
   <p class="aviso-impressao">Clique em <strong>Imprimir</strong> abaixo (ou use Ctrl+P) para imprimir ou salvar em PDF. Cada recadinho tem borda tracejada: é só recortar.</p>
-  <h1>Recadinhos do Coração</h1>
-  <p class="dica">Recorte e entregue cada recadinho para a pessoa.</p>
+  <div class="topo">
+    <img src="${base}assets/recadinho-livro.webp" alt="">
+    <h1>Recadinhos do Coração</h1>
+    <p class="dica">Recorte e entregue cada recadinho para a pessoa.</p>
+  </div>
   ${cards || '<p class="sem">Nenhum recadinho para imprimir ainda.</p>'}
   <div class="acoes"><button type="button" onclick="window.print()">Imprimir</button></div>
   <script>
-    setTimeout(function () { try { window.print(); } catch (e) {} }, 400);
+    setTimeout(function () { try { window.print(); } catch (e) {} }, 500);
   </script>
 </body>
 </html>`;
