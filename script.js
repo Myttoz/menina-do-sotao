@@ -221,7 +221,7 @@ $$('input[name="avatar"]').forEach((input) => {
    Quando um jogo for implementado, basta adicionar o número em playableGames.
    -------------------------------------------------------------------------- */
 
-const playableGames = new Set(['1', '6', '7', '8']);
+const playableGames = new Set(['1', '2', '6', '7', '8']);
 
 $$('.game-card').forEach((card) => {
   card.addEventListener('click', (event) => {
@@ -424,6 +424,7 @@ game6.addEventListener('click', (event) => {
 $$('[data-close-game]').forEach((button) => {
   button.addEventListener('click', () => {
     closeGame1();
+    closeGame2();
     closeGame6();
     closeGame7();
     closeGame8();
@@ -1351,6 +1352,228 @@ game1SaveBtn.addEventListener('click', () => {
 $('#game1SeePortrait').addEventListener('click', () => setGame1Step('rico'));
 
 /* --------------------------------------------------------------------------
+   Jogo 2 · O que eu preciso agora?
+   Quiz do livro (Atividade 2): 5 perguntas com respostas de A a E.
+   Cada letra é uma necessidade emocional: vínculo, autonomia, limites,
+   emoções ou lazer. Resultado guardado só no aparelho.
+   -------------------------------------------------------------------------- */
+
+const game2 = $('#game2');
+const game2Body = $('#game2Body');
+const game2Steps = $$('.game-step', game2);
+const game2Progress = $('#game2Progress');
+const game2Status = $('#game2Status');
+const game2SavedBtn = $('#game2SavedBtn');
+const game2QuizEyebrow = $('#game2QuizEyebrow');
+const game2QuizQuestion = $('#game2QuizQuestion');
+const game2QuizOptions = $('#game2QuizOptions');
+const game2QuizBack = $('#game2QuizBack');
+const game2ResultLetter = $('#game2ResultLetter');
+const game2ResultName = $('#game2ResultName');
+const game2ResultText = $('#game2ResultText');
+const game2ResultCounts = $('#game2ResultCounts');
+const game2ConfettiStage = $('#game2ConfettiStage');
+
+const GAME2_QUESTIONS = [
+  { q: 'Quando fico confuso…', options: [
+    ['a', 'Peço ajuda.'],
+    ['b', 'Penso sozinho.'],
+    ['c', 'Sigo o que é certo.'],
+    ['d', 'Quero desabafar, mas não consigo.'],
+    ['e', 'Me distraio.']
+  ]},
+  { q: 'No meu dia livre, gosto de…', options: [
+    ['a', 'Estar com pessoas queridas.'],
+    ['b', 'Fazer algo sozinho.'],
+    ['c', 'Organizar minhas coisas.'],
+    ['d', 'Criar ou falar de sentimentos.'],
+    ['e', 'Fazer algo leve e divertido.']
+  ]},
+  { q: 'Quero que entendam que…', options: [
+    ['a', 'Preciso de amor.'],
+    ['b', 'Gosto de liberdade.'],
+    ['c', 'Preciso de limites.'],
+    ['d', 'Tenho sentimentos fortes.'],
+    ['e', 'Preciso de diversão.']
+  ]},
+  { q: 'Quando algo dá errado…', options: [
+    ['a', 'Procuro alguém.'],
+    ['b', 'Tento resolver sozinho.'],
+    ['c', 'Vejo o que posso aprender.'],
+    ['d', 'Fico muito mexido por dentro.'],
+    ['e', 'Vou fazer algo que gosto.']
+  ]},
+  { q: 'Quando alguém me critica…', options: [
+    ['a', 'Fico inseguro.'],
+    ['b', 'Quero fazer do meu jeito.'],
+    ['c', 'Vejo se a crítica faz sentido.'],
+    ['d', 'Me sinto mal e guardo.'],
+    ['e', 'Tento esquecer e me divertir.']
+  ]}
+];
+
+const GAME2_RESULTS = {
+  a: { name: 'Vínculo', text: 'Você precisa de carinho, apoio e pessoas que te façam sentir seguro.' },
+  b: { name: 'Autonomia', text: 'Você gosta de ter espaço para decidir e fazer as coisas do seu jeito.' },
+  c: { name: 'Limites', text: 'Você fica melhor quando tudo está claro e com regras.' },
+  d: { name: 'Emoções', text: 'Você sente intensamente e precisa colocar para fora — falando, escrevendo ou criando.' },
+  e: { name: 'Lazer', text: 'Você precisa de descanso, diversão e leveza para se equilibrar.' }
+};
+
+let quiz = store.get('quiz', null);
+if (!quiz || typeof quiz !== 'object' || !quiz.answers || typeof quiz.answers !== 'object') quiz = null;
+let game2Answers = quiz ? { ...quiz.answers } : {};
+let game2Index = 0;
+let game2ReturnFocus = null;
+
+function setGame2Step(step) {
+  game2Steps.forEach((section) => {
+    section.hidden = section.dataset.step !== step;
+  });
+  game2Progress.hidden = step !== 'quiz';
+  if (step === 'quiz') {
+    $$('span', game2Progress).forEach((bar, index) => {
+      bar.classList.toggle('on', index < game2Index);
+    });
+  }
+  game2Body.scrollTop = 0;
+  const heading = $('.game-step:not([hidden]) h2', game2);
+  if (heading) heading.focus({ preventScroll: true });
+}
+
+function updateGame2SavedButton() {
+  game2SavedBtn.hidden = !quiz;
+}
+
+function renderGame2Question() {
+  const question = GAME2_QUESTIONS[game2Index];
+  game2QuizEyebrow.textContent = `Pergunta ${game2Index + 1} de ${GAME2_QUESTIONS.length}`;
+  game2QuizQuestion.textContent = question.q;
+  game2QuizBack.hidden = game2Index === 0;
+  game2QuizOptions.innerHTML = '';
+  question.options.forEach(([letter, text]) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'quiz-option';
+    button.dataset.option = letter;
+    button.innerHTML = `<span class="quiz-option-letter" aria-hidden="true">${letter.toUpperCase()}</span>`;
+    const label = document.createElement('span');
+    label.className = 'quiz-option-text';
+    label.textContent = text;
+    button.appendChild(label);
+    button.addEventListener('click', () => {
+      game2Answers[`q${game2Index + 1}`] = letter;
+      sfx('choose');
+      game2Index += 1;
+      if (game2Index < GAME2_QUESTIONS.length) {
+        renderGame2Question();
+      } else {
+        finishGame2Quiz();
+      }
+    });
+    game2QuizOptions.appendChild(button);
+  });
+  game2Status.textContent = `Pergunta ${game2Index + 1} de ${GAME2_QUESTIONS.length}`;
+}
+
+function renderGame2Result(data) {
+  const result = GAME2_RESULTS[data.result];
+  game2ResultLetter.textContent = data.result.toUpperCase();
+  game2ResultName.textContent = result.name;
+  game2ResultText.textContent = result.text;
+  game2ResultCounts.innerHTML = '';
+  ['a', 'b', 'c', 'd', 'e'].forEach((letter) => {
+    const count = data.counts[letter] || 0;
+    const chip = document.createElement('span');
+    chip.className = 'quiz-count' + (letter === data.result ? ' quiz-count-top' : '');
+    chip.setAttribute('role', 'listitem');
+    chip.innerHTML = `<b>${letter.toUpperCase()}</b> ${GAME2_RESULTS[letter].name} · ${count}`;
+    game2ResultCounts.appendChild(chip);
+  });
+}
+
+function finishGame2Quiz() {
+  const counts = { a: 0, b: 0, c: 0, d: 0, e: 0 };
+  Object.values(game2Answers).forEach((letter) => {
+    if (counts[letter] !== undefined) counts[letter] += 1;
+  });
+  const result = ['a', 'b', 'c', 'd', 'e'].reduce((best, letter) => {
+    return counts[letter] > counts[best] ? letter : best;
+  }, 'a');
+  quiz = { answers: { ...game2Answers }, counts, result, updatedAt: new Date().toISOString() };
+  store.set('quiz', quiz);
+  updateGame2SavedButton();
+  renderGame2Result(quiz);
+  game2Status.textContent = 'Quiz terminado.';
+  setGame2Step('result');
+}
+
+function openGame2() {
+  if (!game2 || game2.open) return;
+  game2ReturnFocus = document.activeElement;
+  updateGame2SavedButton();
+  game2.showModal();
+  document.body.classList.add('game-open');
+  setGame2Step('intro');
+}
+
+function closeGame2() {
+  if (game2 && game2.open) game2.close();
+}
+
+game2.addEventListener('close', () => {
+  document.body.classList.remove('game-open');
+  if (location.hash === '#jogo-2') {
+    history.replaceState(null, '', `${location.pathname}${location.search}#jogos`);
+  }
+  if (game2ReturnFocus && typeof game2ReturnFocus.focus === 'function') {
+    game2ReturnFocus.focus({ preventScroll: true });
+  }
+});
+
+game2.addEventListener('click', (event) => {
+  if (event.target === game2) closeGame2();
+});
+
+$('[data-game2-start]', game2).addEventListener('click', () => {
+  game2Index = 0;
+  game2Answers = {};
+  renderGame2Question();
+  setGame2Step('quiz');
+});
+
+game2QuizBack.addEventListener('click', () => {
+  if (game2Index === 0) return;
+  game2Index -= 1;
+  sfx('flip');
+  renderGame2Question();
+});
+
+game2SavedBtn.addEventListener('click', () => {
+  if (!quiz) return;
+  renderGame2Result(quiz);
+  setGame2Step('result');
+});
+
+$('#game2Refazer').addEventListener('click', () => {
+  game2Index = 0;
+  game2Answers = {};
+  renderGame2Question();
+  setGame2Step('quiz');
+});
+
+$('#game2SeeResult').addEventListener('click', () => {
+  if (quiz) renderGame2Result(quiz);
+  setGame2Step('result');
+});
+
+$('#game2Finish').addEventListener('click', () => {
+  setGame2Step('finish');
+  sfx('win');
+  spawnConfetti('game2ConfettiStage', ['#AFC8F0', '#7FB5B5', '#C4A3D4', '#F3B6C8', '#F2D05A']);
+});
+
+/* --------------------------------------------------------------------------
    Jogo 7 · Como derrotar meus dragões?
    Tabuleiro de 60 casas, dado e cartas (Atividade 7 do livro).
    Regra do livro: PAR -> carta Identificando; ÍMPAR -> Derrotando;
@@ -1757,8 +1980,14 @@ function syncGame1FromHash() {
   else if (game1.open) closeGame1();
 }
 
+function syncGame2FromHash() {
+  if (location.hash === '#jogo-2') openGame2();
+  else if (game2.open) closeGame2();
+}
+
 function syncGamesFromHash() {
   syncGame1FromHash();
+  syncGame2FromHash();
   syncGame6FromHash();
   syncGame7FromHash();
   syncGame8FromHash();
@@ -1766,8 +1995,10 @@ function syncGamesFromHash() {
 
 window.addEventListener('hashchange', syncGamesFromHash);
 updateGame1SavedButton();
+updateGame2SavedButton();
 updateGame8SavedButton();
 if (location.hash === '#jogo-1') openGame1();
+if (location.hash === '#jogo-2') openGame2();
 if (location.hash === '#jogo-7') openGame7();
 if (location.hash === '#jogo-8') openGame8();
 

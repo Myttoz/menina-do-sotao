@@ -20,6 +20,7 @@ CONTINUA EM CASA — passos + prompt para o proximo chat
 
 5. Deep links que funcionam (todos os jogos implementados):
       http://localhost:8123/#jogo-1   -> Jogo 1 "Quem sou eu?" (autorretrato)
+      http://localhost:8123/#jogo-2   -> Jogo 2 "O que eu preciso agora?" (quiz)
       http://localhost:8123/#jogo-6   -> Jogo 6 "Quais são meus dragões?"
       http://localhost:8123/#jogo-7   -> Jogo 7 "Como derrotar meus dragões?"
       http://localhost:8123/#jogo-8   -> Jogo 8 "Caixa de ferramentas"
@@ -64,7 +65,15 @@ REQUISITOS IMPORTANTES (nao negociaveis)
 ESTADO ATUAL DO CODIGO
 ----------------------
 - Repo: /home/infra/Documentos/Pessoal/APPWEB-Menina-do--sotao
-- Branch atual: carta-na-manga  (HEAD: c3cbd78 "Jogo 8: nova animacao de respiracao — bola de fogo + boca abrindo/fechando")
+- Branch atual: carta-na-manga. Head: Jogo 2 "O que eu preciso agora?" implementado
+  (quiz do livro, Atividade 2: 5 perguntas A-E; resultado = necessidade emocional
+  dominante: A Vinculo / B Autonomia / C Limites / D Emocoes / E Lazer;
+  3 perguntas de reflexao do livro; confete no fim; guardado em lele:v1:quiz).
+  IDs: #game2, #game2Body, #game2QuizQuestion, #game2QuizOptions, #game2Result*;
+  constantes GAME2_QUESTIONS, GAME2_RESULTS; funcoes openGame2/closeGame2/
+  renderGame2Question/finishGame2Quiz; deep link #jogo-2.
+  Empate no placar: vence a primeira letra na ordem a->e (ordem do livro).
+  Bug corrigido junto: handler global [data-close-game] agora fecha tambem o jogo 2.
 - main esta em 914d139 (correcao de imagens). NAO sobrescrever o que ja esta pronto no GitHub.
 - Branch carta-na-manga = jogos 1 e 7 + melhorias recentes; main = jogos 6 e 8.
 
