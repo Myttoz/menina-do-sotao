@@ -73,6 +73,54 @@ Eu (ou a pessoa que você contratar). Está no pacote: manual, treinamento e
 3 meses de suporte. Aí existe a mensalidade (opcional) para manter backup,
 publicação e pequenas mudanças.
 
+**"Onde o site fica hospedado? Isso é confiável?"**
+Hoje: **GitHub Pages** (plano gratuito do GitHub), que serve o site por CDN —
+o mesmo que usada o GitHub. Alternativa immediate: **Cloudflare Pages**
+(também gratuito, e sem a ressalva de uso comercial que o GitHub faz nas
+regras de uso). Uma terceira opção, se ela quiser servidor próprio: **VPS**
+(a partir de ~R$ 40/mês, com controle total e backup no servidor).
+Com qualquer uma das três, um site estático aguenta tráfego deSite
+— a diferença é só quem hospeda, não a capacidade.
+
+**"Por que a hospedagem é gratuita?"**
+Porque o provedor ganha com desenvolvedores: ele usa o serviço gratuito para
+conquistar pessoas que depois pagam um plano, propaganda ou
+contratam serviços profissionais. O custo real de servir um site estático é
+quase zero: os arquivos ficam em uma rede de CDN (servidores espalhados pelo
+mundo), então não há servidor para ligar e desligar nem banco de dados para
+manter. O "preço" que elas cobram é atenção e dados.
+Em troca, existem limites (tabela abaixo) e regras de uso — a do GitHub, por
+exemplo, pede que o Pages não seja usado como hospedagem de produto
+comercial/SaaS. Para um site de apresentação e uso terapêutico isso não é
+problema; se um dia ela cobrar dos usuários ou guardar dados no servidor,
+migra-se para Cloudflare Pages ou para um VPS (10 minutos de trabalho).
+
+**"Quais são os limites de cada um?"**
+| | GitHub Pages | Cloudflare Pages | Netlify | VPS |
+|---|---|---|---|---|
+| Custo | R$ 0 | R$ 0 | R$ 0 (1.000 créditos/mês) | a partir de R$ 40/mês |
+| Banda | 100 GB/mês (flexível) | sem limite fixo (uso justo) | ~50 GB/mês | a do plano |
+| Builds | 10 por hora | 500 por mês | por créditos | o que você configurar |
+| Site estático | 1 GB | 20.000 arquivos / 25 MB por arquivo | — | ilimitado |
+| HTTPS | automático | automático | automático | você configura |
+| Controle | do Git | do Cloudflare | do Netlify | total |
+| Manutenção | nenhuma | nenhuma | nenhuma | você (atualizações, segurança) |
+
+Para este projeto, **GitHub Pages já resolve**; a migração para Cloudflare
+leva ~10 minutos se for preciso.
+
+**"E o domínio? Como funciona?"**
+O domínio é o **endereço** da casa (ex.: jogosterapeuticos.com.br). São
+duas peças que funcionam juntas:
+1. **O nome** (o domínio) — você compra na registradora e renova todo ano.
+2. **O DNS** — a "lista de telefones" que diz para onde aquele endereço deve
+   levar. É ela que faz `seudominio.com.br` apontar para o site.
+O site fica com **certificado HTTPS** (aquele cadeado) automático, sem custo.
+Na prática: o domínio é registrado **no nome dela** (com o e-mail dela, para
+que a renovação e a recuperação de senha nunca dependam de você), e você
+administra a apontação. Se um dia vocês não falarem mais, ela continua com
+o site — e com o código, porque a entrega inclui todos os arquivos.
+
 **"Posso editar os textos dos jogos sozinha?"**
 Os textos estão em um arquivo só (`script.js`), em português, com as frases
 do livro. Um ajuste de texto é rápido — está incluso no pacote. Mudar a

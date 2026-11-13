@@ -81,8 +81,8 @@ MERCADO = [
 ]
 
 CUSTOS_EXTERNOS = [
-    ("Domínio .com.br (registro.br)", 40, "por ano", "Pago pela client's — use o CNAME no GitHub Pages"),
-    ("Domínio .com", 85, "por ano", "Se preferir .com; renewal renewal anual"),
+    ("Domínio .com.br (registro.br)", 40, "por ano", "Pago pela cliente — use o CNAME no GitHub Pages"),
+    ("Domínio .com", 85, "por ano", "Se preferir .com — renovação anual"),
     ("Hospedagem (GitHub Pages ou Cloudflare Pages)", 0, "por mês", "Plano grátis; o site é 100% estático"),
     ("Hospedagem dedicada (VPS/Hostinger)", 40, "por mês", "Só se ela quiser stats/Backups no servidor"),
     ("E-mail de contato (domínio)", 0, "por mês", "Pode usar um e-mail gratuito (Zoho, Gmail)"),
@@ -118,6 +118,7 @@ def montar():
         ("", None, X_NORMAL, ""),
         ("Custo anual para a cliente (domínio .com.br)", "=CONFIG!B14", X_DINHEIRO, "Pago por ela, direto ao registrador (ou .com: aba CONFIG)"),
         ("Custo mensal de hospedagem", "=CONFIG!B16", X_DINHEIRO, "Zero — site estático em plano grátis"),
+        ("Mensalidade: parte que é seu tempo de trabalho", "=PRECOS!F16", X_DINHEIRO, "O resto da mensalidade cobre o domínio"),
         ("", None, X_NORMAL, ""),
         ("Entrada sugerida (50%)", "=PRECOS!C6*0.5", X_DINHEIRO, "Na assinatura do escopo"),
         ("Parcela final (50%)", "=PRECOS!C6*0.5", X_DINHEIRO, "Na entrega, com os ajustes inclusos"),
@@ -226,21 +227,34 @@ def montar():
 
     linha_planos = 13
     p.set(s, f"A{linha_planos}", "PLANOS DE MANUTENÇÃO (mensalidade, opcional)", X_CABECALHO)
-    for col, titulo in zip("ABCDE", ["PLANO", "O QUE INCLUI", "R$/MÊS", "OBSERVAÇÃO", ""]):
+    for col, titulo in zip("ABCDEF", ["PLANO", "O QUE INCLUI", "R$/MÊS", "DOMÍNIO",
+                                       "HOSPEDAGEM", "MÃO DE OBRA"]):
         p.set(s, f"{col}{linha_planos + 1}", titulo, X_CABECALHO)
     for i, (nome, inclui, preco) in enumerate(PLANOS, start=linha_planos + 2):
         p.set(s, f"A{i}", nome, X_NORMAL)
         p.set(s, f"B{i}", inclui, X_NORMAL)
         p.set(s, f"C{i}", preco, X_DINHEIRO_BOLD)
-        obs = "Cobre backup, monitoramento e pequenas mudanças" if preco else "Só paga quando precisar"
-        p.set(s, f"D{i}", obs, X_CINZA)
+        if preco:
+            # o dominio (.com.br, 40/ano) sai do seu bolso e a manutencao e o preco
+            p.set_formula(s, f"D{i}", "CONFIG!B14/12", X_DINHEIRO)
+            p.set_formula(s, f"E{i}", "CONFIG!B16", X_DINHEIRO)
+            p.set_formula(s, f"F{i}", f"C{i}-D{i}-E{i}", X_DINHEIRO)
+        else:
+            p.set(s, f"D{i}", "—", X_CINZA)
+            p.set(s, f"E{i}", "—", X_CINZA)
+            p.set(s, f"F{i}", "Só paga quando precisar", X_CINZA)
+
+    linha_obs = linha_planos + 2 + len(PLANOS) + 1
+    p.set(s, f"A{linha_obs}", "A mensalidade cobre o dominio, a hospedagem e o seu tempo de trabalho.", X_NOTA)
+    p.set(s, f"A{linha_obs + 1}", "O dominio fica registrado no nome da cliente; você só o administra e renova.", X_NOTA)
+    p.set(s, f"A{linha_obs + 2}", "Se ela preferir o .com (CONFIG!B15), o valor do dominio no plano muda.", X_NOTA)
 
     p.set(s, "A18", "PROPOSTA DE VALOR (o que você diz)", X_CABECALHO)
-    p.set(s, "A19", "“Fiz um sitetherapeutic completo para o seu livro: 8 jogos que a criança usa sozinha, "
+    p.set(s, "A19", "“Fiz um site terapêutico completo para o seu livro: 8 jogos que a criança usa sozinha, "
                     "com os dados salvos no próprio aparelho e nada enviado para a internet.”", X_NOTA)
-    p.set(s, "A20", "“Normally esse tipo de projeto fica entre R$ 6 mil e R$ 15 mil. Como é o primeiro projeto "
+    p.set(s, "A20", "“Normalmente esse tipo de projeto fica entre R$ 6 mil e R$ 15 mil. Como é o primeiro projeto "
                     "que eu entrego, estou fazendo por R$ 8.900, já com domínio e 3 meses de suporte.”", X_NOTA)
-    p.set(s, "A21", "“O site é da sua editora: o domínio fica no nome dela e o código é seu.”", X_NOTA)
+    p.set(s, "A21", "“O site é da sua editora: o domínio e o código ficam com você.”", X_NOTA)
 
     # ---------------------------------------------------------- MERCADO ----
     p.add_sheet("MERCADO", larguras={"A": 44, "B": 14, "C": 14, "D": 48}, congelar=(3, 1))
