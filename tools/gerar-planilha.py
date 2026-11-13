@@ -51,22 +51,23 @@ ETAPAS = [
 # (pacote, o que inclui, preço, forma de pagamento, entrega)
 PACOTES = [
     ("Piloto — jogos 1 e 2", "Os 2 jogos já prontos (Quem sou eu? + O que eu preciso agora?), "
-     "publicação no ar, domínio, manual de uso", 2500, "À vista (5% de desconto) ou 2x", "5 dias úteis"),
-    ("Essencial — site completo", "Os 8 jogos prontos, publicação com domínio próprio, "
-     "manual de uso, 1 mês de garantia", 6500, "50% na assinatura + 50% na entrega", "7 dias úteis"),
+     "publicação no ar, domínio e manual de uso", 2000, "À vista (5% de desconto) ou 2x", "5 dias úteis"),
+    ("Essencial — site completo", "Os 8 jogos prontos, publicação com domínio próprio no nome "
+     "da editora, manual de uso e 1 mês de garantia", 4500, "50% na assinatura + 50% na entrega", "7 dias úteis"),
     ("Completo — site + ajustes (RECOMENDADO)", "Tudo do Essencial + 2 rodadas de ajustes de conteúdo "
-     "e texto + 3 meses de suporte + modelo de cartões de recadinho para impressão", 8900,
-     "50% na assinatura + 50% na entrega", "10 dias úteis"),
+     "e texto + 3 meses de suporte + modelo de cartões de recadinho para impressão + treinamento em vídeo",
+     5900, "50% na assinatura + 50% na entrega", "10 dias úteis"),
     ("Parceria — evolução contínua", "Tudo do Completo + 1 novo jogo/material a cada trimestre + "
-     "suporte prioritário + revisão anual do conteúdo", 12900, "50% + 50% + mensalidade", "15 dias úteis"),
+     "suporte prioritário + revisão anual do conteúdo", 8900, "50% + 50% + mensalidade", "15 dias úteis"),
 ]
 
 # (plano, o que inclui, preço mensal)
+
 PLANOS = [
-    ("Essencial", "Backup, monitoramento do site, 1 alteração por mês, resposta em 48h", 89),
-    ("Profissional", "3 alterações por mês, novo conteúdo a cada 2 meses, relatório mensal, "
-     "resposta em 24h", 149),
-    ("Sob demanda", "Sem mensalidade: ajustes avulsos", 0),
+    ("Essencial", "Domínio + hospedagem + backup + 1 alteração por mês + resposta em 48h", 99),
+    ("Profissional", "Tudo do Essencial + 3 alterações por mês + conteúdo novo a cada 2 meses + "
+     "relatório mensal + resposta em 24h", 179),
+    ("Sob demanda", "Sem mensalidade: ajustes avulsos a R$ 45/hora", 0),
 ]
 
 MERCADO = [
@@ -307,6 +308,66 @@ def montar():
     p.set_formula(s, "B14", "PRECOS!C6*0.5", X_DINHEIRO)
     p.set(s, "A15", "À vista com 5% de desconto", X_NORMAL)
     p.set_formula(s, "B15", "PRECOS!C6*0.95", X_DINHEIRO)
+
+    # -------------------------------------------------------- ESTRATEGIA ---
+    p.add_sheet("ESTRATEGIA", larguras={"A": 34, "B": 22, "C": 66})
+    s = "ESTRATEGIA"
+    p.set(s, "A1", "ESTRATÉGIA DE PREÇO — como pensar antes de propor", X_TITULO)
+    p.set(s, "A2", "Leia antes de cada proposta. Os números abaixo são deste projeto; "
+                    "troque pelos seus em cada novo trabalho.", X_TEXTO_ITALICO)
+    for col, titulo in zip("ABC", ["PASSO", "VALOR", "COMO USAR"]):
+        p.set(s, f"{col}3", titulo, X_CABECALHO)
+
+    linhas = [
+        ("1. Valor de mercado (âncora)", "R$ 6.000 a 15.000",
+         "Site interativo com conteúdo exclusivo. Diga a faixa ANTES de dar o seu preço: "
+         "“no mercado sairia entre 6 e 15 mil”."),
+        ("2. Seu preço de 1º projeto", "=PRECOS!C6",
+         "Cerca de 40% abaixo da faixa de mercado. É a condição de entrada — "
+         "e é o que faz ela fechar agora."),
+        ("3. Suas horas investidas", 50,
+         "Conte as horas de trabalho real (inclui aprender, testar, publicar). "
+         "Isso é o que sustenta o preço quando ela perguntar “por que tão caro?”."),
+        ("4. Valor/hora efetivo", "=PRECOS!C6/B6",
+         "Se der mais de R$ 100/h, o negócio está saudável mesmo sendo o primeiro projeto."),
+        ("5. Custo fixo mensal (seu)", "=CONFIG!B14/12+CONFIG!B16",
+         "Domínio ÷ 12 + hospedagem. Hoje: ~R$ 3,33/mês."),
+        ("6. Horas/mês de ajustes previstos", 2,
+         "Estime pelo que já aconteceu: se ela pede 1 mudança por semana, são 4h/mês."),
+        ("7. Valor/hora do seu tempo", 45,
+         "Valor de aprendizado no começo. Sobe conforme você ganha experiência e portfólio."),
+        ("8. Custo dos ajustes/mês", "=B9*B10",
+         "Horas × valor/hora. É isso que a mensalidade precisa cobrir."),
+        ("9. Mensalidade mínima (cobre custo + 1h)", "=CONFIG!B14/12+CONFIG!B16+B11",
+         "Abaixo disso você trabalha de graça. arredonde para R$ 99 ou R$ 149."),
+        ("10. Mensalidade recomendada", "=PRECOS!C16",
+         "Plano Profissional: cobre o custo e sobra tempo para evoluir o produto."),
+        ("11. Ganho no 1º ano", "=PRECOS!C6+B13*12",
+         "Entrega + 12 meses de mensalidade. É o número real do seu ano."),
+        ("12. Ganho se ela fechar a Parceria", "=PRECOS!C7+B13*12",
+         "A Parceria (jogo novo por trimestre) é o que transforma o projeto em recorrência."),
+    ]
+    for i, (rotulo, valor, uso) in enumerate(linhas, start=4):
+        p.set(s, f"A{i}", rotulo, X_NORMAL)
+        if isinstance(valor, str) and valor.startswith("="):
+            p.set_formula(s, f"B{i}", valor[1:], X_DINHEIRO)
+        elif isinstance(valor, (int, float)):
+            p.set(s, f"B{i}", valor, X_NUMERO)
+        else:
+            p.set(s, f"B{i}", valor, X_DINHEIRO)
+        p.set(s, f"C{i}", uso, X_CINZA)
+
+    p.set(s, "A17", "COMO FALAR NA HORA", X_CABECALHO)
+    falas = [
+        ("Âncora", "“Um site assim, com conteúdo exclusivo, está entre R$ 6 mil e R$ 15 mil no mercado.”"),
+        ("Seu preço", "“Como é o meu primeiro projeto, estou fazendo por R$ 5.900 — já com domínio, manual e 3 meses de suporte.”"),
+        ("Mensalidade", "“Depois da entrega, a gestão do site (domínio, publicação e ajustes) fica R$ 99 por mês. Sem pegadinha: o código é dela.”"),
+        ("Se ela pedir desconto", "“Consigo manter o valor se a entrega for em duas etapas: hoje os jogos 1 e 2, e o resto no mês que vem.”"),
+        ("Se ela não quiser mensalidade", "“Tudo bem: o site e o domínio ficam no nome dela. Os ajustes futuros ficam R$ 45/hora.”"),
+    ]
+    for i, (titulo, fala) in enumerate(falas, start=18):
+        p.set(s, f"A{i}", titulo, X_CABECALHO)
+        p.set(s, f"B{i}", fala, X_NOTA)
 
     # ----------------------------------------------------------- NOTAS -----
     p.add_sheet("NOTAS", larguras={"A": 30, "B": 110})
