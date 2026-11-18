@@ -29,3 +29,10 @@ __measure*.html
 __preview*.html
 __pycache__/
 *.pyc
+
+# Arquivos de outras conversas / materiais de apoio (ficam fora do repositório)
+A menina do sotão - ebook terapêutico.pdf
+LEIA-ME-BACKUP.txt
+PROMPT-CONTINUACAO.txt
+Proposta_Comercial_A_Menina_do_Sotao.pdf
+web-app
