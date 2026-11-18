@@ -36,3 +36,8 @@ LEIA-ME-BACKUP.txt
 PROMPT-CONTINUACAO.txt
 Proposta_Comercial_A_Menina_do_Sotao.pdf
 web-app
+
+# Scripts soltos (duplicados de tools/)
+gerar imagem
+gerar noticias
+gerar site publico
