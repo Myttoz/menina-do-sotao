@@ -1,0 +1,65 @@
+name: Publicar release automática
+
+# Quando uma tag v1.0.0, v1.1.0... chega ao GitHub, este workflow cria a
+# release e atualiza o feed RSS do site (lido por widgets como o start.me).
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Criar release com as notas da versão
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -e
+          NOTAS="RELEASE_NOTES_${TAG}.md"
+          if [ -f "$NOTAS" ]; then
+            gh release create "$TAG" --title "$TAG" --notes-file "$NOTAS" --verify-tag
+          else
+            gh release create "$TAG" --title "$TAG" --generate-notes --verify-tag
+          fi
+
+      - name: Atualizar o feed RSS do site
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          git fetch --tags --force
+          python3 tools/gerar-feed.py
+
+      - name: Publicar o feed atualizado
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add releases.xml releases.rss
+          if git diff --cached --quiet; then
+            echo "O feed já estava atualizado."
+          else
+            git commit -m "Atualiza feed RSS com a nova release"
+            git push origin main
+          fi
+
+      # Commits feitos com o GITHUB_TOKEN não disparam outros workflows nem
+      # a publicação do Pages a partir de branch. Pedimos um build novo do
+      # Pages pela API para o feed novo ir ao ar na hora.
+      - name: Mandar publicar o site com o feed novo
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages a partir de branch nao aceitou o pedido (o feed publica no proximo push normal)."
