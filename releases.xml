@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>A Menina do Sótão — novidades do site</title>
+    <link>https://github.com/Myttoz/menina-do-sotao/releases</link>
+    <description>Versões e novidades do site público de jogos terapêuticos A Menina do Sótão (jogos 1 e 2).</description>
+    <language>pt-BR</language>
+    <atom:link href="https://myttoz.github.io/menina-do-sotao-site/releases.rss" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Wed, 16 Dec 2026 12:12:49 GMT</lastBuildDate>
+<item>
+  <title>v1.0.0</title>
+  <link>https://github.com/Myttoz/menina-do-sotao/releases/tag/v1.0.0</link>
+  <guid isPermaLink="true">https://github.com/Myttoz/menina-do-sotao/releases/tag/v1.0.0</guid>
+  <pubDate>Wed, 16 Dec 2026 12:12:21 GMT</pubDate>
+  <description><![CDATA[<h2>v1.0.0 — Site público no ar</h2>
+<p>Primeira versão pública do site de jogos terapêuticos, com os jogos 1 e 2 abertos para famílias testarem.</p>
+<p><strong>Data:</strong> 16/12/2026</p>
+<h2>✨ Novidades</h2>
+<ul><li>Site público publicado em https://myttoz.github.io/menina-do-sotao-site/ com os jogos <strong>1 — Quem sou eu?</strong> e <strong>2 — O que eu preciso agora?</strong></li><li>Feed de novidades em <code>releases.rss</code>, atualizado a cada nova versão (para widgets RSS).</li></ul>
+<h2>🔧 Melhorias</h2>
+<ul><li>O site completo (8 jogos) continua no repositório privado; a versão pública é gerada filtrando apenas os jogos liberados.</li></ul>
+<h2>🚀 Como atualizar</h2>
+<p>1. Abra o site e recarregue com <strong>Ctrl+F5</strong> (ou Command+R). 2. Se estiver no celular, feche e abra a aba novamente.</p>]]></description>
+</item>
+  </channel>
+</rss>
