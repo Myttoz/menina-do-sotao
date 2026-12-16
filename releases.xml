@@ -6,7 +6,14 @@
     <description>Versões e novidades do site público de jogos terapêuticos A Menina do Sótão (jogos 1 e 2).</description>
     <language>pt-BR</language>
     <atom:link href="https://myttoz.github.io/menina-do-sotao/releases.rss" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Wed, 16 Dec 2026 14:27:31 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 16:28:02 GMT</lastBuildDate>
+<item>
+  <title>v1.1.0</title>
+  <link>https://github.com/Myttoz/menina-do-sotao/releases/tag/v1.1.0</link>
+  <guid isPermaLink="true">https://github.com/Myttoz/menina-do-sotao/releases/tag/v1.1.0</guid>
+  <pubDate>Wed, 16 Dec 2026 14:27:41 GMT</pubDate>
+  <description><![CDATA[<p>v1.1.0</p>]]></description>
+</item>
 <item>
   <title>v1.0.0</title>
   <link>https://github.com/Myttoz/menina-do-sotao/releases/tag/v1.0.0</link>
