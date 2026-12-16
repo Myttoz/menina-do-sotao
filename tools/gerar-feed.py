@@ -20,7 +20,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.environ.get("GITHUB_REPOSITORY", "Myttoz/menina-do-sotao")
 SAIDA = os.environ.get("FEED_SAIDA", "releases.xml")
 SAIDA_RSS = os.environ.get("FEED_SAIDA_RSS", "releases.rss")
-URL_RSS = "https://myttoz.github.io/menina-do-sotao-site/releases.rss"
+URL_RSS = "https://myttoz.github.io/menina-do-sotao/releases.rss"
 PADRAO_TAG = re.compile(r"^v\d+\.\d+\.\d+$")
 
 

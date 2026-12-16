@@ -1,83 +1,66 @@
-# A Menina do Sótão · Jogos Terapêuticos
+<p align="center">
+  <img src="assets/capa-livro.webp" alt="Capa do livro A Menina do Sótão" width="240">
+</p>
 
-Um espaço seguro para crianças e adolescentes conhecerem suas emoções,
-inspirado no livro *A Menina do Sótão*, da psicóloga **Helenice Aredes**.
+<h1 align="center">A Menina do Sótão · Jogos Terapêuticos</h1>
 
-**Site:** https://myttoz.github.io/menina-do-sotao/
+<p align="center">
+  Um espaço seguro para crianças e adolescentes conhecerem suas emoções,<br>
+  inspirado no livro <em>A Menina do Sótão</em>, de <strong>Helenice Aredes e Lívia Ferreira</strong>
+</p>
+
+<p align="center">
+  <a href="https://myttoz.github.io/menina-do-sotao/"><img src="https://img.shields.io/badge/jogar%20agora-site%20dos%20jogos-662B75?style=for-the-badge" alt="Site dos jogos"></a>
+  <a href="https://myttoz.github.io/menina-do-sotao/releases.rss"><img src="https://img.shields.io/badge/feed%20RSS-novidades-E8C05A?style=for-the-badge&color=662B75" alt="Feed RSS de novidades"></a>
+  <a href="https://go.hotmart.com/S103121350R"><img src="https://img.shields.io/badge/e--book-Hotmart-662B75?style=for-the-badge" alt="Comprar o e-book"></a>
+</p>
 
 ---
 
-## Sobre o site
+## 🎮 Jogue agora
 
-Este site nasceu do livro e leva para a tela as atividades terapêuticas que
-Helenice Aredes criou para ajudar crianças e adolescentes a dar nome ao que
-sentem.
+**https://myttoz.github.io/menina-do-sotao/**
 
-Aqui, a criança pode explorar os jogos no seu tempo, do seu jeito. Não há login,
-não há cobrança e nada do que ela escreve é enviado para a internet: o nome e o
-companheiro escolhidos ficam guardados apenas no aparelho.
+Sem cadastro, sem custo e sem pressa: a criança explora no seu tempo, pelo
+celular, tablet ou computador.
 
-O visual segue as ilustrações originais do livro — as mesmas cores, os mesmos
-personagens e o mesmo tom acolhedor do sótão da Lelê.
+## 🧭 Conteúdo do site
 
-## Sobre o livro
+- **Jogo 1 · Quem sou eu?** — um autorretrato para a criança se reconhecer bonita e única.
+- **Jogo 2 · O que eu preciso agora?** — um quiz acolhedor que revela a necessidade emocional do momento: vínculo, autonomia, limites, emoções ou lazer.
+- **Meu cantinho** — espaço calmo para brincar e guardar o que é seu.
+- Mais jogos sendo preparados no sótão 🎈
 
-Lelê é alegre, animada e espoleta. Como um vento forte, sente muita alegria — e
-também muita raiva e medo. No sótão, ela encontra um lugar seguro para sentir,
-entender e se fortalecer.
+## 📖 Sobre o livro
+
+Lelê é alegre, animada e espoleta. Como um vento forte, sente muita alegria —
+e também muita raiva e medo. No sótão, ela encontra um lugar seguro para
+sentir, entender e se fortalecer. Uma história para crianças que sentem demais,
+pensam demais e precisam de um lugar seguro para guardar o que é seu.
+
+- 📘 [**E-book terapêutico na Hotmart**](https://go.hotmart.com/S103121350R)
+- 📕 [**Livro físico na Hotmart**](https://go.hotmart.com/T102451786K)
 
 *“Algumas histórias não terminam quando o livro se fecha.”*
 
-O livro é um guia de atividades terapêuticas para crianças e adolescentes, com
-oito atividades que convidam a criança a se conhecer melhor, com o apoio de um
-adulto de confiança.
+## 💌 Novidades
 
-## Helenice Aredes
+No rodapé do site você encontra a **newsletter** (avisos de novos jogos, sem
+spam) e o feed RSS de novidades:
+**https://myttoz.github.io/menina-do-sotao/releases.rss**
 
-**Helenice Aredes** é psicóloga e criadora de *A Menina do Sótão*. Foi ela quem
-deu vida à Lelê e transformou o sótão em um lugar de acolhimento, onde sentir
-não é errado e cada emoção pode ser compreendida.
+## 🔒 Privacidade
 
-Este site é uma extensão desse cuidado: um convite gentil para a criança
-conhecer a história e brincar com as atividades que nasceram dela.
+Os jogos guardam nome e companheiro **apenas neste aparelho**: nada é enviado
+para a internet, não há conta nem rastreadores. O texto completo está na
+**Política de Privacidade**, no rodapé do site.
 
-## O que você encontra aqui
+## ✒️ Créditos
 
-- **Oito jogos terapêuticos**, inspirados nas atividades do livro.
-- **Jogo 1 · Quem sou eu?** já disponível: a criança monta o próprio
-  autorretrato — o que gosta, o que sente, o que é, seus medos e sonhos.
-- **Jogo 7 · Como derrotar meus dragões?** já disponível: jogo de jornada
-  pelo tabuleiro — role o dado, enfrente as cartas e chegue à chegada.
-- **Jogo 6 · Quais são meus dragões?** já disponível: a criança dá nome ao que
-  sente, escolhe o tamanho do dragão e guarda os desafios que reconheceu.
-- **Jogo 8 · Caixa de ferramentas** já disponível: a criança monta a própria
-  caixa de coragem com o que a acalma, e pode acrescentar as suas ideias.
-- **Meu cantinho**, onde a criança escolhe um nome e um companheiro.
-- **Modo calmo**, para uma experiência mais tranquila.
-- **Tamanho do texto ajustável**, pensado para diferentes necessidades.
-- **A história da Lelê**, com o livro original e seus links.
-
-Os outros jogos estão sendo preparados com cuidado e chegam nas próximas fases.
-
-Tudo o que a criança escreve fica guardado **apenas no aparelho** — o site não
-tem login, não tem banco de dados e não envia nada para a internet.
-
-## Créditos
-
-- **Criação e coordenação:** Helenice Aredes
-- **Coautoria do livro:** Lívia Ferreira
+- **Livro:** Helenice Aredes e Lívia Ferreira
 - **Ilustrações:** Ilvan Filho
+- **Jogos:** a partir das atividades do livro
 
-As ilustrações são as originais do livro, preservadas sem redesenho e sem uso de
-imagens geradas por inteligência artificial.
+---
 
-## Conheça o livro
-
-- **E-book:** https://go.hotmart.com/S103121350R
-- **Livro físico:** https://go.hotmart.com/T102451786K
-
-## Redes sociais
-
-- [@psicologa_helenicearedes](https://instagram.com/psicologa_helenicearedes)
-- [@psicologaliviaferreiras](https://instagram.com/psicologaliviaferreiras)
-- [@ilvan_filho](https://instagram.com/ilvan_filho)
+<p align="center">© 2026 A Menina do Sótão · Feito com carinho para crianças que sentem demais</p>
