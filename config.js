@@ -1,14 +1,14 @@
 /* =============================================================
    CONFIGURAÇÃO DO SITE — "A Menina do Sótão"
    -------------------------------------------------------------
-   Esta pasta é a versão COMPLETA (todos os jogos), usada por você
-   no seu notebook (offline).
+   Este repo e o OFICIAL e unico (o antigo menina-do-sotao-site
+   foi excluido). O que vai ao ar e o que estiver em jogosPublicos:
+   hoje ['1', '2']. Os 8 jogos completos ficam no codigo, offline.
 
-   Para publicar uma versão pública só com alguns jogos, rode:
-       python3 tools/gerar-site-publico.py --jogos 1,2
-   O script gera a pasta site-publico/ com a configuração certa.
-
-  Não precisa editar este arquivo na mão — o script faz isso.
+   Para testar a versao completa localmente, troque a lista abaixo
+   pelos 8 numeros e rode o site pelo servidor local — SEM commitar
+   essa troca: o atualizarmenina (tools/atualizar-tudo.sh) volta a
+   lista de publicacao (1,2) antes de enviar.
    ============================================================= */
 
 window.LELI_CONFIG = {
@@ -17,5 +17,5 @@ window.LELI_CONFIG = {
   // agora?), 3 (A chave do sótão), 4 (O que tem em meu sótão?),
   // 5 (Recadinho do Coração), 6 (Meus dragões), 7 (Tabuleiro),
   // 8 (Caixa de ferramentas).
-  jogosPublicos: ['1', '2', '3', '4', '5', '6', '7', '8']
+  jogosPublicos: ['1', '2']
 };

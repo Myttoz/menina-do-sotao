@@ -1,26 +1,19 @@
 #!/usr/bin/env bash
 set -e
 PROJETO="$HOME/Documentos/Pessoal/menina-do-sotao"
-PUBLICO="$HOME/Documentos/Pessoal/menina-do-sotao-site"
 
-echo "=== 1/3: salvando no projeto privado ==="
+echo "=== 1/3: configuracao publica (jogos 1 e 2) + feed de releases ==="
 cd "$PROJETO"
-git add -A
-git commit -m "Atualização $(date +%Y-%m-%d)" || echo "(nada para commitar)"
-git push origin main
-
-echo "=== 2/3: regerando o site público (jogos 1 e 2) ==="
-python3 tools/gerar-site-publico.py --jogos 1,2 --saida "$PUBLICO"
-
-echo "=== 2b/3: gerando o feed de releases e copiando para o site público ==="
+sed -i "s/jogosPublicos: .*/jogosPublicos: ['1', '2']/" config.js
 python3 tools/gerar-feed.py
-cp -f releases.rss releases.xml "$PUBLICO/"
 
-echo "=== 3/3: enviando o site público ==="
-cd "$PUBLICO"
-git add .
-git commit -m "Atualiza o site público" || echo "(nada para commitar)"
+echo "=== 2/3: commit + push (repo unico menina-do-sotao) ==="
+git add -A
+git commit -m "Atualizacao $(date +%Y-%m-%d) (publicacao: jogos 1 e 2)" || echo "(nada para commitar)"
 git push origin main
 
 echo ""
-echo "✅ Tudo sincronizado: backup privado + site público + GitHub Pages"
+echo "✅ Publicado com jogos 1 e 2 (GitHub Pages atualiza em ~1 min)."
+echo "   Offline completo: edite config.js local para os 8 jogos (sem commitar)."
+echo "   Nova versao: git tag -a vX.Y.Z -m vX.Y.Z && git push origin vX.Y.Z"
+echo "   depois rode o atualizarmenina de novo para o feed incluir a versao."

@@ -25,6 +25,25 @@ const store = {
 };
 
 /* --------------------------------------------------------------------------
+   Publicacao: so aparecem os jogos listados em LELI_CONFIG.jogosPublicos
+   (config.js). No site publicado fica ['1','2']; para testar offline a
+   versao completa, edite o config.js local para os 8 jogos (sem commitar
+   essa alteracao — o atualizarmenina volta para 1,2 antes de publicar).
+   -------------------------------------------------------------------------- */
+const jogosPublicos = ((window.LELI_CONFIG && window.LELI_CONFIG.jogosPublicos) || []).map(String);
+function aplicarJogosPublicos() {
+  $$('[data-game]').forEach((card) => {
+    if (!jogosPublicos.includes(card.dataset.game)) card.hidden = true;
+  });
+  const eyebrow = document.getElementById('jogosEyebrowTexto');
+  if (eyebrow) eyebrow.textContent = `${jogosPublicos.length} ${jogosPublicos.length === 1 ? 'cantinho' : 'cantinhos'} para explorar`;
+  const m = location.hash.match(/^#jogo-(\d)$/);
+  if (m && !jogosPublicos.includes(m[1])) history.replaceState(null, '', '#jogos');
+}
+aplicarJogosPublicos();
+window.addEventListener('hashchange', aplicarJogosPublicos);
+
+/* --------------------------------------------------------------------------
    Modo calmo
    -------------------------------------------------------------------------- */
 
