@@ -1,0 +1,251 @@
+#!/usr/bin/env bash
+# Sobe as alterações do site oficial do livro (repo unico menina-do-sotao).
+#
+# Publica sempre a configuração de publicação (jogos 1 e 2) + feed RSS.
+# A versão completa offline (8 jogos) se testa editando config.js local
+# para os 8 numeros, SEM commitar essa troca.
+#
+# Uso:
+#   uplivro                                      -> sugere mensagem e versão
+#   uplivro "feat: jogo 3 liberado"              -> sugere só a versão
+#   uplivro "feat: jogo 3 liberado" v1.2.0       -> usa o que você passou
+#   uplivro "..." --sem-tag                      -> publica sem criar tag
+#   uplivro "..." v1.2.0 --dry-run               -> só mostra o que faria
+set -euo pipefail
+
+FONTE="${BASH_SOURCE[0]}"
+if RESOLVIDO="$(readlink -f "$FONTE" 2>/dev/null)" && [ -n "$RESOLVIDO" ]; then
+  FONTE="$RESOLVIDO"
+fi
+PROJETO="$(cd "$(dirname "$FONTE")/.." && pwd)"
+RAMO="main"
+TIPOS="feat|fix|security|docs|style|refactor|test|chore"
+
+MENSAGEM=""
+VERSAO=""
+SIMULAR=0
+COM_TAG=1
+for argumento in "$@"; do
+  case "$argumento" in
+    --dry-run) SIMULAR=1 ;;
+    --sem-tag) COM_TAG=0 ;;
+    --*)
+      echo "Opção desconhecida: $argumento" >&2
+      echo "Uso: uplivro [\"tipo: mensagem\"] [vX.Y.Z] [--sem-tag] [--dry-run]" >&2
+      exit 1
+      ;;
+    *)
+      if [ -z "$MENSAGEM" ]; then
+        MENSAGEM="$argumento"
+      elif [ -z "$VERSAO" ]; then
+        VERSAO="$argumento"
+      else
+        echo "Argumentos demais: $argumento" >&2
+        exit 1
+      fi
+      ;;
+  esac
+done
+
+rodar() {
+  if [ "$SIMULAR" -eq 1 ]; then
+    printf 'SIMULAR:'
+    printf ' %q' "$@"
+    printf '\n'
+  else
+    "$@"
+  fi
+}
+
+if [ ! -d "$PROJETO/.git" ]; then
+  echo "ERRO: pasta do projeto não encontrada: $PROJETO" >&2
+  exit 1
+fi
+cd "$PROJETO"
+
+RAMO_ATUAL="$(git symbolic-ref --short HEAD)"
+if [ "$RAMO_ATUAL" != "$RAMO" ]; then
+  echo "ERRO: você está no ramo '$RAMO_ATUAL'. Esperei '$RAMO'." >&2
+  exit 1
+fi
+
+if [ "$SIMULAR" -eq 0 ]; then
+  git fetch --tags --force
+else
+  echo "SIMULAR: git fetch --tags --force"
+fi
+
+arquivos_mudados() {
+  git status --porcelain -uall | cut -c4- | sed 's/ -> .*//'
+}
+
+sugerir_mensagem() {
+  local arquivos
+  arquivos="$(arquivos_mudados)"
+  if [ -z "$arquivos" ]; then
+    echo "chore: atualiza site do livro"
+    return
+  fi
+  if printf '%s\n' "$arquivos" | grep -Eq '^(styles\.css|assets/)' && ! printf '%s\n' "$arquivos" | grep -q '^index\.html$'; then
+    echo "style: ajusta aparência"
+    return
+  fi
+  if printf '%s\n' "$arquivos" | grep -Eq '^scripts/'; then
+    echo "chore: ajusta automação (uplivro/downlivro)"
+    return
+  fi
+  if printf '%s\n' "$arquivos" | grep -q '\.md$' && ! printf '%s\n' "$arquivos" | grep -Evq '\.md$'; then
+    echo "docs: atualiza textos do site"
+    return
+  fi
+  if printf '%s\n' "$arquivos" | grep -q '^script\.js$'; then
+    echo "feat: ajusta comportamento dos jogos"
+    return
+  fi
+  if printf '%s\n' "$arquivos" | grep -q '^index\.html$'; then
+    echo "feat: ajusta interface do site do livro"
+    return
+  fi
+  echo "chore: atualiza site do livro"
+}
+
+sugerir_tipo_pela_descricao() {
+  local texto="$1" sugerido
+  if printf '%s' "$texto" | grep -Eiq '^(corrige|conserta|resolve|ajusta o erro|remove (o )?bugs?)'; then
+    echo "fix"; return
+  fi
+  if printf '%s' "$texto" | grep -Eiq '^(adiciona|cria|novo|nova|implementa|introduz|libera)'; then
+    echo "feat"; return
+  fi
+  if printf '%s' "$texto" | grep -Eiq '(senha|segurança|proteção|privacidade)'; then
+    echo "security"; return
+  fi
+  if printf '%s' "$texto" | grep -Eiq '(manual|readme|documenta|texto|créditos)'; then
+    echo "docs"; return
+  fi
+  if printf '%s' "$texto" | grep -Eiq '(cor|layout|visual|estilo|interface|botão|tela|paleta|ilustração)'; then
+    echo "style"; return
+  fi
+  if printf '%s' "$texto" | grep -Eiq 'testes?'; then
+    echo "test"; return
+  fi
+  if printf '%s' "$texto" | grep -Eiq '(automação|script|deploy|feed|versão|tag|atalho|push|rss)'; then
+    echo "chore"; return
+  fi
+  sugerido="$(sugerir_mensagem)"
+  echo "${sugerido%%:*}"
+}
+
+tipo_da_mensagem() {
+  printf '%s' "$1" | sed -nE 's/^([a-z]+)(\([^)]*\))?!?:.*/\1/p'
+}
+
+e_breaking() {
+  printf '%s' "$1" | grep -Eq '^[a-z]+(\([^)]*\))?!:'
+}
+
+proxima_versao() {
+  local mensagem="$1" atual maior menor patch tipo
+  atual="$(git tag --list 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n1)"
+  [ -z "$atual" ] && atual="v0.0.0"
+  atual="${atual#v}"
+  IFS='.' read -r maior menor patch <<< "$atual"
+  maior=$((10#$maior)); menor=$((10#$menor)); patch=$((10#$patch))
+
+  if e_breaking "$mensagem"; then
+    maior=$((maior + 1)); menor=0; patch=0
+  elif [ "$(tipo_da_mensagem "$mensagem")" = "feat" ]; then
+    menor=$((menor + 1)); patch=0
+  else
+    patch=$((patch + 1))
+  fi
+  printf 'v%d.%d.%d\n' "$maior" "$menor" "$patch"
+}
+
+if [ -z "$MENSAGEM" ]; then
+  MENSAGEM="$(sugerir_mensagem)"
+  echo "Descrição sugerida: $MENSAGEM"
+fi
+
+TIPO="$(tipo_da_mensagem "$MENSAGEM")"
+if [ -z "$TIPO" ]; then
+  TIPO="$(sugerir_tipo_pela_descricao "$MENSAGEM")"
+  MENSAGEM="$TIPO: $MENSAGEM"
+  echo "Prefixo sugerido adicionado: $TIPO"
+elif ! printf '|%s|' "$TIPOS" | grep -q "|$TIPO|"; then
+  echo "ERRO: tipo '$TIPO' não reconhecido. Use: ${TIPOS//|/, }." >&2
+  exit 1
+fi
+
+if [ -z "$VERSAO" ]; then
+  VERSAO="$(proxima_versao "$MENSAGEM")"
+  echo "Versão sugerida: $VERSAO"
+fi
+
+if [[ ! "$VERSAO" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+  echo "ERRO: versão inválida '$VERSAO'. Use o formato v1.3.0." >&2
+  exit 1
+fi
+if [ "$COM_TAG" -eq 1 ] && git ls-remote --exit-code --tags origin "refs/tags/$VERSAO" >/dev/null 2>&1; then
+  echo "ERRO: a tag $VERSAO já existe no GitHub. Use outra versão (nunca reaproveite)." >&2
+  exit 1
+fi
+
+echo ""
+echo "=== Publicação (jogos 1 e 2) ==="
+echo "Descrição: $MENSAGEM"
+echo "Versão:    $VERSAO"
+[ "$COM_TAG" -eq 0 ] && echo "Tag:         (sem tag, a seu pedido)"
+
+echo ""
+echo "=== 1/5: estado local ==="
+git status --short
+
+echo ""
+echo "=== 2/5: configuração de publicação + feed ==="
+rodar sed -i "s/jogosPublicos: .*/jogosPublicos: ['1', '2']/" config.js
+rodar python3 tools/gerar-feed.py
+
+TEM_MUDANCA=0
+if [ -n "$(git status --porcelain)" ]; then
+  TEM_MUDANCA=1
+fi
+
+echo ""
+echo "=== 3/5: commit ==="
+rodar git add -A
+if [ "$TEM_MUDANCA" -eq 1 ]; then
+  rodar git commit -m "$MENSAGEM"
+else
+  echo "(nada para commitar)"
+fi
+
+echo ""
+echo "=== 4/5: trazer alterações do GitHub (rebase) ==="
+if [ "$SIMULAR" -eq 1 ]; then
+  echo "SIMULAR: git pull --rebase origin $RAMO"
+elif ! git pull --rebase origin "$RAMO"; then
+  echo "" >&2
+  echo "Falha no rebase. Seu trabalho continua salvo localmente." >&2
+  echo "Para desfazer o rebase: git rebase --abort" >&2
+  exit 1
+fi
+
+echo ""
+echo "=== 5/5: enviar para origin/$RAMO (publica o site) ==="
+rodar git push origin "$RAMO"
+
+if [ "$COM_TAG" -eq 1 ]; then
+  echo ""
+  echo "=== extra: criar e enviar a tag $VERSAO ==="
+  if git rev-parse -q --verify "refs/tags/$VERSAO" >/dev/null 2>&1; then
+    echo "A tag $VERSAO já existe localmente — vou apenas enviá-la."
+  else
+    rodar git tag -a "$VERSAO" -m "$VERSAO"
+  fi
+  rodar git push origin "$VERSAO"
+fi
+
+echo ""
+echo "OK: site do livro atualizado (Pages publica em ~1 min)."
+echo "Offline completo: edite config.js local para os 8 jogos (sem commitar)."

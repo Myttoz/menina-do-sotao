@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/capa-livro.webp" alt="Capa do livro A Menina do Sótão" width="240">
+  <img src="assets/capa-livro.webp" alt="Capa do livro A Menina do Sótão" width="300">
 </p>
 
 <h1 align="center">A Menina do Sótão · Jogos Terapêuticos</h1>
