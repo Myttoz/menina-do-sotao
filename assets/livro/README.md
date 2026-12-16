@@ -1,8 +1,8 @@
 # Ilustrações originais do livro — "A Menina do Sótão"
 
 Esta pasta guarda as **ilustrações originais** extraídas do PDF do livro
-*"A Menina do Sótão — ebook terapêutico"*, de **Helenice Aredes**
-(ilustrações de **Lívia Ferreira** e **Ilvan Filho**).
+*"A Menina do Sótão — ebook terapêutico"*, de **Helenice Aredes e Lívia Ferreira**
+(ilustrações de **Ilvan Filho**).
 
 **Autoria:** todo o material desta pasta é obra da autora e do ilustrador do livro.
 Esta pasta fica **apenas no repositório privado** — o build público

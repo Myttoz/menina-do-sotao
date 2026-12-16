@@ -3243,3 +3243,27 @@ navLinks.forEach((link) => {
   link.addEventListener('click', () => setActiveNav(link.getAttribute('href').slice(1)));
 });
 updateActiveNav();
+
+/* Privacidade + newsletter do rodapé */
+const dialogPrivacidade = document.getElementById('dialogPrivacidade');
+const btnPrivacidadeLivro = document.getElementById('btnPrivacidadeLivro');
+if (dialogPrivacidade && btnPrivacidadeLivro) {
+  btnPrivacidadeLivro.addEventListener('click', () => dialogPrivacidade.showModal());
+}
+const formNewsletterLivro = document.getElementById('formNewsletterLivro');
+if (formNewsletterLivro) {
+  formNewsletterLivro.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const campo = formNewsletterLivro.querySelector('[name="email"]');
+    const msg = document.getElementById('msgNewsletterLivro');
+    if (!campo.checkValidity()) {
+      msg.hidden = false;
+      msg.textContent = 'Digite um e-mail válido para assinar.';
+      return;
+    }
+    try { localStorage.setItem('mds_newsletter_email', campo.value.trim()); } catch { /* armazenamento indisponível */ }
+    formNewsletterLivro.reset();
+    msg.hidden = false;
+    msg.textContent = 'Inscrição registrada! (demonstração local — na publicação, o aviso chega por e-mail)';
+  });
+}

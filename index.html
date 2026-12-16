@@ -363,15 +363,44 @@
         <p class="socials">
           <a href="https://instagram.com/psicologaliviaferreiras" target="_blank" rel="noopener">@psicologaliviaferreiras</a>
           <a href="https://instagram.com/ilvan_filho" target="_blank" rel="noopener">@ilvan_filho</a>
-          <a href="https://instagram.com/psicologa_helenicearedes" target="_blank" rel="noopener">@psicologa_helenicearedes</a>
+          <a href="https://instagram.com/helenicearedes.psicologa" target="_blank" rel="noopener">@helenicearedes.psicologa</a>
         </p>
       </div>
     </div>
+    <div class="footer-newsletter">
+      <h3>Novidades</h3>
+      <p>Receba avisos de novos jogos e conteúdos do sótão (1 ou 2 e-mails por mês, sem spam).</p>
+      <form id="formNewsletterLivro" novalidate>
+        <input type="email" name="email" required placeholder="Seu melhor e-mail" aria-label="Seu e-mail">
+        <button type="submit">Assinar</button>
+      </form>
+      <p class="footer-newsletter-msg" id="msgNewsletterLivro" role="status" hidden></p>
+    </div>
     <div class="footer-bottom">
       <p>Seus dados ficam neste aparelho. Nada é enviado para a internet.</p>
+      <button type="button" class="footer-privacidade-btn" id="btnPrivacidadeLivro">Política de privacidade</button>
       <p>© 2026 A Menina do Sótão.</p>
     </div>
   </footer>
+
+  <dialog class="game-dialog" id="dialogPrivacidade" aria-labelledby="privacidadeTitle">
+    <div class="game-shell">
+      <div class="game-top">
+        <div class="game-top-row">
+          <span class="game-kicker">Privacidade</span>
+          <button class="game-close" type="button" data-close-game aria-label="Fechar">
+            <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+          </button>
+        </div>
+      </div>
+      <div class="game-body">
+        <h2 id="privacidadeTitle">Política de privacidade</h2>
+        <p><strong>Os jogos não coletam dados.</strong> O nome e o companheiro que a criança escolhe ficam guardados apenas neste aparelho (memória do navegador) — nada é enviado para a internet, não há conta, senha ou cadastro.</p>
+        <p>Este site não usa rastreadores nem anúncios. A assinatura da newsletter (opcional) guarda só o seu e-mail neste aparelho nesta versão de demonstração; no lançamento, ele será usado apenas para os avisos que você pediu — e você poderá sair a qualquer momento.</p>
+        <p>Dúvidas sobre privacidade? Fale com a gente pelos perfis no rodapé.</p>
+      </div>
+    </div>
+  </dialog>
 
   <nav class="bottom-nav" aria-label="Navegação rápida">
     <a href="#inicio" class="active" aria-current="page">
